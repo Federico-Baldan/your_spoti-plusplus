@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-0a6064" alt="License: GPL-3.0"></a>
 </p>
 
-https://github.com/user-attachments/assets/132db19e-48bb-45ba-8c9b-cff65be2ef6e
+https://github.com/user-attachments/assets/6d4e7c50-22d5-4b9a-b720-e24f85cb2788
 
 <img src="docs/screenshots/home.webp" alt="Home page: hours of music this year, a bar per month, top artists, top songs and time of day" width="100%">
 
