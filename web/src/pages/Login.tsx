@@ -69,9 +69,11 @@ export default function Login() {
   const max = Math.max(...PROFILE);
 
   return (
-    <main className="page-frame grid min-h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto] gap-x-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-[1fr_auto]">
-      <section className="flex flex-col gap-10 py-6 lg:justify-between lg:py-10">
+    <main className="page-frame grid min-h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_auto_1fr_auto] gap-x-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr_auto]">
+      <section className="py-6 lg:col-span-2 lg:py-8">
         <Logo />
+      </section>
+      <section className="flex flex-col justify-center py-6 lg:py-10">
         <div className="max-w-xl">
           <h1 className="headline text-display">{t("login.title")}</h1>
           <p className="text-muted-foreground mt-4 max-w-[48ch]">
@@ -127,7 +129,7 @@ export default function Login() {
       {/* Decoration: a day of listening, coloured by height. */}
       <section
         aria-hidden
-        className="flex min-w-0 flex-col justify-end pb-6 lg:py-10"
+        className="flex min-w-0 flex-col justify-end pb-6 lg:justify-center lg:py-10"
       >
         <div className="border-rule flex h-40 items-end gap-[2px] border-b-2 sm:gap-1 lg:h-[56vh]">
           {PROFILE.map((v, h) => (
