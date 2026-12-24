@@ -12,9 +12,11 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-0a6064" alt="License: GPL-3.0"></a>
 </p>
 
+https://github.com/user-attachments/assets/132db19e-48bb-45ba-8c9b-cff65be2ef6e
+
 <img src="docs/screenshots/home.webp" alt="Home page: hours of music this year, a bar per month, top artists, top songs and time of day" width="100%">
 
-<p align="center"><sub>Screenshots show invented demo data.</sub></p>
+<p align="center"><sub>The video and screenshots show invented demo data.</sub></p>
 
 Your server records what you play and keeps all of it. One container plus PostgreSQL, a web app in English, German and Italian, no telemetry.
 
