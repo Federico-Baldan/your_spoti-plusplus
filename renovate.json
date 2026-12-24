@@ -69,16 +69,6 @@
       "depNameTemplate": "node",
       "datasourceTemplate": "node-version",
       "versioningTemplate": "node"
-    },
-    {
-      "customType": "regex",
-      "description": "Upstream commit last merged: notification only",
-      "managerFilePatterns": ["/^\\.github/upstream-commit$/"],
-      "matchStrings": ["(?<currentDigest>[a-f0-9]{40})"],
-      "currentValueTemplate": "main",
-      "depNameTemplate": "upstream YourSpotify-extended",
-      "packageNameTemplate": "https://github.com/niclas3332/YourSpotify-extended",
-      "datasourceTemplate": "git-refs"
     }
   ],
   "packageRules": [
@@ -172,15 +162,6 @@
       "matchDepNames": ["gcr.io/distroless/static-debian13"],
       "pinDigests": true,
       "minimumReleaseAge": null
-    },
-    {
-      "description": "Upstream moved: merge by hand, never automerge",
-      "matchDepNames": ["upstream YourSpotify-extended"],
-      "automerge": false,
-      "minimumReleaseAge": null,
-      "prBodyNotes": [
-        "Do not merge as is: first `git fetch upstream` and merge `upstream/main`, then put that commit in the same pull request."
-      ]
     },
     {
       "description": "GitHub Actions run with the publishing token: never automerged. Releases give the date a version was published (tags only the commit date), and alert rules, which skip the waiting time, only match the tags datasource.",
