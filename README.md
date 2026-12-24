@@ -55,8 +55,8 @@ Your server records what you play and keeps all of it. One container plus Postgr
 <p align="center"><b>Listening story</b><br>Your period, slide by slide</p>
 
 <p align="center">
-  <img src="docs/screenshots/phone-home.webp" alt="Home page on a phone" width="30%">
-  <img src="docs/screenshots/phone-top-artists.webp" alt="Top artists on a phone" width="30%">
+  <img src="docs/screenshots/phone-home.webp" alt="Home page on a phone" width="30%">&nbsp;&nbsp;
+  <img src="docs/screenshots/phone-top-artists.webp" alt="Top artists on a phone" width="30%">&nbsp;&nbsp;
   <img src="docs/screenshots/phone-new-releases.webp" alt="New releases on a phone" width="30%">
 </p>
 
