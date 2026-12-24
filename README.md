@@ -14,9 +14,7 @@
 
 https://github.com/user-attachments/assets/6d4e7c50-22d5-4b9a-b720-e24f85cb2788
 
-<img src="docs/screenshots/home.webp" alt="Home page: hours of music this year, a bar per month, top artists, top songs and time of day" width="100%">
-
-<p align="center"><sub>The video and screenshots show invented demo data.</sub></p>
+<p align="center"><sub>45-second tour. The video and screenshots show invented demo data.</sub></p>
 
 Your server records what you play and keeps all of it. One container plus PostgreSQL, a web app in English, German and Italian, no telemetry.
 
@@ -27,22 +25,42 @@ Your server records what you play and keeps all of it. One container plus Postgr
 - **Your library:** versioned playlist backups, clean up with undo, forgotten favorites, new releases
 - **More:** several accounts, public share links, CSV and JSON export, [notifications](#notifications), an [MCP server](#connect-an-ai-assistant-mcp), a [read API](docs/api-keys.md) and Prometheus metrics
 
+## Screenshots
+
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/top-songs.webp" alt="Top songs ranked with plays, total time and share"></td>
-    <td width="50%"><img src="docs/screenshots/skips.webp" alt="Skips: skip rate and average time listened per song"></td>
+    <td width="50%">
+      <img src="docs/screenshots/top-songs.webp" alt="Top songs ranked by plays, listening time and share" width="100%">
+      <p align="center"><b>Top songs</b><br>Your most played tracks for any period</p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/calendar.webp" alt="Listening calendar with daily activity and streaks" width="100%">
+      <p align="center"><b>Listening calendar</b><br>Every day of the year, and your streaks</p>
+    </td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/calendar.webp" alt="Listening calendar with streaks and a bar per day"></td>
-    <td width="50%"><img src="docs/screenshots/playlist-backup.webp" alt="Playlist backup with its versions, restore and export buttons"></td>
+    <td width="50%">
+      <img src="docs/screenshots/skips.webp" alt="Skip rate and average listening time for each song" width="100%">
+      <p align="center"><b>Skips</b><br>What you skip, and how soon</p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/playlist-backup.webp" alt="Playlist backup with saved versions and restore and export actions" width="100%">
+      <p align="center"><b>Playlist backups</b><br>Every version, ready to restore</p>
+    </td>
   </tr>
 </table>
+
+<img src="docs/screenshots/story.webp" alt="Four slides of the listening story: hours of music, favorite hour, top artists and top genres" width="100%">
+
+<p align="center"><b>Listening story</b><br>Your period, slide by slide</p>
 
 <p align="center">
   <img src="docs/screenshots/phone-home.webp" alt="Home page on a phone" width="30%">
   <img src="docs/screenshots/phone-top-artists.webp" alt="Top artists on a phone" width="30%">
   <img src="docs/screenshots/phone-new-releases.webp" alt="New releases on a phone" width="30%">
 </p>
+
+<p align="center"><b>On your phone</b><br>Home, top artists and new releases</p>
 
 ## Quick start
 
