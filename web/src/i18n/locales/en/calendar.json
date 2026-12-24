@@ -1,0 +1,77 @@
+{
+  "title": "Listening calendar",
+  "subtitle": "The days you listened to music – and how much.",
+  "prevYear": "Previous year",
+  "nextYear": "Next year",
+  "selectYear": "Select year",
+  "closeDay": "Close day",
+  "stats": {
+    "label": "Key figures",
+    "plays": "Plays {{year}}",
+    "activeDays": "Active days",
+    "ofDays": "of {{n}} days",
+    "topDay": "Top day",
+    "topDayPlays_one": "{{n}} play",
+    "topDayPlays_other": "{{n}} plays",
+    "longestStreak": "Longest streak {{year}}",
+    "longestStreakEver": "Longest streak ever",
+    "currentStreak": "Current streak"
+  },
+  "panel": {
+    "title": "Plays per day {{year}}",
+    "description": "One bar per day: the taller, the more you played. The line underneath runs for as long as you did not miss a day.",
+    "timezone": "Days in the time zone {{timezone}}."
+  },
+  "day": {
+    "title": "History on {{date}}",
+    "description": "All songs of this day (00:00–23:59, {{timezone}}).",
+    "yourTimezone": "your time zone",
+    "label": "{{date}}: {{plays}}, {{minutes}}",
+    "empty": "{{date}}: no plays",
+    "future": "{{date}}: still to come",
+    "inStreak": "{{label}}, part of your longest streak",
+    "plays_one": "Play",
+    "plays_other": "Plays",
+    "listened": "listened"
+  },
+  "legend": {
+    "plays": "Plays that day",
+    "none": "No music",
+    "streak": "Longest streak",
+    "weekend": "Weekend"
+  },
+  "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  "days_one": "{{n}} day",
+  "days_other": "{{n}} days",
+  "minutes": "{{n}} min",
+  "streak": {
+    "none": "No streak",
+    "startHint": "Listen to something today to start a new streak.",
+    "activeToday": "Since {{date}}, today already counted.",
+    "notYetToday": "Nothing played today yet – listen to something to keep the streak going."
+  },
+  "prevMonth": "Previous month",
+  "nextMonth": "Next month",
+  "month": "{{month}}, {{plays}}",
+  "topDayFlag": "Top day: {{n}}",
+  "table": {
+    "date": "Day",
+    "plays": "Plays",
+    "minutes": "Minutes"
+  },
+  "playCount_one": "{{n}} play",
+  "playCount_other": "{{n}} plays"
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Hör-Kalender",
+  "subtitle": "An welchen Tagen du Musik gehört hast – und wie viel.",
+  "prevYear": "Jahr davor",
+  "nextYear": "Jahr danach",
+  "selectYear": "Jahr auswählen",
+  "closeDay": "Tag schließen",
+  "stats": {
+    "label": "Kennzahlen",
+    "plays": "Plays {{year}}",
+    "activeDays": "Aktive Tage",
+    "ofDays": "von {{n}} Tagen",
+    "topDay": "Top-Tag",
+    "topDayPlays_one": "{{n}} Play",
+    "topDayPlays_other": "{{n}} Plays",
+    "longestStreak": "Längste Serie {{year}}",
+    "longestStreakEver": "Längste Serie überhaupt",
+    "currentStreak": "Aktuelle Serie"
+  },
+  "panel": {
+    "title": "Plays pro Tag {{year}}",
+    "description": "Ein Balken pro Tag: je höher, desto mehr gehört. Die Linie darunter läuft, solange kein Tag fehlt.",
+    "timezone": "Tage in der Zeitzone {{timezone}}."
+  },
+  "day": {
+    "title": "Verlauf am {{date}}",
+    "description": "Alle Songs dieses Tages (00:00–23:59 Uhr, {{timezone}}).",
+    "yourTimezone": "deine Zeitzone",
+    "label": "{{date}}: {{plays}}, {{minutes}}",
+    "empty": "{{date}}: keine Wiedergaben",
+    "future": "{{date}}: kommt noch",
+    "inStreak": "{{label}}, Teil deiner längsten Serie",
+    "plays_one": "Wiedergabe",
+    "plays_other": "Wiedergaben",
+    "listened": "gehört"
+  },
+  "legend": {
+    "plays": "Wiedergaben am Tag",
+    "none": "Keine Musik",
+    "streak": "Längste Serie",
+    "weekend": "Wochenende"
+  },
+  "months": [
+    "Jan",
+    "Feb",
+    "Mär",
+    "Apr",
+    "Mai",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Okt",
+    "Nov",
+    "Dez"
+  ],
+  "days_one": "{{n}} Tag",
+  "days_other": "{{n}} Tage",
+  "minutes": "{{n}} Min.",
+  "streak": {
+    "none": "Keine Serie",
+    "startHint": "Hör heute etwas, um eine neue Serie zu starten.",
+    "activeToday": "Seit {{date}}, heute schon dabei.",
+    "notYetToday": "Heute noch nichts gehört – hör etwas, damit die Serie weiterläuft."
+  },
+  "prevMonth": "Vorheriger Monat",
+  "nextMonth": "Nächster Monat",
+  "month": "{{month}}, {{plays}}",
+  "topDayFlag": "Stärkster Tag: {{n}}",
+  "table": {
+    "date": "Tag",
+    "plays": "Wiedergaben",
+    "minutes": "Minuten"
+  },
+  "playCount_one": "{{n}} Wiedergabe",
+  "playCount_other": "{{n}} Wiedergaben"
+}

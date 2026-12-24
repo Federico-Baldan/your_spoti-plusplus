@@ -1,0 +1,15 @@
+.env
+.env.*
+*.env
+!.env.example
+.npmrc
+*.pem
+*.key
+/bin/
+.idea/
+.DS_Store
+web/node_modules/
+web/dist/*
+!web/dist/.gitkeep
+web/test-results/
+.playwright-mcp/

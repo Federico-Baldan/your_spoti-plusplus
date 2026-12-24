@@ -1,0 +1,86 @@
+{
+  "setup": {
+    "title": "Apprise is not set up",
+    "admin": "Set APPRISE_API_URL and either APPRISE_CONFIG_KEY or APPRISE_URLS in the server environment, then restart. The app only talks to your own Apprise API.",
+    "user": "The owner of this server has not set up notifications."
+  },
+  "mine": {
+    "title": "Your notifications",
+    "description": "Messages go to the destination the owner of this server set up, so the owner can read them there."
+  },
+  "server": {
+    "title": "Server notifications",
+    "description": "About all accounts of this server."
+  },
+  "categories": {
+    "music": "New music",
+    "playlists": "Playlists and library",
+    "recaps": "Recaps",
+    "problems": "Problems",
+    "security": "Security",
+    "system": "System"
+  },
+  "events": {
+    "new_releases": "New releases",
+    "heavy_artist": "New favourite artist",
+    "songs_removed": "Songs gone from a playlist",
+    "collaborator_added": "Songs added by others",
+    "duplicates": "New duplicates",
+    "often_skipped": "Often skipped songs",
+    "weekly": "Weekly recap",
+    "monthly": "Monthly recap",
+    "yearly": "Year in review",
+    "on_this_day": "On this day",
+    "top_changes": "Changes in your Spotify top artists",
+    "reconnect": "Spotify connection lost",
+    "token_expiry": "Spotify login expires soon",
+    "quota": "Spotify quota used up",
+    "sync_stale": "No sync for 6 hours",
+    "skips_failing": "Skip tracker failing",
+    "backup_failed": "Playlist backup failed",
+    "cleanup_partial": "Cleanup did not finish",
+    "import_failed": "Import failed",
+    "new_account": "New account",
+    "mcp_connected": "App connected through MCP",
+    "api_key": "New API key",
+    "share_enabled": "Public link turned on",
+    "import_finished": "Import finished",
+    "app_updated": "App updated"
+  },
+  "delivery": {
+    "title": "Delivery",
+    "mode": {
+      "key": "Uses a configuration stored in your Apprise API.",
+      "urls": "Sends the addresses of APPRISE_URLS with every message. Tags do not apply."
+    },
+    "tag": "Tag for {{category}}",
+    "tagsHint": "Only with a stored configuration: a message goes to the services with this tag. Empty: APPRISE_TAG, else the services without a tag.",
+    "quietStart": "Quiet hours from",
+    "quietEnd": "Quiet hours until",
+    "quietHint": "Server time. Nothing is sent in between; it follows afterwards.",
+    "digestTime": "Time of daily and periodic messages",
+    "maxPerDay": "Most messages per day",
+    "maxHint": "0 = no limit. The last one of the day collects the rest.",
+    "save": "Save",
+    "saved": "Saved",
+    "saveFailed": "Saving failed: {{error}}",
+    "test": "Test",
+    "testSent": "Sent.",
+    "testFailed": "Not sent: {{reason}}.",
+    "lastError": "The last delivery failed ({{date}}): {{reason}}."
+  },
+  "codes": {
+    "blocked": "the address is not allowed",
+    "unreachable": "Apprise is not reachable",
+    "timeout": "Apprise did not answer in time",
+    "redirect": "Apprise redirects, use the final address",
+    "auth": "Apprise refused the login",
+    "not_found": "Apprise does not know this address or configuration",
+    "no_targets": "there is nothing to send to",
+    "partial": "Apprise could not deliver to every service, or no service has the tag",
+    "bad_request": "Apprise refused the message",
+    "busy": "Apprise is busy",
+    "server_error": "Apprise reported an error",
+    "error": "the message could not be sent"
+  }
+}

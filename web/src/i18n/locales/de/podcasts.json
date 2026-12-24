@@ -1,0 +1,49 @@
+{
+  "title": "Podcasts und Hörbücher",
+  "subtitle": "Gesprochenes, getrennt von der Musik: hier zählt die gehörte Zeit, bei Musik die Länge der Songs.",
+  "kind": {
+    "label": "Art",
+    "all": "Alles",
+    "episode": "Podcasts",
+    "audiobook": "Hörbücher"
+  },
+  "tiles": {
+    "time": "Gehörte Zeit",
+    "episodes": "Folgen und Kapitel",
+    "shows": "Sendungen und Bücher",
+    "share": "Anteil an deiner Hörzeit",
+    "music": "Musik: {{duration}}"
+  },
+  "timeline": {
+    "title": "Gehörte Zeit im Verlauf",
+    "description": "Minuten Podcasts und Hörbücher",
+    "valueLabel": "Minuten"
+  },
+  "shows": {
+    "title": "Top-Sendungen",
+    "description": "Ein Klick zeigt die Folgen der Sendung."
+  },
+  "episodes": {
+    "title": "Top-Folgen",
+    "ofShow": "Folgen von {{name}}",
+    "showAll": "Alle anzeigen"
+  },
+  "episodeCount_one": "{{count}} Folge",
+  "episodeCount_other": "{{count}} Folgen",
+  "unknownShow": "Unbekannte Sendung",
+  "unknownEpisode": "Unbekannte Folge",
+  "loadMore": "Mehr laden",
+  "nothingInPeriod": "In diesem Zeitraum nichts gehört",
+  "empty": {
+    "title": "Noch keine Podcasts oder Hörbücher",
+    "body": "Importiere unter Einstellungen → Konto deinen erweiterten Streamingverlauf von Spotify (nur er enthält Podcasts und Hörbücher). Neue Podcast-Folgen misst der Skip-Tracker, solange er eingeschaltet ist."
+  },
+  "importedUntil": "Importierter Verlauf bis {{date}}, danach misst der Skip-Tracker (nur Podcasts).",
+  "noImport": "Ohne importierten Verlauf stammen die Werte vom Skip-Tracker (nur Podcasts).",
+  "attribution": "Titel und Namen stammen von Spotify.",
+  "balance": {
+    "title": "Musik und Gesprochenes",
+    "spoken": "Gesprochenes {{duration}}, {{percent}}",
+    "music": "Musik {{duration}}, {{percent}}"
+  }
+}

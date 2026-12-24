@@ -1,0 +1,73 @@
+# your_spoti++ with everything it needs: the app and PostgreSQL.
+#
+#   1. cp .env.example .env   and fill in the values (see README, step 2)
+#   2. docker compose up -d
+#   3. open BASE_URL in the browser and log in with Spotify
+#
+# Update: docker compose pull && docker compose up -d
+# The database lives in the volume "db-data"; the app creates its tables itself.
+
+# Project name: it prefixes the volume name. Changing it starts an empty database.
+name: your_spoti-plusplus
+
+services:
+  app:
+    image: ghcr.io/federico-baldan/your_spoti-plusplus:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    # Only this machine by default. To reach the app from others, set
+    # BIND_ADDRESS in .env (0.0.0.0 for every interface) or use a reverse proxy.
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8080}:8080"
+    # the app runs as an unprivileged user and needs no capabilities
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # All optional settings from .env (REPORTS_URL, SKIP_TRACKER, ...).
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://your_spoti:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/your_spoti?sslmode=disable
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:?set SPOTIFY_CLIENT_ID in .env}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:?set SPOTIFY_CLIENT_SECRET in .env}
+      SESSION_KEY: ${SESSION_KEY:?set SESSION_KEY in .env}
+      BASE_URL: ${BASE_URL:?set BASE_URL in .env}
+      TZ: ${TZ:-Europe/Rome}
+    stop_grace_period: 30s
+
+  db:
+    # A new major version cannot open the data of the previous one: see
+    # docs/postgres-upgrade.md before changing the number.
+    image: postgres:19
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: your_spoti
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: your_spoti
+      # Same zone as the app. PostgreSQL stores it in postgresql.conf when it
+      # creates the database, so a later change does not move an existing one.
+      TZ: ${TZ:-Europe/Rome}
+    volumes:
+      - db-data:/var/lib/postgresql
+    security_opt:
+      - no-new-privileges:true
+    # what the entry point needs to hand the data directory to the postgres
+    # user and to switch to it
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U your_spoti -d your_spoti"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db-data:

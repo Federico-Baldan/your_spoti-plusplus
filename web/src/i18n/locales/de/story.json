@@ -1,0 +1,142 @@
+{
+  "name": "Hörgeschichte",
+  "start": "Los geht’s",
+  "play": "Hörgeschichte abspielen",
+  "controls": {
+    "pause": "Anhalten",
+    "play": "Abspielen",
+    "close": "Geschichte schließen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "credit": "Daten und Cover",
+    "spotify": "Spotify"
+  },
+  "loading": "Deine Geschichte wird geladen",
+  "error": {
+    "title": "Die Geschichte konnte nicht geladen werden",
+    "text": "Der Server hat nicht geantwortet. Versuch es gleich noch einmal.",
+    "retry": "Erneut versuchen"
+  },
+  "empty": {
+    "title": "Noch zu wenig für eine Geschichte",
+    "text": "Dieser Zeitraum hat weniger als 10 Wiedergaben. Wähle einen längeren oder komm später wieder.",
+    "all": "Gesamten Zeitraum zeigen",
+    "close": "Schließen"
+  },
+  "opening": {
+    "title": "Deine Hörgeschichte, {{period}}",
+    "text": "{{from}} bis {{to}}, aus deinem Verlauf. Tippen, wischen oder Pfeiltasten.",
+    "textDay": "{{date}}, aus deinem Verlauf. Tippen, wischen oder Pfeiltasten."
+  },
+  "hours": {
+    "hours_one": "Stunde Musik",
+    "hours_other": "Stunden Musik",
+    "minutes_one": "Minute Musik",
+    "minutes_other": "Minuten Musik",
+    "more": "{{percent}} mehr Zeit als im gleich langen Zeitraum davor.",
+    "less": "{{percent}} weniger Zeit als im gleich langen Zeitraum davor.",
+    "same": "Etwa so viel Zeit wie im gleich langen Zeitraum davor.",
+    "fullest": {
+      "day": "Dein vollster Tag: {{name}}.",
+      "month": "Dein vollster Monat: {{name}}.",
+      "year": "Dein vollstes Jahr: {{name}}."
+    },
+    "label": "Hörzeit je Zeitabschnitt; der vollste ist hervorgehoben"
+  },
+  "day": {
+    "title": "Dein größter Tag war der {{date}}",
+    "text": "<b>{{plays}}</b>, {{time}} Musik an einem {{weekday}}.",
+    "label": "Wiedergaben je Tag des Monats; der größte Tag ist hervorgehoben"
+  },
+  "streak": {
+    "days_one": "Tag am Stück",
+    "days_other": "Tage am Stück",
+    "text": "Vom {{from}} bis {{to}} hast du keinen Tag ausgelassen. Insgesamt lief an <b>{{active}} von {{days}} Tagen</b> Musik.",
+    "window": "Der Kreis zeigt {{from}} bis {{to}}.",
+    "label": "Jeder Tag im Kreis, die längste Serie ist innen markiert"
+  },
+  "hour": {
+    "title": "{{time}} ist deine Stunde",
+    "text": "<b>{{share}}</b> deines Hörens liegt zwischen {{from}} und {{to}}.",
+    "label": "Anteil des Hörens nach Uhrzeit"
+  },
+  "artist": {
+    "plays": "Dein meistgehörter Künstler: <b>{{value}}</b>, {{share}} von allem.",
+    "time": "Dein meistgehörter Künstler: <b>{{value}}</b>, {{share}} deiner Hörzeit."
+  },
+  "artists": {
+    "title": "Deine Top-Künstler",
+    "plays": "Nach Wiedergaben, {{from}} bis {{to}}.",
+    "time": "Nach Hörzeit, {{from}} bis {{to}}."
+  },
+  "song": {
+    "plays": "<b>{{value}}</b> gehört, öfter als jeden anderen Song.",
+    "time": "<b>{{value}}</b> davon, mehr als bei jedem anderen Song.",
+    "times_one": "einmal",
+    "times_other": "{{n}}-mal"
+  },
+  "songs": {
+    "title": "Deine Top-Songs",
+    "save": "Behalte sie: als Playlist in deinem Spotify-Konto speichern.",
+    "plays": "Nach Wiedergaben, {{from}} bis {{to}}.",
+    "time": "Nach Hörzeit, {{from}} bis {{to}}.",
+    "create": "Playlist erstellen",
+    "playlist": "Top-Songs, {{period}}"
+  },
+  "album": {
+    "plays": "Dein meistgehörtes Album: <b>{{value}}</b>.",
+    "time": "Dein meistgehörtes Album, <b>{{value}}</b> Hörzeit."
+  },
+  "session": {
+    "hours": "Stunden ohne Pause",
+    "minutes": "Minuten ohne Pause",
+    "text": "Deine längste Session: {{date}}, <b>{{songs}}</b>.",
+    "label": "Die längste Session auf einer Zeitleiste, von {{from}} bis {{to}}"
+  },
+  "first": {
+    "title": "Es begann mit {{song}}",
+    "text": "Von {{artist}}, am {{date}} um {{time}}."
+  },
+  "year": {
+    "title": "Deine Musik stammt aus der Zeit um {{year}}",
+    "text": "Das durchschnittliche Erscheinungsjahr der gehörten Alben.",
+    "label": "Durchschnittliches Erscheinungsjahr {{year}} auf einer Linie von {{from}} bis {{to}}"
+  },
+  "genres": {
+    "title": "Am liebsten: {{genre}}",
+    "text": "Wiedergaben nach Genre des Künstlers.",
+    "time": "Hörzeit nach Genre des Künstlers.",
+    "musicbrainz": "Genres teilweise von MusicBrainz."
+  },
+  "podcasts": {
+    "hours_one": "Stunde Podcasts und Hörbücher",
+    "hours_other": "Stunden Podcasts und Hörbücher",
+    "text": "Neben {{music}} Musik. Gesprochenes war <b>{{share}}</b> deiner Zeit.",
+    "music": "Musik",
+    "spoken": "Gesprochenes",
+    "label": "Musik {{music}}, Gesprochenes {{spoken}}"
+  },
+  "summary": {
+    "title": "{{period}} in Zahlen",
+    "text": "Vom {{from}} bis {{to}}.",
+    "again": "Nochmal ansehen",
+    "all": "Alle Statistiken",
+    "time": "Hörzeit",
+    "plays": "Wiedergaben",
+    "artist": "Top-Künstler",
+    "song": "Top-Song",
+    "album": "Top-Album",
+    "streak": "Längste Serie",
+    "day": "Größter Tag",
+    "hour": "Lieblingsstunde",
+    "streakDays_one": "{{n}} Tag",
+    "streakDays_other": "{{n}} Tage"
+  },
+  "count": {
+    "plays_one": "{{n}} Wiedergabe",
+    "plays_other": "{{n}} Wiedergaben",
+    "songs_one": "{{n}} Song",
+    "songs_other": "{{n}} Songs"
+  },
+  "openSpotify": "Spotify öffnen"
+}

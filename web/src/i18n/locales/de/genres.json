@@ -1,0 +1,25 @@
+{
+  "title": "Top-Genres",
+  "subtitle": "Jede Wiedergabe zählt in jedem Genre ihres Hauptkünstlers, deshalb ergeben die Anteile zusammen mehr als 100 %.",
+  "ranking": "Rangliste",
+  "plays_one": "{{value}} Wiedergabe",
+  "plays_other": "{{value}} Wiedergaben",
+  "artists": "Künstler in {{genre}}",
+  "topArtists": "Am meisten gehört:",
+  "loadMore": "Mehr laden",
+  "coverage": "{{percent}} der Wiedergaben haben ein Genre.",
+  "pending_one": "{{count}} Künstler wird noch nachgeschlagen.",
+  "pending_other": "{{count}} Künstler werden noch nachgeschlagen.",
+  "credit": "Genre-Daten teilweise von <mb>MusicBrainz</mb> (CC BY-NC-SA 3.0).",
+  "nothingInPeriod": "In diesem Zeitraum nichts gehört",
+  "empty": {
+    "title": "Noch keine Genres",
+    "off": "Spotify sendet neuen Apps keine Genres mehr. Wer diesen Server betreibt, kann mit GENRE_LOOKUP=musicbrainz die Genres bei musicbrainz.org nachschlagen lassen.",
+    "waiting": "Der Server schlägt die Genres gerade bei MusicBrainz nach, etwa ein Künstler pro Sekunde. Schau später wieder vorbei."
+  },
+  "timeline": {
+    "title": "Genres im Zeitverlauf",
+    "description": "Die führenden Genres, gleiche Skala in jeder Zeile. Eine Wiedergabe kann für mehrere zählen.",
+    "empty": "Keine Genres in diesem Zeitraum"
+  }
+}

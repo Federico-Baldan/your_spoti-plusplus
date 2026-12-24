@@ -1,0 +1,81 @@
+{
+  "title": "Calendario degli ascolti",
+  "subtitle": "I giorni in cui hai ascoltato musica, e quanto.",
+  "prevYear": "Anno precedente",
+  "nextYear": "Anno successivo",
+  "selectYear": "Scegli l'anno",
+  "closeDay": "Chiudi il giorno",
+  "stats": {
+    "label": "Dati principali",
+    "plays": "Riproduzioni {{year}}",
+    "activeDays": "Giorni attivi",
+    "ofDays": "su {{n}} giorni",
+    "topDay": "Giorno record",
+    "topDayPlays_one": "{{n}} riproduzione",
+    "topDayPlays_many": "{{n}} riproduzioni",
+    "topDayPlays_other": "{{n}} riproduzioni",
+    "longestStreak": "Serie più lunga {{year}}",
+    "longestStreakEver": "Serie più lunga di sempre",
+    "currentStreak": "Serie attuale"
+  },
+  "panel": {
+    "title": "Riproduzioni al giorno {{year}}",
+    "description": "Una barra per giorno: più è alta, più hai ascoltato. La linea sotto continua finché non salti un giorno.",
+    "timezone": "Giorni nel fuso orario {{timezone}}."
+  },
+  "day": {
+    "title": "Cronologia del {{date}}",
+    "description": "Tutti i brani di questo giorno (00:00–23:59, {{timezone}}).",
+    "yourTimezone": "il tuo fuso orario",
+    "label": "{{date}}: {{plays}}, {{minutes}}",
+    "empty": "{{date}}: nessun ascolto",
+    "future": "{{date}}: deve ancora arrivare",
+    "inStreak": "{{label}}, nella tua serie più lunga",
+    "plays_one": "Ascolto",
+    "plays_many": "Ascolti",
+    "plays_other": "Ascolti",
+    "listened": "ascoltati"
+  },
+  "legend": {
+    "plays": "Ascolti del giorno",
+    "none": "Nessun ascolto",
+    "streak": "Serie più lunga",
+    "weekend": "Fine settimana"
+  },
+  "months": [
+    "gen",
+    "feb",
+    "mar",
+    "apr",
+    "mag",
+    "giu",
+    "lug",
+    "ago",
+    "set",
+    "ott",
+    "nov",
+    "dic"
+  ],
+  "days_one": "{{n}} giorno",
+  "days_many": "{{n}} giorni",
+  "days_other": "{{n}} giorni",
+  "minutes": "{{n}} min",
+  "streak": {
+    "none": "Nessuna serie",
+    "startHint": "Ascolta qualcosa oggi per iniziare una nuova serie.",
+    "activeToday": "Dal {{date}}, oggi già contato.",
+    "notYetToday": "Oggi non hai ancora ascoltato nulla: ascolta qualcosa per non interrompere la serie."
+  },
+  "prevMonth": "Mese precedente",
+  "nextMonth": "Mese successivo",
+  "month": "{{month}}, {{plays}}",
+  "topDayFlag": "Giorno top: {{n}}",
+  "table": {
+    "date": "Giorno",
+    "plays": "Ascolti",
+    "minutes": "Minuti"
+  },
+  "playCount_one": "{{n}} ascolto",
+  "playCount_other": "{{n}} ascolti",
+  "playCount_many": "{{n}} ascolti"
+}

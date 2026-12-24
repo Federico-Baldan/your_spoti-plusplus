@@ -1,0 +1,125 @@
+{
+  "allStats": {
+    "albumYear": {
+      "description": "How old the music you listen to is",
+      "title": "Avg. album release year",
+      "valueLabel": "released on average"
+    },
+    "artistsPerSong": {
+      "description": "Average number on a song",
+      "title": "Avg. artists per song",
+      "valueLabel": "artists per song"
+    },
+    "differentArtists": {
+      "description": "Number of different artists per time period",
+      "title": "Different artists",
+      "valueLabel": "Artists",
+      "average": {
+        "hour": "Average per hour",
+        "day": "Average per day",
+        "week": "Average per week",
+        "month": "Average per month",
+        "year": "Average per year"
+      }
+    },
+    "songs": {
+      "description": "Number of songs per time period",
+      "title": "Songs listened",
+      "valueLabel": "Songs"
+    },
+    "subtitle": "Everything about your listening in the selected period",
+    "time": {
+      "description": "Minutes per time period",
+      "title": "Time listened",
+      "valueLabel": "Minutes"
+    },
+    "title": "All stats",
+    "kpi": {
+      "label": "Chart shown",
+      "time": "Time listened",
+      "plays": "Plays",
+      "songs": "Different songs",
+      "artists": "Different artists"
+    },
+    "differentSongs": {
+      "title": "Different songs",
+      "description": "Number of different songs per time period",
+      "valueLabel": "Songs"
+    }
+  },
+  "latestReport": {
+    "fallback": "View and share",
+    "title": "Your latest listening report",
+    "open": "Open"
+  },
+  "listeningByHour": {
+    "columns": {
+      "minutes": "Minutes",
+      "share": "Share",
+      "songs": "Songs",
+      "time": "Time"
+    },
+    "descriptionDuration": "Share of listening time per hour",
+    "descriptionSongs": "Share of songs per hour",
+    "emptyText": "Here you can see what time of day you listen to music.",
+    "emptyTitle": "No data in this period",
+    "footer": "{{amount}} of {{total}}",
+    "hourRange": "{{from}} to {{to}}",
+    "minutesAmount": "{{value}} min",
+    "ofYourListening": "of your listening",
+    "songsAmount": "{{value}} songs",
+    "title": "Time of day",
+    "calendar": "Open the listening calendar",
+    "busiest": "busiest hour"
+  },
+  "page": {
+    "title": "Home"
+  },
+  "headline": {
+    "sentence": "{{time}} of music {{period}}: {{plays}} of {{songs}} by {{artists}}.",
+    "hours_one": "{{n}} hour",
+    "hours_other": "{{n}} hours",
+    "minutes_one": "{{n}} minute",
+    "minutes_other": "{{n}} minutes",
+    "plays_one": "{{n}} play",
+    "plays_other": "{{n}} plays",
+    "songs_one": "{{n}} song",
+    "songs_other": "{{n}} songs",
+    "artists_one": "{{n}} artist",
+    "artists_other": "{{n}} artists",
+    "period": {
+      "today": "today",
+      "week": "this week",
+      "month": "this month",
+      "year": "this year",
+      "all": "so far",
+      "custom": "in this period"
+    },
+    "previous": "the same-length period before ({{range}})"
+  },
+  "empty": {
+    "today": "No music yet today.",
+    "period": "No music {{period}}.",
+    "text": "What you play on Spotify shows up here on its own.",
+    "showWeek": "Show this week",
+    "showAll": "Show all time"
+  },
+  "accountEmpty": {
+    "title": "Nothing recorded yet",
+    "text": "Songs you play from now on are recorded automatically. To see earlier years, import your Spotify data export.",
+    "import": "Import your history"
+  },
+  "timeline": {
+    "label": "Time listened per period",
+    "value": "listened",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "none": "Nothing was played in this period."
+  },
+  "top": {
+    "artists": "Top artists",
+    "songs": "Top songs",
+    "allArtists": "All top artists",
+    "allSongs": "All top songs"
+  }
+}

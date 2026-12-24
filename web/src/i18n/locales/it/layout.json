@@ -1,0 +1,131 @@
+{
+  "appShell": {
+    "loading": "Caricamento di your_spoti++ …",
+    "navigationDescription": "Pagine di your_spoti++",
+    "navigationTitle": "Navigazione",
+    "openNavigation": "Apri la navigazione",
+    "skipToContent": "Vai al contenuto"
+  },
+  "guest": {
+    "adminBanner": "Stai guardando l'account di <strong>{{name}}</strong> come amministratore. Non puoi fare modifiche.",
+    "backToAccount": "Torna al mio account",
+    "guestBanner": "Stai guardando le statistiche di <strong>{{name}}</strong> come ospite. Non puoi fare modifiche.",
+    "leave": "Esci dalla vista ospite"
+  },
+  "login": {
+    "documentTitle": "Accedi – your_spoti++",
+    "errors": {
+      "accessDenied": "Hai annullato l'accesso su Spotify.",
+      "failed": "Accesso non riuscito ({{code}}). Riprova.",
+      "me": "Spotify ha rifiutato di condividere il profilo di questo account. Nella dashboard sviluppatori di Spotify aggiungi l'account in User Management; il proprietario dell'app deve avere Spotify Premium.",
+      "state": "L'accesso è scaduto o è stato avviato in un'altra scheda. Riprova."
+    },
+    "hour": "{{hour}}:00",
+    "intro": "Accedi con il tuo account Spotify. Da quel momento questo server registra quello che ascolti e ti mostra classifiche, cronologia, sessioni e brani saltati.",
+    "remember": "Resta collegato (alla prossima visita vai direttamente su Spotify)",
+    "selfHosted": "Ospitato in proprio. I tuoi dati restano su questo server.",
+    "signIn": "Accedi con Spotify",
+    "title": "Quello che ascolti, ora per ora."
+  },
+  "logout": {
+    "loading": "Disconnessione in corso …",
+    "title": "Disconnessione"
+  },
+  "notFound": {
+    "home": "Vai alla home",
+    "subtitle": "Questo indirizzo non esiste in your_spoti++.",
+    "title": "Pagina non trovata"
+  },
+  "reconnectBanner": {
+    "dismiss": "Nascondi l'avviso",
+    "missingScopes": "Le nuove funzioni come lo skip tracker, le playlist, i brani che ti piacciono e le nuove uscite richiedono altri permessi di Spotify. Ricollega una volta il tuo account per attivarle.",
+    "noToken": "Manca il collegamento al tuo account Spotify. Senza, non vengono registrati nuovi brani e non funzionano lo skip tracker, le playlist e i brani che ti piacciono.",
+    "title": "Ricollega Spotify"
+  },
+  "registrationsDisabled": {
+    "documentTitle": "Registrazione chiusa – your_spoti++",
+    "text": "In questo momento nessuno può registrarsi su questo server. Un amministratore può riaprire le registrazioni in Impostazioni → Amministrazione. Se hai già un account, accedi con lo stesso account Spotify.",
+    "title": "Al momento non sono ammessi nuovi account",
+    "toLogin": "Vai all'accesso"
+  },
+  "releaseNotes": {
+    "title": "Note di rilascio",
+    "installed": "Installata: {{version}}",
+    "open": "Mostra le note di rilascio"
+  },
+  "sidebar": {
+    "account": "Account",
+    "groups": {
+      "general": "Generale",
+      "library": "Libreria",
+      "others": "Con gli altri",
+      "tops": "Classifiche"
+    },
+    "guestAt": "Ospite di {{name}}",
+    "items": {
+      "affinity": "Affinità",
+      "allStats": "Tutte le statistiche",
+      "backups": "Backup delle playlist",
+      "calendar": "Calendario degli ascolti",
+      "cleanup": "Pulizia",
+      "home": "Home",
+      "rediscover": "Preferiti dimenticati",
+      "sessions": "Sessioni più lunghe",
+      "skips": "Brani saltati",
+      "sources": "Fonti di ascolto",
+      "spotifyTop": "Classifiche di Spotify",
+      "superlikes": "Superlike",
+      "topAlbums": "Album top",
+      "topArtists": "Artisti top",
+      "topSongs": "Brani top",
+      "reports": "Resoconti di ascolto",
+      "podcasts": "Podcast",
+      "onThisDay": "In questo giorno",
+      "newReleases": "Nuove uscite",
+      "topGenres": "Generi top"
+    },
+    "logout": "Esci",
+    "mainNavigation": "Navigazione principale",
+    "settings": "Impostazioni",
+    "share": {
+      "button": "Condividi la pagina",
+      "copied": "Link a questa pagina copiato",
+      "copiedHint": "Contiene il periodo selezionato e il tuo token pubblico.",
+      "link": "Link a questa pagina",
+      "noLink": "Non c'è ancora un link pubblico.",
+      "noLinkHint": "Crealo in Impostazioni → Account → Link pubblico.",
+      "open": "Apri"
+    },
+    "updateAvailable": "È disponibile una nuova versione",
+    "viewing": "Stai guardando: {{name}}"
+  },
+  "spotifyExpiry": {
+    "button": "Accedi di nuovo",
+    "text": "L'accesso a Spotify scade il {{date}}. Accedi di nuovo prima di allora, altrimenti gli ascolti non vengono più registrati.",
+    "title": "Il tuo accesso a Spotify sta per scadere"
+  },
+  "spotifyPause": {
+    "text": "Spotify non accetta richieste dalla tua app fino alle {{time}} (limite di richieste raggiunto). Alcune funzioni sono in pausa fino ad allora."
+  },
+  "nav": {
+    "listening": "Ascolto",
+    "charts": "Classifiche",
+    "library": "Libreria",
+    "settings": "Impostazioni",
+    "menu": "Menu",
+    "sections": "Sezioni",
+    "pages": "Pagine della sezione"
+  },
+  "account": {
+    "open": "Account e aspetto",
+    "theme": "Tema",
+    "themeFollow": "Sistema",
+    "themeLight": "Chiaro",
+    "themeDark": "Scuro",
+    "language": "Lingua"
+  },
+  "attribution": {
+    "text": "Dati musicali e copertine da",
+    "home": "Spotify, apre spotify.com"
+  }
+}

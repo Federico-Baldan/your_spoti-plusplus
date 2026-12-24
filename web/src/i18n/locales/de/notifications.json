@@ -1,0 +1,86 @@
+{
+  "setup": {
+    "title": "Apprise ist nicht eingerichtet",
+    "admin": "Setze APPRISE_API_URL und entweder APPRISE_CONFIG_KEY oder APPRISE_URLS in der Umgebung des Servers und starte neu. Die App spricht nur mit deiner eigenen Apprise-API.",
+    "user": "Wer diesen Server betreibt, hat keine Benachrichtigungen eingerichtet."
+  },
+  "mine": {
+    "title": "Deine Benachrichtigungen",
+    "description": "Die Nachrichten gehen an das Ziel, das der Betreiber dieses Servers eingerichtet hat; er kann sie dort lesen."
+  },
+  "server": {
+    "title": "Server-Benachrichtigungen",
+    "description": "Zu allen Konten dieses Servers."
+  },
+  "categories": {
+    "music": "Neue Musik",
+    "playlists": "Playlists und Bibliothek",
+    "recaps": "Rückblicke",
+    "problems": "Probleme",
+    "security": "Sicherheit",
+    "system": "System"
+  },
+  "events": {
+    "new_releases": "Neue Veröffentlichungen",
+    "heavy_artist": "Neuer Lieblingskünstler",
+    "songs_removed": "Songs fehlen in einer Playlist",
+    "collaborator_added": "Von anderen hinzugefügte Songs",
+    "duplicates": "Neue Duplikate",
+    "often_skipped": "Oft übersprungene Songs",
+    "weekly": "Wochenrückblick",
+    "monthly": "Monatsrückblick",
+    "yearly": "Jahresrückblick",
+    "on_this_day": "An diesem Tag",
+    "top_changes": "Änderungen bei deinen Spotify-Topkünstlern",
+    "reconnect": "Spotify-Verbindung verloren",
+    "token_expiry": "Spotify-Anmeldung läuft bald ab",
+    "quota": "Spotify-Kontingent aufgebraucht",
+    "sync_stale": "6 Stunden ohne Synchronisation",
+    "skips_failing": "Skip-Tracker schlägt fehl",
+    "backup_failed": "Playlist-Backup fehlgeschlagen",
+    "cleanup_partial": "Aufräumen unvollständig",
+    "import_failed": "Import fehlgeschlagen",
+    "new_account": "Neues Konto",
+    "mcp_connected": "App über MCP verbunden",
+    "api_key": "Neuer API-Schlüssel",
+    "share_enabled": "Öffentlicher Link aktiviert",
+    "import_finished": "Import abgeschlossen",
+    "app_updated": "App aktualisiert"
+  },
+  "delivery": {
+    "title": "Versand",
+    "mode": {
+      "key": "Nutzt eine in deiner Apprise-API gespeicherte Konfiguration.",
+      "urls": "Schickt die Adressen aus APPRISE_URLS mit jeder Nachricht. Tags gelten dabei nicht."
+    },
+    "tag": "Tag für {{category}}",
+    "tagsHint": "Nur mit gespeicherter Konfiguration: Die Nachricht geht an die Dienste mit diesem Tag. Leer: APPRISE_TAG, sonst die Dienste ohne Tag.",
+    "quietStart": "Ruhezeit von",
+    "quietEnd": "Ruhezeit bis",
+    "quietHint": "Serverzeit. Dazwischen wird nichts gesendet, es folgt danach.",
+    "digestTime": "Uhrzeit für tägliche und regelmäßige Nachrichten",
+    "maxPerDay": "Höchstens Nachrichten pro Tag",
+    "maxHint": "0 = ohne Grenze. Die letzte des Tages fasst den Rest zusammen.",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "saveFailed": "Speichern fehlgeschlagen: {{error}}",
+    "test": "Testen",
+    "testSent": "Gesendet.",
+    "testFailed": "Nicht gesendet: {{reason}}.",
+    "lastError": "Der letzte Versand ist fehlgeschlagen ({{date}}): {{reason}}."
+  },
+  "codes": {
+    "blocked": "die Adresse ist nicht erlaubt",
+    "unreachable": "Apprise ist nicht erreichbar",
+    "timeout": "Apprise hat nicht rechtzeitig geantwortet",
+    "redirect": "Apprise leitet weiter, nutze die endgültige Adresse",
+    "auth": "Apprise hat die Anmeldung abgelehnt",
+    "not_found": "Apprise kennt diese Adresse oder Konfiguration nicht",
+    "no_targets": "es gibt kein Ziel",
+    "partial": "Apprise konnte nicht an jeden Dienst zustellen, oder kein Dienst den Tag hat",
+    "bad_request": "Apprise hat die Nachricht abgelehnt",
+    "busy": "Apprise ist ausgelastet",
+    "server_error": "Apprise hat einen Fehler gemeldet",
+    "error": "die Nachricht konnte nicht gesendet werden"
+  }
+}

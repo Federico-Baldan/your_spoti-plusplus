@@ -1,0 +1,27 @@
+{
+  "title": "Generi top",
+  "subtitle": "Ogni riproduzione conta in tutti i generi del suo artista principale, quindi le quote superano il 100%.",
+  "ranking": "Classifica",
+  "plays_one": "{{value}} riproduzione",
+  "plays_many": "{{value}} riproduzioni",
+  "plays_other": "{{value}} riproduzioni",
+  "artists": "Artisti di {{genre}}",
+  "topArtists": "Più ascoltati:",
+  "loadMore": "Carica altro",
+  "coverage": "Il {{percent}} delle riproduzioni ha un genere.",
+  "pending_one": "{{count}} artista è ancora in attesa della ricerca.",
+  "pending_many": "{{count}} artisti sono ancora in attesa della ricerca.",
+  "pending_other": "{{count}} artisti sono ancora in attesa della ricerca.",
+  "credit": "Dati sui generi in parte da <mb>MusicBrainz</mb> (CC BY-NC-SA 3.0).",
+  "nothingInPeriod": "Nessun ascolto in questo periodo",
+  "empty": {
+    "title": "Ancora nessun genere",
+    "off": "Spotify non invia più i generi alle nuove app. Chi gestisce questo server può impostare GENRE_LOOKUP=musicbrainz per cercarli su musicbrainz.org.",
+    "waiting": "Il server sta cercando i generi su MusicBrainz, circa un artista al secondo. Torna più tardi."
+  },
+  "timeline": {
+    "title": "Generi nel tempo",
+    "description": "I generi principali, stessa scala in ogni riga. Un ascolto può contare per più generi.",
+    "empty": "Nessun genere in questo periodo"
+  }
+}

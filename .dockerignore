@@ -1,0 +1,15 @@
+.git
+.github
+.idea
+# secrets, also in sub folders: none of them may reach a build layer or cache
+**/.env
+**/.env.*
+**/*.env
+**/.npmrc
+**/*.pem
+**/*.key
+**/node_modules
+web/dist
+web/test-results
+bin
+docs

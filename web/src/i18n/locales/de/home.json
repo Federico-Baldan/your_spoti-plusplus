@@ -1,0 +1,125 @@
+{
+  "allStats": {
+    "albumYear": {
+      "description": "Wie alt die Musik ist, die du hörst",
+      "title": "Ø Erscheinungsjahr der Alben",
+      "valueLabel": "im Schnitt erschienen"
+    },
+    "artistsPerSong": {
+      "description": "Im Schnitt je Song",
+      "title": "Ø Artists pro Song",
+      "valueLabel": "Artists pro Song"
+    },
+    "differentArtists": {
+      "description": "Anzahl verschiedener Artists je Zeitabschnitt",
+      "title": "Verschiedene Artists",
+      "valueLabel": "Artists",
+      "average": {
+        "hour": "Durchschnitt je Stunde",
+        "day": "Durchschnitt je Tag",
+        "week": "Durchschnitt je Woche",
+        "month": "Durchschnitt je Monat",
+        "year": "Durchschnitt je Jahr"
+      }
+    },
+    "songs": {
+      "description": "Anzahl Songs je Zeitabschnitt",
+      "title": "Songs gehört",
+      "valueLabel": "Songs"
+    },
+    "subtitle": "Alles über dein Hören im gewählten Zeitraum",
+    "time": {
+      "description": "Minuten je Zeitabschnitt",
+      "title": "Zeit gehört",
+      "valueLabel": "Minuten"
+    },
+    "title": "Alle Statistiken",
+    "kpi": {
+      "label": "Angezeigtes Diagramm",
+      "time": "Hörzeit",
+      "plays": "Wiedergaben",
+      "songs": "Verschiedene Songs",
+      "artists": "Verschiedene Künstler"
+    },
+    "differentSongs": {
+      "title": "Verschiedene Songs",
+      "description": "Anzahl verschiedener Songs pro Zeitraum",
+      "valueLabel": "Songs"
+    }
+  },
+  "latestReport": {
+    "fallback": "Ansehen und teilen",
+    "title": "Dein neuester Hörbericht",
+    "open": "Öffnen"
+  },
+  "listeningByHour": {
+    "columns": {
+      "minutes": "Minuten",
+      "share": "Anteil",
+      "songs": "Songs",
+      "time": "Uhrzeit"
+    },
+    "descriptionDuration": "Anteil der Hörzeit je Uhrzeit",
+    "descriptionSongs": "Anteil der Songs je Uhrzeit",
+    "emptyText": "Hier siehst du, zu welcher Tageszeit du Musik hörst.",
+    "emptyTitle": "Keine Daten in diesem Zeitraum",
+    "footer": "{{amount}} von {{total}}",
+    "hourRange": "{{from}} bis {{to}}",
+    "minutesAmount": "{{value}} Min.",
+    "ofYourListening": "deines Hörens",
+    "songsAmount": "{{value}} Songs",
+    "title": "Tagesverteilung",
+    "calendar": "Hörkalender öffnen",
+    "busiest": "stärkste Stunde"
+  },
+  "page": {
+    "title": "Start"
+  },
+  "headline": {
+    "sentence": "{{time}} Musik {{period}}: {{plays}} von {{songs}} von {{artists}}.",
+    "hours_one": "{{n}} Stunde",
+    "hours_other": "{{n}} Stunden",
+    "minutes_one": "{{n}} Minute",
+    "minutes_other": "{{n}} Minuten",
+    "plays_one": "{{n}} Wiedergabe",
+    "plays_other": "{{n}} Wiedergaben",
+    "songs_one": "{{n}} Song",
+    "songs_other": "{{n}} Songs",
+    "artists_one": "{{n}} Artist",
+    "artists_other": "{{n}} Artists",
+    "period": {
+      "today": "heute",
+      "week": "in dieser Woche",
+      "month": "in diesem Monat",
+      "year": "in diesem Jahr",
+      "all": "bisher",
+      "custom": "in diesem Zeitraum"
+    },
+    "previous": "im gleich langen Zeitraum davor ({{range}})"
+  },
+  "empty": {
+    "today": "Heute noch keine Musik.",
+    "period": "Keine Musik {{period}}.",
+    "text": "Was du auf Spotify hörst, erscheint hier von selbst.",
+    "showWeek": "Diese Woche zeigen",
+    "showAll": "Gesamte Zeit zeigen"
+  },
+  "accountEmpty": {
+    "title": "Noch nichts aufgezeichnet",
+    "text": "Ab jetzt wird automatisch aufgezeichnet, was du hörst. Für frühere Jahre importiere deinen Spotify-Datenexport.",
+    "import": "Verlauf importieren"
+  },
+  "timeline": {
+    "label": "Hörzeit je Zeitabschnitt",
+    "value": "gehört",
+    "hours": "Stunden",
+    "minutes": "Minuten",
+    "none": "In diesem Zeitraum wurde nichts gehört."
+  },
+  "top": {
+    "artists": "Top-Artists",
+    "songs": "Top-Songs",
+    "allArtists": "Alle Top-Artists",
+    "allSongs": "Alle Top-Songs"
+  }
+}

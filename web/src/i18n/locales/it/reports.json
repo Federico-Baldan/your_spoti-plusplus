@@ -1,0 +1,52 @@
+{
+  "list": {
+    "title": "Resoconti di ascolto",
+    "subtitle": "Sguardi indietro sui tuoi ascolti, creati da un'IA tramite il server MCP. Puoi condividerli uno per uno.",
+    "uploadZip": "Carica ZIP",
+    "emptyTitle": "Ancora nessun resoconto di ascolto",
+    "emptyText": "Collega Claude o ChatGPT al server MCP (Impostazioni → MCP) e scrivi, per esempio: “Creami un resoconto di ascolto del 2026 e salvalo.” L'IA analizza i tuoi dati, costruisce una pagina tutta sua e la salva qui.",
+    "emptyZip": "Puoi anche caricare una pagina già pronta come ZIP (index.html più script, immagini, SVG)."
+  },
+  "byline": {
+    "by": "di {{name}}",
+    "updated": "aggiornato {{time}}"
+  },
+  "card": {
+    "shared": "Condiviso"
+  },
+  "period": {
+    "from": "dal {{date}}",
+    "to": "fino al {{date}}"
+  },
+  "view": {
+    "backLabel": "Torna a tutti i resoconti",
+    "backTitle": "Tutti i resoconti",
+    "fullscreen": "Schermo intero",
+    "files": "File",
+    "filesDescription_one": "{{count}} file, {{size}}",
+    "filesDescription_many": "{{count}} file, {{size}}",
+    "filesDescription_other": "{{count}} file, {{size}}",
+    "replaceZip": "Sostituisci con ZIP",
+    "confirmDeleteTitle": "Eliminare il resoconto?",
+    "confirmDeleteDescription": "“{{title}}” verrà eliminato con tutti i suoi file. Un link condiviso smetterà di funzionare.",
+    "deleted": "Resoconto eliminato",
+    "deleteFailed": "Impossibile eliminare: {{error}}"
+  },
+  "share": {
+    "title": "Condividi",
+    "description": "Con il link, chi lo ha vede solo questo resoconto, senza accedere. Le altre tue statistiche restano private.",
+    "publicLink": "Link pubblico",
+    "linkOn": "Il link pubblico è attivo",
+    "linkOff": "Il link pubblico è disattivato",
+    "changeFailed": "Modifica non riuscita: {{error}}",
+    "linkLabel": "Link da condividere",
+    "shareButton": "Condividi …",
+    "hint": "Se disattivi il link, smette di funzionare. Riattivandolo se ne crea uno nuovo."
+  },
+  "upload": {
+    "replaced": "File sostituiti",
+    "uploaded": "Resoconto caricato",
+    "failed": "Caricamento non riuscito",
+    "title": "File ZIP con index.html e altri file (max. 30 MB)"
+  }
+}

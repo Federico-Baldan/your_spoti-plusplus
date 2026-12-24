@@ -1,0 +1,135 @@
+{
+  "title": "Fonti di ascolto",
+  "subtitle": "Da dove ascolti: brani che ti piacciono, playlist, album o singoli brani.",
+  "types": {
+    "collection": "Brani che ti piacciono",
+    "playlist": "Playlist",
+    "album": "Album",
+    "artist": "Artisti",
+    "show": "Podcast",
+    "none": "Ricerca/singolo brano/radio",
+    "other": "Altro"
+  },
+  "names": {
+    "collection": "Brani che ti piacciono",
+    "playlist": "Playlist sconosciuta",
+    "private": "Playlist privata",
+    "none": "Ricerca/singolo brano/radio",
+    "album": "Album sconosciuto",
+    "artist": "Artista sconosciuto",
+    "show": "Podcast sconosciuto",
+    "unknown": "Fonte sconosciuta"
+  },
+  "skipRate": "{{rate}} saltate ({{skips}} su {{events}})",
+  "countWithSkips": "{{n}}, di cui {{skips}} saltate",
+  "history": {
+    "entries": "Nell'esportazione dei dati",
+    "chosen": "Avviati da te",
+    "passive": "Riprodotti in automatico"
+  },
+  "collecting": {
+    "title": "Le fonti vengono raccolte da ora",
+    "text": "D'ora in poi il server salva per ogni riproduzione la fonte da cui è stata avviata (brani che ti piacciono, playlist, album, ricerca). Appena ascolti musica, qui compaiono i primi valori. Le riproduzioni precedenti e importate non hanno una fonte."
+  },
+  "since": "La fonte è salvata solo dal {{date}}. Le riproduzioni precedenti e importate contano come “sconosciute”.",
+  "stats": {
+    "known": "Riproduzioni con fonte nota",
+    "ofPlays": "su {{n}}",
+    "fromCollection": "Dai brani che ti piacciono",
+    "fromPlaylists": "Dalle playlist",
+    "unknown": "Riproduzioni senza fonte",
+    "unknownHint": "sconosciute"
+  },
+  "noKnown": {
+    "title": "Nessuna riproduzione con fonte nota",
+    "text": "Nel periodo selezionato non ci sono riproduzioni con una fonte salvata. Scegli un periodo più recente qui sopra."
+  },
+  "split": {
+    "label": "Asse del tempo",
+    "ariaLabel": "Asse del tempo per l'andamento",
+    "day": "Giorno",
+    "week": "Settimana",
+    "month": "Mese",
+    "year": "Anno"
+  },
+  "distribution": {
+    "title": "Distribuzione per tipo",
+    "description": "Quota delle riproduzioni con fonte nota"
+  },
+  "chart": {
+    "byTypeTitle": "Andamento per tipo",
+    "byTypeDescription": "Riproduzioni con fonte nota per periodo",
+    "weekFrom": "Settimana del {{date}}",
+    "noPlays": "Nessuna riproduzione con una fonte",
+    "empty": "Nessun andamento in questo periodo",
+    "period": "Periodo",
+    "plays": "Riproduzioni"
+  },
+  "top": {
+    "title": "Fonti principali",
+    "description": "Fai clic su una fonte per vedere brani, andamento, ora del giorno e salti. Percentuale di salti = saltate mentre riproducevi proprio da quella fonte (skip tracker, stesso periodo)",
+    "empty": "Nessuna fonte in questo periodo"
+  },
+  "plays_one": "{{n}} riproduzione",
+  "plays_many": "{{n}} riproduzioni",
+  "plays_other": "{{n}} riproduzioni",
+  "playsExact_one": "{{n}} riproduzione",
+  "playsExact_many": "{{n}} riproduzioni",
+  "playsExact_other": "{{n}} riproduzioni",
+  "detail": {
+    "source": "Fonte di ascolto",
+    "typeSource": "{{type}} · Fonte di ascolto",
+    "allSources": "Tutte le fonti",
+    "openInSpotify": "Apri in Spotify",
+    "artistStats": "Statistiche dell'artista",
+    "albumStats": "Statistiche dell'album",
+    "noneSelected": {
+      "title": "Nessuna fonte selezionata",
+      "text": "Scegli una fonte in “Fonti di ascolto”."
+    },
+    "since": "La fonte è salvata solo dal {{date}}. Qui mancano le riproduzioni precedenti e importate.",
+    "emptyPeriod": {
+      "title": "Niente da questa fonte nel periodo selezionato",
+      "text": "Scegli un altro periodo qui sopra."
+    },
+    "songs": {
+      "title": "Brani di questa fonte",
+      "description": "Prima i più riprodotti. Salti = saltate mentre riproducevi da questa fonte.",
+      "descriptionLimited": "Prima i più riprodotti (i primi {{nb}}). Salti = saltate mentre riproducevi da questa fonte.",
+      "empty": "Nessun brano"
+    },
+    "mostSkipped": {
+      "title": "I più saltati",
+      "description": "La percentuale di salti più alta in questa fonte, da 2 riproduzioni misurate",
+      "empty": {
+        "title": "Niente di saltato",
+        "text": "In questa fonte lo skip tracker non ha misurato e saltato nessun brano più di una volta."
+      }
+    },
+    "tiles": {
+      "plays": "Riproduzioni",
+      "share": "{{share}} di tutte le riproduzioni con una fonte",
+      "listeningTime": "Tempo di ascolto",
+      "songs": "Brani diversi",
+      "skipRate": "Percentuale di salti",
+      "notMeasured": "non ancora misurata"
+    },
+    "lastPlayed": "ultimo ascolto {{time}}",
+    "skippedOf": "{{skips}} su {{total}} saltate",
+    "timeline": {
+      "title": "Andamento",
+      "description": "Riproduzioni da questa fonte per periodo"
+    },
+    "hours": {
+      "title": "Ora del giorno",
+      "description": "Quando ascolti da questa fonte (riproduzioni per ora)",
+      "range": "{{hour}}:00 – {{hour}}:59",
+      "empty": "Nessuna riproduzione",
+      "hour": "Ora"
+    },
+    "artists": {
+      "title": "Artisti",
+      "description": "I più ascoltati da questa fonte"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "title": "Brani saltati",
+  "subtitle": "Quali brani salti e quali ascolti fino alla fine.",
+  "loadMore": "Carica altro",
+  "listened": "In media {{listened}} su {{duration}} ({{rate}})",
+  "trackedSince": "dal {{date}}",
+  "measured": {
+    "heading": "Salti misurati",
+    "since": "Lo skip tracker misura {{since}}",
+    "events": "Riproduzioni registrate",
+    "skipped": "Di cui saltate",
+    "rate": "Percentuale di salti",
+    "partial": "Lo skip tracker è attivo solo dal {{date}}. Per il tempo precedente nel periodo selezionato non ci sono dati.",
+    "panelDescription": "Contato quando salti un brano prima che finisca. Sotto ogni brano vedi “saltate/riproduzioni” per fonte."
+  },
+  "disabled": {
+    "title": "Lo skip tracker è disattivato",
+    "toSettings": "Vai alle impostazioni",
+    "text": "Attivalo nelle impostazioni, in Statistiche. Da quel momento il server misura quali brani salti prima della fine. Fino ad allora vedi solo la stima dalla cronologia qui sotto."
+  },
+  "waiting": {
+    "title": "Ancora nessuna misurazione",
+    "reconnect": "Ricollega Spotify",
+    "text": "D'ora in poi lo skip tracker registra mentre ascolti Spotify. Gli serve il permesso Spotify “{{scope}}”.",
+    "missingScope": "Questo permesso manca ancora. Ricollega Spotify per poter misurare i salti."
+  },
+  "empty": {
+    "title": "Nessuna riproduzione in questo periodo",
+    "text": "Lo skip tracker non ha registrato nulla nel periodo selezionato. Scegli un altro periodo qui sopra."
+  },
+  "noSkips": {
+    "title": "Nessun brano saltato",
+    "text": "Nel periodo selezionato hai ascoltato tutti i brani fino alla fine."
+  },
+  "history": {
+    "heading": "Dall'esportazione dei dati",
+    "range": "Esportazione dal {{first}} al {{last}}",
+    "noImport": {
+      "title": "Nessuna esportazione dei dati importata",
+      "text": "Questa sezione si riempie importando la cronologia di streaming estesa di Spotify. Contiene anche le riproduzioni sotto i 30 secondi e mostra se hai avviato tu un brano o se è partito in automatico."
+    },
+    "entries": "Voci nel periodo",
+    "chosen": "Avviati da te",
+    "passive": "Riprodotti in automatico",
+    "ofWhichSkipped": "di cui {{n}} saltati",
+    "panelDescription": "Comprende le riproduzioni sotto i 30 secondi. “Avviato da te”: hai fatto clic sul brano. “Riprodotto in automatico”: è partito da solo come brano successivo.",
+    "noSkips": {
+      "title": "Nessun salto nell'esportazione dei dati",
+      "text": "L'esportazione non contiene salti nel periodo selezionato."
+    }
+  },
+  "estimated": {
+    "heading": "Stima dalla cronologia",
+    "panelDescription": "Stimati dagli intervalli nella cronologia: se il brano successivo inizia molto prima della fine di questo, conta come terminato in anticipo. Spotify non salva affatto le riproduzioni sotto i 30 secondi, quindi qui mancano i salti rapidi.",
+    "empty": {
+      "title": "Nessun brano terminato in anticipo",
+      "text": "Nel periodo selezionato non ci sono brani che, secondo la cronologia, siano stati interrotti prima della fine."
+    }
+  },
+  "table": {
+    "unknownSong": "Brano sconosciuto",
+    "rank": "Posizione",
+    "song": "Brano",
+    "plays": "Riproduzioni",
+    "skips": "Salti",
+    "skipRate": "% di salti",
+    "avgListened": "Ascolto medio",
+    "lastSkipped": "Ultimo salto",
+    "entries": "Voci",
+    "earlyEnds": "Terminati prima",
+    "share": "Quota",
+    "measuredLabel": "Salti misurati per brano",
+    "estimatedLabel": "Salti stimati per brano",
+    "historyLabel": "Salti dall'esportazione dei dati per brano",
+    "perSource": "Saltate/riproduzioni per fonte: {{sources}}",
+    "rateOf": "Percentuale di salti di “{{name}}”",
+    "earlyRateOf": "Quota terminata in anticipo di “{{name}}”",
+    "historyRateOf": "Percentuale di salti nell'esportazione dei dati di “{{name}}”",
+    "compactSplit": "da te {{chosenSkips}}/{{chosen}} · automatico {{passiveSkips}}/{{passive}}",
+    "skippedOf": "{{skips}} su {{total}} saltate"
+  }
+}

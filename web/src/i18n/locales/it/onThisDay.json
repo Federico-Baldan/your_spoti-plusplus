@@ -1,0 +1,26 @@
+{
+  "title": "In questo giorno",
+  "subtitle": "Che cosa hai ascoltato lo stesso giorno negli anni precedenti.",
+  "day": "Giorno",
+  "previousDay": "Giorno precedente",
+  "nextDay": "Giorno successivo",
+  "yearsAgo_one": "{{count}} anno fa",
+  "yearsAgo_many": "{{count}} anni fa",
+  "yearsAgo_other": "{{count}} anni fa",
+  "plays_one": "{{formatted}} riproduzione",
+  "plays_many": "{{formatted}} riproduzioni",
+  "plays_other": "{{formatted}} riproduzioni",
+  "topTracks": "Brani top",
+  "topArtists": "Artisti top",
+  "firstHeard": "Ascoltati per la prima volta",
+  "saveDay": "Salva il giorno come playlist",
+  "playlistName": "Ascoltati il {{date}}",
+  "allYears": "Mostra tutti gli anni",
+  "since": "La tua cronologia inizia il {{date}}. “Prima volta” significa la prima volta nella cronologia salvata.",
+  "empty": {
+    "title": "Niente in questo giorno",
+    "noHistory": "Non è ancora salvato nulla.",
+    "nothing": "Negli anni precedenti non hai ascoltato nulla in questo giorno. La tua cronologia inizia il {{date}}.",
+    "young": "La tua cronologia inizia il {{date}}. Questa pagina si riempie dopo un anno; importando la cronologia di Spotify si riempie subito."
+  }
+}

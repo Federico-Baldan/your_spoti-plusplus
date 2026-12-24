@@ -1,0 +1,130 @@
+{
+  "allStats": {
+    "albumYear": {
+      "description": "Quanto è vecchia la musica che ascolti",
+      "title": "Anno medio di uscita degli album",
+      "valueLabel": "di uscita in media"
+    },
+    "artistsPerSong": {
+      "description": "In media per brano",
+      "title": "Artisti medi per brano",
+      "valueLabel": "artisti per brano"
+    },
+    "differentArtists": {
+      "description": "Numero di artisti diversi per periodo",
+      "title": "Artisti diversi",
+      "valueLabel": "Artisti",
+      "average": {
+        "hour": "Media per ora",
+        "day": "Media al giorno",
+        "week": "Media a settimana",
+        "month": "Media al mese",
+        "year": "Media all’anno"
+      }
+    },
+    "songs": {
+      "description": "Numero di brani per periodo",
+      "title": "Brani ascoltati",
+      "valueLabel": "Brani"
+    },
+    "subtitle": "Tutto sui tuoi ascolti nel periodo selezionato",
+    "time": {
+      "description": "Minuti per periodo",
+      "title": "Tempo di ascolto",
+      "valueLabel": "Minuti"
+    },
+    "title": "Tutte le statistiche",
+    "kpi": {
+      "label": "Grafico mostrato",
+      "time": "Tempo di ascolto",
+      "plays": "Riproduzioni",
+      "songs": "Brani diversi",
+      "artists": "Artisti diversi"
+    },
+    "differentSongs": {
+      "title": "Brani diversi",
+      "description": "Numero di brani diversi per periodo",
+      "valueLabel": "Brani"
+    }
+  },
+  "latestReport": {
+    "fallback": "Guarda e condividi",
+    "title": "Il tuo ultimo resoconto d'ascolto",
+    "open": "Apri"
+  },
+  "listeningByHour": {
+    "columns": {
+      "minutes": "Minuti",
+      "share": "Quota",
+      "songs": "Brani",
+      "time": "Ora"
+    },
+    "descriptionDuration": "Quota del tempo di ascolto per ora",
+    "descriptionSongs": "Quota dei brani per ora",
+    "emptyText": "Qui vedi a che ora del giorno ascolti musica.",
+    "emptyTitle": "Nessun dato in questo periodo",
+    "footer": "{{amount}} su {{total}}",
+    "hourRange": "Da {{from}} a {{to}}",
+    "minutesAmount": "{{value}} min",
+    "ofYourListening": "dei tuoi ascolti",
+    "songsAmount": "{{value}} brani",
+    "title": "Ora del giorno",
+    "calendar": "Apri il calendario degli ascolti",
+    "busiest": "ora di punta"
+  },
+  "page": {
+    "title": "Home"
+  },
+  "headline": {
+    "sentence": "{{time}} di musica {{period}}: {{plays}} di {{songs}} di {{artists}}.",
+    "hours_one": "{{n}} ora",
+    "hours_many": "{{n}} ore",
+    "hours_other": "{{n}} ore",
+    "minutes_one": "{{n}} minuto",
+    "minutes_many": "{{n}} minuti",
+    "minutes_other": "{{n}} minuti",
+    "plays_one": "{{n}} ascolto",
+    "plays_many": "{{n}} ascolti",
+    "plays_other": "{{n}} ascolti",
+    "songs_one": "{{n}} brano",
+    "songs_many": "{{n}} brani",
+    "songs_other": "{{n}} brani",
+    "artists_one": "{{n}} artista",
+    "artists_many": "{{n}} artisti",
+    "artists_other": "{{n}} artisti",
+    "period": {
+      "today": "oggi",
+      "week": "questa settimana",
+      "month": "questo mese",
+      "year": "quest'anno",
+      "all": "finora",
+      "custom": "in questo periodo"
+    },
+    "previous": "il periodo precedente di pari durata ({{range}})"
+  },
+  "empty": {
+    "today": "Oggi ancora niente musica.",
+    "period": "Nessun ascolto {{period}}.",
+    "text": "Quello che ascolti su Spotify compare qui da solo.",
+    "showWeek": "Mostra questa settimana",
+    "showAll": "Mostra tutto il periodo"
+  },
+  "accountEmpty": {
+    "title": "Ancora nessun ascolto registrato",
+    "text": "Da ora in poi quello che ascolti viene registrato automaticamente. Per gli anni precedenti, importa la tua esportazione dati di Spotify.",
+    "import": "Importa la cronologia"
+  },
+  "timeline": {
+    "label": "Tempo di ascolto per periodo",
+    "value": "di ascolto",
+    "hours": "Ore",
+    "minutes": "Minuti",
+    "none": "In questo periodo non è stato ascoltato nulla."
+  },
+  "top": {
+    "artists": "Artisti più ascoltati",
+    "songs": "Brani più ascoltati",
+    "allArtists": "Tutti gli artisti",
+    "allSongs": "Tutti i brani"
+  }
+}

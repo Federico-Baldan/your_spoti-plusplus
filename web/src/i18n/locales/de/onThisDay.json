@@ -1,0 +1,24 @@
+{
+  "title": "An diesem Tag",
+  "subtitle": "Was du am selben Tag in früheren Jahren gehört hast.",
+  "day": "Tag",
+  "previousDay": "Vorheriger Tag",
+  "nextDay": "Nächster Tag",
+  "yearsAgo_one": "Vor {{count}} Jahr",
+  "yearsAgo_other": "Vor {{count}} Jahren",
+  "plays_one": "{{formatted}} Wiedergabe",
+  "plays_other": "{{formatted}} Wiedergaben",
+  "topTracks": "Top-Songs",
+  "topArtists": "Top-Künstler",
+  "firstHeard": "Zum ersten Mal gehört",
+  "saveDay": "Tag als Playlist speichern",
+  "playlistName": "Gehört am {{date}}",
+  "allYears": "Alle Jahre ansehen",
+  "since": "Dein Verlauf beginnt am {{date}}. „Zum ersten Mal“ heißt: zum ersten Mal im gespeicherten Verlauf.",
+  "empty": {
+    "title": "Nichts an diesem Tag",
+    "noHistory": "Es ist noch nichts gespeichert.",
+    "nothing": "An diesem Tag hast du in früheren Jahren nichts gehört. Dein Verlauf beginnt am {{date}}.",
+    "young": "Dein Verlauf beginnt am {{date}}. Nach einem Jahr füllt sich diese Seite; ein Import deines Spotify-Verlaufs füllt sie sofort."
+  }
+}

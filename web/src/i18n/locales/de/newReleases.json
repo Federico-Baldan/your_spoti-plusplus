@@ -1,0 +1,43 @@
+{
+  "title": "Neuerscheinungen",
+  "subtitle": "Neue Alben und Singles der Künstler, denen du auf Spotify folgst, aus den letzten zwölf Monaten.",
+  "kind": {
+    "label": "Art",
+    "all": "Alles",
+    "album": "Alben",
+    "single": "Singles"
+  },
+  "type": {
+    "album": "Album",
+    "single": "Single oder EP"
+  },
+  "groups": {
+    "week": "Diese Woche",
+    "month": "Diesen Monat",
+    "earlier": "Früher"
+  },
+  "new": "Neu",
+  "play": "{{name}} abspielen",
+  "refresh": "Jetzt prüfen",
+  "refreshQueued": "Vorgemerkt. Die Künstler werden nach und nach geprüft.",
+  "refreshFrom": "Wieder möglich ab {{time}}",
+  "loadMore": "Mehr laden",
+  "reconnect": "Für Neuerscheinungen braucht die App die Erlaubnis, deine gefolgten Künstler zu lesen.",
+  "status": {
+    "waiting": "Die Liste deiner gefolgten Künstler wird in Kürze gelesen.",
+    "progress_one": "{{checked}} von {{count}} gefolgtem Künstler geprüft. Die übrigen folgen nach und nach.",
+    "progress_other": "{{checked}} von {{count}} gefolgten Künstlern geprüft. Die übrigen folgen nach und nach.",
+    "done_one": "{{count}} gefolgter Künstler, täglich geprüft.",
+    "done_other": "{{count}} gefolgte Künstler, täglich geprüft.",
+    "capped": "Es werden nur die ersten 2000 gelesen."
+  },
+  "empty": {
+    "title": "Keine Neuerscheinungen",
+    "body": "Hier erscheint, was die Künstler veröffentlichen, denen du auf Spotify folgst."
+  },
+  "attribution": "Daten und Cover stammen von Spotify.",
+  "off": {
+    "account": "Die Suche nach Neuerscheinungen ist für dein Konto ausgeschaltet. Ändern lässt sich das in den <settings>Einstellungen</settings>.",
+    "server": "Die Suche nach Neuerscheinungen ist auf diesem Server ausgeschaltet."
+  }
+}

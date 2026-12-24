@@ -1,0 +1,49 @@
+{
+  "title": "Podcasts and audiobooks",
+  "subtitle": "Spoken audio, apart from the music: here the time you listened counts, for music the length of the songs.",
+  "kind": {
+    "label": "Kind",
+    "all": "All",
+    "episode": "Podcasts",
+    "audiobook": "Audiobooks"
+  },
+  "tiles": {
+    "time": "Time listened",
+    "episodes": "Episodes and chapters",
+    "shows": "Shows and books",
+    "share": "Share of your listening time",
+    "music": "Music: {{duration}}"
+  },
+  "timeline": {
+    "title": "Time listened over time",
+    "description": "Minutes of podcasts and audiobooks",
+    "valueLabel": "Minutes"
+  },
+  "shows": {
+    "title": "Top shows",
+    "description": "Click a show to see its episodes."
+  },
+  "episodes": {
+    "title": "Top episodes",
+    "ofShow": "Episodes of {{name}}",
+    "showAll": "Show all"
+  },
+  "episodeCount_one": "{{count}} episode",
+  "episodeCount_other": "{{count}} episodes",
+  "unknownShow": "Unknown show",
+  "unknownEpisode": "Unknown episode",
+  "loadMore": "Load more",
+  "nothingInPeriod": "Nothing listened to in this period",
+  "empty": {
+    "title": "No podcasts or audiobooks yet",
+    "body": "Import your extended streaming history from Spotify under Settings → Account (only it contains podcasts and audiobooks). The skip tracker measures new podcast episodes while it is on."
+  },
+  "importedUntil": "Imported history up to {{date}}, after that the skip tracker measures (podcasts only).",
+  "noImport": "Without an imported history, the values come from the skip tracker (podcasts only).",
+  "attribution": "Titles and names come from Spotify.",
+  "balance": {
+    "title": "Music and spoken word",
+    "spoken": "Spoken word {{duration}}, {{percent}}",
+    "music": "Music {{duration}}, {{percent}}"
+  }
+}

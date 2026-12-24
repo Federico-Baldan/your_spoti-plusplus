@@ -1,0 +1,200 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "minimumReleaseAge": "5 days",
+  "internalChecksFilter": "strict",
+  "platformAutomerge": false,
+  "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "labels": ["security"],
+    "automerge": false,
+    "minimumReleaseAge": null
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 5am on the first day of the month"],
+    "automerge": false,
+    "minimumReleaseAge": null
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Go version of the image build",
+      "managerFilePatterns": ["/^deploy/docker/Dockerfile$/"],
+      "matchStrings": ["ARG GO_VERSION=(?<currentValue>\\S+)"],
+      "depNameTemplate": "go",
+      "datasourceTemplate": "golang-version",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Node.js version of the image build",
+      "managerFilePatterns": ["/^deploy/docker/Dockerfile$/"],
+      "matchStrings": ["ARG NODE_VERSION=(?<currentValue>\\S+)"],
+      "depNameTemplate": "node",
+      "datasourceTemplate": "node-version",
+      "versioningTemplate": "node"
+    },
+    {
+      "customType": "regex",
+      "description": "govulncheck version in CI",
+      "managerFilePatterns": ["/^\\.github/workflows/ci\\.yml$/"],
+      "matchStrings": ["GOVULNCHECK_VERSION: (?<currentValue>\\S+)"],
+      "depNameTemplate": "golang.org/x/vuln",
+      "datasourceTemplate": "go"
+    },
+    {
+      "customType": "regex",
+      "description": "PostgreSQL image in the README and the development doc (not the upgrade guide)",
+      "managerFilePatterns": ["/^README\\.md$/", "/^docs/development\\.md$/"],
+      "matchStrings": ["postgres:(?<currentValue>\\d+)"],
+      "depNameTemplate": "postgres",
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Go version in the no-Docker install guide",
+      "managerFilePatterns": ["/^docs/install-without-docker\\.md$/"],
+      "matchStrings": ["\\[Go\\]\\(https://go\\.dev/dl/\\) \\| (?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "go",
+      "datasourceTemplate": "golang-version",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Node.js major in the no-Docker install guide",
+      "managerFilePatterns": ["/^docs/install-without-docker\\.md$/"],
+      "matchStrings": ["\\[Node\\.js\\]\\(https://nodejs\\.org/\\) \\| (?<currentValue>\\d+)"],
+      "depNameTemplate": "node",
+      "datasourceTemplate": "node-version",
+      "versioningTemplate": "node"
+    },
+    {
+      "customType": "regex",
+      "description": "Upstream commit last merged: notification only",
+      "managerFilePatterns": ["/^\\.github/upstream-commit$/"],
+      "matchStrings": ["(?<currentDigest>[a-f0-9]{40})"],
+      "currentValueTemplate": "main",
+      "depNameTemplate": "upstream YourSpotify-extended",
+      "packageNameTemplate": "https://github.com/niclas3332/YourSpotify-extended",
+      "datasourceTemplate": "git-refs"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "The Go and Node.js ARGs of the Dockerfile are handled by the custom managers above, not twice",
+      "matchManagers": ["dockerfile"],
+      "matchDepNames": ["golang", "node"],
+      "enabled": false
+    },
+    {
+      "description": "Automerge small updates once CI is green. Versions below 1.0 may break in any release and are reviewed.",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "matchCurrentVersion": "!/^v?0\\./",
+      "automerge": true
+    },
+    {
+      "description": "Group small npm updates",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "!/^v?0\\./",
+      "groupName": "npm (non-major)"
+    },
+    {
+      "description": "Renovate leaves indirect Go modules alone unless told otherwise; they are built into the app like the others",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["indirect"],
+      "enabled": true
+    },
+    {
+      "description": "Group small Go module updates",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["require", "indirect"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "!/^v?0\\./",
+      "groupName": "Go modules (non-major)"
+    },
+    {
+      "description": "Group GitHub Actions (service images are handled below)",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "Go: go.mod and the image build move together (same datasource, so the same version). rangeStrategy bump, or the go directive is never updated.",
+      "matchDatasources": ["golang-version"],
+      "groupName": "Go toolchain",
+      "rangeStrategy": "bump"
+    },
+    {
+      "description": "A new Go language version (1.x) is reviewed, patch releases are automerged",
+      "matchDatasources": ["golang-version"],
+      "matchUpdateTypes": ["major", "minor"],
+      "automerge": false
+    },
+    {
+      "description": "Node.js: LTS releases only, the same version in the image, CI and types",
+      "matchDepNames": ["node", "@types/node"],
+      "groupName": "Node.js"
+    },
+    {
+      "matchDepNames": ["node"],
+      "versioning": "node"
+    },
+    {
+      "description": "@types/node follows the Node.js major in use: raise this limit together with Node.js",
+      "matchDepNames": ["@types/node"],
+      "allowedVersions": "<27"
+    },
+    {
+      "description": "A new Node.js major is reviewed",
+      "matchDepNames": ["node", "@types/node"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "matchDepNames": ["postgres"],
+      "groupName": "PostgreSQL"
+    },
+    {
+      "description": "PostgreSQL majors need a manual dump and restore: never automerged, only opened on request",
+      "matchDepNames": ["postgres"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "dependencyDashboardApproval": true,
+      "prBodyNotes": [
+        "**Do not just merge.** A new PostgreSQL major cannot open the old data directory. Follow `docs/postgres-upgrade.md`, update that guide and the release notes in the same pull request."
+      ]
+    },
+    {
+      "description": "The distroless runtime image has no version tag: pin and update its digest, without waiting (security rebuilds). A new Debian release changes the image name and is done by hand.",
+      "matchDepNames": ["gcr.io/distroless/static-debian13"],
+      "pinDigests": true,
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Upstream moved: merge by hand, never automerge",
+      "matchDepNames": ["upstream YourSpotify-extended"],
+      "automerge": false,
+      "minimumReleaseAge": null,
+      "prBodyNotes": [
+        "Do not merge as is: first `git fetch upstream` and merge `upstream/main`, then put that commit in the same pull request."
+      ]
+    },
+    {
+      "description": "GitHub Actions run with the publishing token: never automerged. Releases give the date a version was published (tags only the commit date), and alert rules, which skip the waiting time, only match the tags datasource.",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
+      "overrideDatasource": "github-releases",
+      "automerge": false
+    },
+    {
+      "description": "A moved version tag ages from the original release, so it would pass the waiting time at once: a pinned action only changes with a new version",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
+      "matchUpdateTypes": ["digest"],
+      "enabled": false
+    }
+  ]
+}

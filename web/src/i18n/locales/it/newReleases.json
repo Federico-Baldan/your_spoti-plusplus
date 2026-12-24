@@ -1,0 +1,45 @@
+{
+  "title": "Nuove uscite",
+  "subtitle": "Nuovi album e singoli degli artisti che segui su Spotify, degli ultimi dodici mesi.",
+  "kind": {
+    "label": "Tipo",
+    "all": "Tutto",
+    "album": "Album",
+    "single": "Singoli"
+  },
+  "type": {
+    "album": "Album",
+    "single": "Singolo o EP"
+  },
+  "groups": {
+    "week": "Questa settimana",
+    "month": "Questo mese",
+    "earlier": "Prima"
+  },
+  "new": "Novità",
+  "play": "Riproduci {{name}}",
+  "refresh": "Controlla ora",
+  "refreshQueued": "In coda. Gli artisti vengono controllati un po' alla volta.",
+  "refreshFrom": "Di nuovo possibile dalle {{time}}",
+  "loadMore": "Carica altro",
+  "reconnect": "Per le nuove uscite l'app deve poter leggere gli artisti che segui.",
+  "status": {
+    "waiting": "L'elenco degli artisti che segui verrà letto a breve.",
+    "progress_one": "Controllati {{checked}} di {{count}} artista seguito. Gli altri seguiranno un po' alla volta.",
+    "progress_many": "Controllati {{checked}} di {{count}} artisti seguiti. Gli altri seguiranno un po' alla volta.",
+    "progress_other": "Controllati {{checked}} di {{count}} artisti seguiti. Gli altri seguiranno un po' alla volta.",
+    "done_one": "{{count}} artista seguito, controllato ogni giorno.",
+    "done_many": "{{count}} artisti seguiti, controllati ogni giorno.",
+    "done_other": "{{count}} artisti seguiti, controllati ogni giorno.",
+    "capped": "Vengono letti solo i primi 2000."
+  },
+  "empty": {
+    "title": "Nessuna nuova uscita",
+    "body": "Qui compare ciò che pubblicano gli artisti che segui su Spotify."
+  },
+  "attribution": "Dati e copertine provengono da Spotify.",
+  "off": {
+    "account": "La ricerca delle nuove uscite è disattivata per il tuo account. Puoi cambiarlo nelle <settings>impostazioni</settings>.",
+    "server": "La ricerca delle nuove uscite è disattivata su questo server."
+  }
+}

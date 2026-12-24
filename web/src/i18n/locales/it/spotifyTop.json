@@ -1,0 +1,67 @@
+{
+  "title": "Classifiche di Spotify",
+  "subtitle": "Le classifiche che Spotify calcola per te e come cambiano nel tempo.",
+  "kind": {
+    "label": "Tipo di classifica",
+    "tracks": "Brani",
+    "artists": "Artisti"
+  },
+  "range": {
+    "label": "Intervallo di Spotify",
+    "short_term": "Ultime 4 settimane",
+    "medium_term": "6 mesi",
+    "long_term": "circa 1 anno"
+  },
+  "missingScopeGuest": "All'accesso Spotify manca il permesso “{{scopes}}”. Le nuove classifiche verranno salvate solo quando il proprietario ricollegherà Spotify.",
+  "missingScope": "Al tuo accesso Spotify manca il permesso di leggere le tue classifiche.",
+  "notFound": {
+    "title": "Questa istantanea non esiste",
+    "showNewest": "Mostra la più recente",
+    "text": "Forse appartiene a un'altra classifica."
+  },
+  "noList": {
+    "title": "Ancora nessuna classifica salvata",
+    "text": "Spotify mostra solo la classifica attuale. D'ora in poi il server la salva una volta al giorno, così qui si forma una cronologia."
+  },
+  "listTitle": {
+    "tracks": "Brani top su Spotify",
+    "artists": "Artisti top su Spotify"
+  },
+  "emptyList": "La classifica è vuota",
+  "snapshot": {
+    "label": "Istantanea",
+    "newest": "(la più recente)",
+    "unchangedUntil": "invariata fino al",
+    "validUntil": "valida fino al",
+    "hint": "Il server controlla la classifica una volta al giorno. Si crea una nuova istantanea solo quando la classifica di Spotify è cambiata.",
+    "saved_one": "{{count}} istantanea salvata.",
+    "saved_many": "{{count}} istantanee salvate.",
+    "saved_other": "{{count}} istantanee salvate."
+  },
+  "summary": {
+    "first": "Primo stato salvato, non c'è ancora nulla con cui confrontarlo.",
+    "changes": "Rispetto all'istantanea precedente: {{up}} in salita, {{down}} in discesa, {{new}} nuovi, {{same}} invariati"
+  },
+  "entry": {
+    "bestRank": "migliore posizione {{rank}}",
+    "bestRankShort": "migliore {{rank}}",
+    "since": "in classifica dal {{date}}"
+  },
+  "dropped": {
+    "title": "Usciti ({{n}})",
+    "description": "In classifica nell'istantanea precedente, ora non più. Posizione = posizione precedente."
+  },
+  "change": {
+    "new": "nuovo"
+  },
+  "changeLabel": {
+    "up_one": "Su di {{count}} posizione",
+    "up_many": "Su di {{count}} posizioni",
+    "up_other": "Su di {{count}} posizioni",
+    "down_one": "Giù di {{count}} posizione",
+    "down_many": "Giù di {{count}} posizioni",
+    "down_other": "Giù di {{count}} posizioni",
+    "new": "Nuovo in classifica",
+    "same": "Invariato"
+  }
+}

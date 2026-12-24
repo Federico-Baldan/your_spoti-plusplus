@@ -1,0 +1,332 @@
+{
+  "page": {
+    "documentTitle": "Impostazioni: {{tab}}",
+    "tabs": {
+      "account": "Account",
+      "statistics": "Statistiche",
+      "apiKeys": "Chiavi API",
+      "admin": "Amministrazione",
+      "mcp": "MCP",
+      "notifications": "Notifiche"
+    }
+  },
+  "copyField": {
+    "copied": "Copiato negli appunti",
+    "copyFailed": "Impossibile copiare. Seleziona il testo e copialo a mano.",
+    "copyLabel": "Copia {{label}}"
+  },
+  "confirmDialog": {
+    "typeToConfirm": "Scrivi <strong>{{text}}</strong> per confermare"
+  },
+  "searchSelect": {
+    "placeholder": "Cerca …",
+    "filterLabel": "Filtra {{label}}",
+    "noResults": "Nessun risultato."
+  },
+  "accountTab": {
+    "affinity": {
+      "title": "Affinità",
+      "label": "Gli altri possono confrontarsi con me",
+      "description": "Gli altri account di questo server vedono il tuo nome utente e possono sceglierti nella pagina “Affinità”. Per qualsiasi periodo, vedono quali brani, album e artisti avete in comune ed esattamente quante volte hai ascoltato ciascuno. Finché è disattivato, nessuno può sceglierti.",
+      "enabled": "Ora gli altri possono confrontarsi con te",
+      "disabled": "Gli altri non possono più confrontarsi con te",
+      "saveFailed": "Salvataggio non riuscito: {{error}}"
+    },
+    "accountInfo": {
+      "title": "Account",
+      "accountId": "ID account",
+      "name": "Nome",
+      "registrations": "Nuove registrazioni",
+      "allowed": "Consentite",
+      "notAllowed": "Non consentite",
+      "renameLabel": "Rinomina account",
+      "renamePlaceholder": "Nuovo nome (2-64 caratteri)",
+      "renameButton": "Rinomina",
+      "nameTooShort": "Il nome deve avere almeno due caratteri.",
+      "renamed": "Account rinominato in “{{name}}”",
+      "renameFailed": "Impossibile rinominare: {{error}}"
+    },
+    "spotifyAccount": {
+      "title": "Account Spotify collegato",
+      "expired": "Il collegamento a Spotify è scaduto o è stato revocato. Ricollega il tuo account perché la registrazione continui.",
+      "reconnect": "Ricollega Spotify",
+      "spotifyId": "ID Spotify",
+      "displayName": "Nome visualizzato",
+      "email": "Email",
+      "product": "Abbonamento"
+    },
+    "appearance": {
+      "title": "Aspetto",
+      "colorScheme": "Tema colori",
+      "colorSchemeDescription": "Chiaro, scuro o come impostato nel sistema operativo.",
+      "system": "Sistema",
+      "light": "Chiaro",
+      "dark": "Scuro",
+      "languageDescription": "Lingua dell'interfaccia. In partenza è quella del browser."
+    },
+    "reconnect": {
+      "title": "Ricollega Spotify",
+      "label": "Accedi di nuovo a Spotify",
+      "noToken": "Manca il collegamento a Spotify. Senza, non vengono registrati nuovi brani.",
+      "missingScopes": "Mancano i permessi per le nuove funzioni. Vengono concessi dopo che accedi di nuovo.",
+      "default": "Serve quando la registrazione è bloccata o Spotify ha interrotto il collegamento.",
+      "button": "Ricollega",
+      "missingList": "Permessi mancanti:",
+      "scopes": {
+        "readPlaybackState": "Leggere lo stato di riproduzione (skip tracker)",
+        "readCurrentlyPlaying": "Leggere il brano in riproduzione",
+        "libraryRead": "Leggere i brani che ti piacciono",
+        "libraryModify": "Modificare i brani che ti piacciono",
+        "modifyPlaybackState": "Controllare la riproduzione",
+        "playlistModifyPrivate": "Modificare le playlist private",
+        "playlistModifyPublic": "Modificare le playlist pubbliche",
+        "playlistReadPrivate": "Leggere le playlist private",
+        "readRecentlyPlayed": "Leggere i brani ascoltati di recente",
+        "followRead": "Leggere gli artisti seguiti (nuove uscite)",
+        "playlistReadCollaborative": "Leggere le playlist collaborative",
+        "topRead": "Leggere le classifiche di Spotify",
+        "readPrivate": "Leggere il tuo profilo Spotify",
+        "readEmail": "Leggere il tuo indirizzo email"
+      }
+    },
+    "publicLink": {
+      "title": "Link pubblico",
+      "intro": "Chiunque abbia questo link può vedere le tue statistiche, ma non può cambiare nulla. Se crei un nuovo link, il precedente smette subito di funzionare. Per condividere singole pagine con il periodo selezionato, usa “Condividi la pagina” nel menu dell’account in alto a destra.",
+      "fieldLabel": "Link pubblico",
+      "none": "Non c'è ancora un link pubblico.",
+      "regenerate": "Crea un nuovo link",
+      "generate": "Crea il link",
+      "delete": "Elimina il link",
+      "regenerated": "Nuovo link creato. Il precedente non funziona più.",
+      "generated": "Link pubblico creato",
+      "generateFailed": "Impossibile creare il link: {{error}}",
+      "confirmTitle": "Eliminare il link pubblico?",
+      "confirmDescription": "Chi ha il link non potrà più vedere le tue statistiche.",
+      "deleted": "Link pubblico eliminato",
+      "deleteFailed": "Impossibile eliminare: {{error}}"
+    },
+    "export": {
+      "title": "Esportazione dei dati",
+      "intro": "Scarica i tuoi dati salvati come file ZIP, un file per ogni insieme di dati (orari in UTC). Solo esportazione: i file non si possono reimportare nell'app. Le credenziali non sono mai incluse.",
+      "datasets": "Insiemi di dati",
+      "dataset": {
+        "plays": "Riproduzioni",
+        "streaming_history": "Cronologia Spotify importata",
+        "playback_events": "Misurazioni dello skip tracker",
+        "superlikes": "Superlike",
+        "song_contexts": "Contesti dei brani",
+        "spotify_top": "Classifiche di Spotify"
+      },
+      "format": "Formato",
+      "ip": "Includi indirizzi IP e identificativi del browser della cronologia importata",
+      "button": "Scarica ZIP",
+      "range": "Periodo"
+    }
+  },
+  "statisticsTab": {
+    "saveFailed": "Salvataggio non riuscito: {{error}}",
+    "blacklist": {
+      "title": "Artisti esclusi",
+      "description": "I brani di questi artisti non contano in nessuna statistica. I dati restano salvati.",
+      "exclude": "Escludi artista",
+      "emptyTitle": "Nessun artista escluso",
+      "emptyText": "Per esempio, escludi i narratori di audiolibri o le playlist per dormire, così non falsano le statistiche.",
+      "unknownArtist": "Artista sconosciuto",
+      "includeAgainLabel": "Includi di nuovo {{name}}",
+      "alreadyExcluded": "{{name}} è già escluso",
+      "artistFallback": "Artista",
+      "confirmExcludeTitle": "Escludere {{name}}?",
+      "confirmExcludeDescription": "I brani di questo artista non compariranno più in nessuna statistica. Puoi annullare in qualsiasi momento.",
+      "confirmExcludeButton": "Escludi",
+      "excluded": "{{name}} escluso",
+      "excludeFailed": "Impossibile escludere: {{error}}",
+      "confirmIncludeTitle": "Includere di nuovo {{name}}?",
+      "confirmIncludeDescription": "I brani di questo artista torneranno a contare in tutte le statistiche.",
+      "confirmIncludeButton": "Includi di nuovo",
+      "included": "{{name}} è di nuovo incluso",
+      "changeFailed": "Modifica non riuscita: {{error}}"
+    },
+    "display": {
+      "title": "Ora e analisi",
+      "serverDefault": "Predefinito del server",
+      "yourBrowser": "il tuo browser",
+      "likeBrowser": "Come il browser",
+      "timezone": "Fuso orario",
+      "timezoneDescription": "Decide a che ora e in quale giorno conta un brano. Se non scegli nulla vale il predefinito del server.",
+      "timezonePlaceholder": "Cerca un fuso orario …",
+      "timezoneSaved": "Fuso orario salvato",
+      "dateFormat": "Formato della data",
+      "dateFormatExample": "Una data appare così:",
+      "dateFormatPlaceholder": "Cerca lingua o codice …",
+      "dateFormatSaved": "Formato della data salvato",
+      "metric": "Misura",
+      "metricDescription": "Se classifiche e grafici sono ordinati per numero di riproduzioni o per tempo di ascolto.",
+      "metricNumber": "Numero",
+      "metricDuration": "Durata",
+      "metricNumberSaved": "Le statistiche ora contano le riproduzioni",
+      "metricDurationSaved": "Le statistiche ora contano il tempo di ascolto"
+    },
+    "skipTracker": {
+      "title": "Skip tracker",
+      "label": "Misura i brani saltati",
+      "description": "Mentre ascolti, il server controlla regolarmente che cosa sta riproducendo Spotify e così rileva i brani saltati. Per farlo gli serve il permesso Spotify “user-read-playback-state”. I risultati sono in <link>Brani saltati</link>.",
+      "enabled": "Skip tracker attivato",
+      "disabled": "Skip tracker disattivato",
+      "missingScope": "Manca ancora il permesso. Ricollega Spotify in “Account”, altrimenti non si può misurare nulla."
+    },
+    "releases": {
+      "title": "Nuove uscite",
+      "label": "Cerca nuove uscite",
+      "description": "Una volta al giorno legge quali artisti segui e i loro nuovi album e singoli. Disattivato: per questo non vengono fatte richieste a Spotify.",
+      "enabled": "La ricerca delle nuove uscite è attiva.",
+      "disabled": "La ricerca delle nuove uscite è disattivata.",
+      "saveFailed": "Salvataggio non riuscito: {{error}}"
+    }
+  },
+  "adminTab": {
+    "accounts": {
+      "title": "Account",
+      "description": "Tutti gli account di questo server. Gli amministratori possono cambiare le impostazioni del server. “Guarda” mostra le statistiche di un account senza poter cambiare nulla.",
+      "you": "(tu)",
+      "firstSong": "Primo brano il {{date}}",
+      "noSongs": "Ancora nessun brano registrato",
+      "adminLabel": "{{name}} è amministratore",
+      "admin": "Amministratore",
+      "viewLabel": "Guarda l'account di {{name}}",
+      "view": "Guarda",
+      "deleteLabel": "Elimina l'account {{name}}",
+      "nowAdmin": "{{name}} ora è amministratore",
+      "noLongerAdmin": "{{name}} non è più amministratore",
+      "zeroAdmins": "Deve esserci almeno un amministratore",
+      "changeFailed": "Modifica non riuscita: {{error}}",
+      "confirmDeleteTitle": "Eliminare l'account {{name}}?",
+      "confirmDeleteDescription": "L'account e tutta la sua cronologia di ascolto verranno eliminati per sempre. Non si può annullare.",
+      "confirmDeleteButton": "Elimina per sempre",
+      "deleted": "Account {{name}} eliminato",
+      "deleteFailed": "Impossibile eliminare: {{error}}",
+      "ownAccount": "Questo è il tuo account. Dopo verrai disconnesso."
+    },
+    "server": {
+      "title": "Server",
+      "saveFailed": "Salvataggio non riuscito: {{error}}",
+      "registrations": "Consenti le registrazioni",
+      "registrationsDescription": "Nuove persone possono accedere con il loro account Spotify e creare un account.",
+      "registrationsOn": "Le registrazioni sono consentite",
+      "registrationsOff": "Le registrazioni sono chiuse",
+      "affinity": "Consenti l'affinità",
+      "affinityDescription": "Tutti gli account possono aprire la pagina “Affinità” e confrontare i gusti musicali con gli account che lo consentono in Impostazioni, sezione Account.",
+      "affinityOn": "L'affinità è consentita",
+      "affinityOff": "L'affinità è disattivata"
+    }
+  },
+  "mcpTab": {
+    "setup": {
+      "title": "Server MCP",
+      "intro": "MCP (Model Context Protocol) è uno standard aperto che permette ad assistenti AI come Claude o ChatGPT di usare strumenti esterni. Se colleghi un assistente a questo indirizzo, può interrogare le tue statistiche di ascolto e controllare Spotify, per esempio rispondere a “Che cosa ho ascoltato di più questo mese?”.",
+      "address": "Indirizzo del server",
+      "addressLabel": "Indirizzo MCP",
+      "claudeTitle": "Aggiungi in Claude",
+      "claudeStep1": "Apri claude.ai e vai in Settings, poi Connectors.",
+      "claudeStep2": "Scegli “Add custom connector”.",
+      "claudeStep3": "Incolla l'indirizzo qui sopra e salva.",
+      "claudeDesktop": "Funziona allo stesso modo nell'app desktop di Claude.",
+      "chatgptTitle": "Aggiungi in ChatGPT",
+      "chatgptStep1": "Apri Settings e vai in “Apps & Connectors”.",
+      "chatgptStep2": "In “Advanced” attiva la modalità sviluppatore.",
+      "chatgptStep3": "Scegli “Create connector” e incolla l'indirizzo qui sopra.",
+      "oauthNote": "Durante il collegamento si apre una finestra del browser. Lì accedi con il tuo account Spotify e concedi l'accesso (OAuth). Possono collegarsi solo gli account amministratore."
+    },
+    "connections": {
+      "title": "Assistenti collegati",
+      "description": "Questi programmi hanno accesso tramite MCP.",
+      "emptyTitle": "Nessun assistente ancora collegato",
+      "emptyText": "Appena aggiungi il server in Claude o ChatGPT e concedi l'accesso, il collegamento compare qui.",
+      "unnamedClient": "Client senza nome",
+      "connectedSince": "Collegato dal",
+      "lastUsed": "Ultimo uso",
+      "never": "mai",
+      "revoke": "Revoca l'accesso",
+      "confirmTitle": "Revocare l'accesso?",
+      "confirmDescription": "{{name}} non potrà più accedere ai tuoi dati. Per usarlo di nuovo dovrai ricollegarlo.",
+      "thisClient": "Questo client",
+      "revoked": "Accesso revocato",
+      "revokeFailed": "Impossibile revocare: {{error}}"
+    }
+  },
+  "importer": {
+    "title": "Importa dati",
+    "description": "Recupera la cronologia di ascolto più vecchia dall'esportazione dei dati di Spotify.",
+    "types": {
+      "privacy": {
+        "label": "Dati dell'account (StreamingHistory*.json)",
+        "text": "I normali dati dell'account di Spotify. Di solito Spotify impiega da qualche giorno a una settimana per prepararli. Poi carica tutti i file che iniziano con StreamingHistory."
+      },
+      "fullPrivacy": {
+        "label": "Cronologia di streaming estesa (Streaming_History_Audio*.json)",
+        "text": "La cronologia di streaming estesa contiene tutti i tuoi ascolti. Spesso Spotify impiega qualche settimana per prepararla. Poi carica tutti i file che iniziano con Streaming_History_Audio."
+      }
+    },
+    "status": {
+      "progress": "In corso",
+      "success": "Riuscita",
+      "failure": "Non riuscita",
+      "failureRemoved": "Non riuscita, ripulita"
+    },
+    "alreadyImporting": "Per questo account è già in corso un'importazione. Aspetta che finisca.",
+    "initFailed": "Impossibile avviare l'importazione. Probabilmente i file non hanno il formato previsto.",
+    "failed": "Importazione non riuscita: {{error}}",
+    "started": "Importazione avviata",
+    "retried": "Nuovo tentativo di importazione",
+    "cleaned": "Importazione ripulita",
+    "cleanFailed": "Impossibile ripulire: {{error}}",
+    "running": "Importazione in corso",
+    "progress": "{{current}} di {{total}}",
+    "progressLabel": "Avanzamento dell'importazione",
+    "refreshHint": "L'avanzamento si aggiorna ogni 2 secondi.",
+    "exportType": "Tipo di esportazione",
+    "requestExport": "L'esportazione si richiede nelle <link>impostazioni sulla privacy di Spotify</link>.",
+    "filesSelected_one": "{{count}} file selezionato",
+    "filesSelected_many": "{{count}} file selezionati",
+    "filesSelected_other": "{{count}} file selezionati",
+    "chooseFiles": "Scegli i file",
+    "filesHint": "{{prefix}}*.json, anche più file",
+    "wrongPrefix_one": "Un file non inizia con {{prefix}}. Probabilmente l'importazione non funzionerà.",
+    "wrongPrefix_many": "{{count}} file non iniziano con {{prefix}}. Probabilmente l'importazione non funzionerà.",
+    "wrongPrefix_other": "{{count}} file non iniziano con {{prefix}}. Probabilmente l'importazione non funzionerà.",
+    "namesMatch": "I nomi dei file corrispondono all'esportazione scelta.",
+    "start": "Avvia l'importazione",
+    "history": "Importazioni precedenti",
+    "actionsLabel": "Azioni per questa importazione",
+    "clean": "Ripulisci"
+  },
+  "apiKeysTab": {
+    "create": {
+      "title": "Crea chiave API",
+      "intro": "Altri programmi, per esempio un downloader di musica, possono leggere con una chiave API i backup delle tue playlist e dei brani che ti piacciono. Una chiave dà solo accesso in lettura ai backup delle playlist e può avviare un nuovo backup.",
+      "baseUrl": "Indirizzo API",
+      "baseUrlLabel": "Indirizzo API",
+      "name": "Nome",
+      "namePlaceholder": "es. wavehouse",
+      "submit": "Crea",
+      "failed": "Impossibile creare: {{error}}",
+      "createdTitle": "La tua nuova chiave API",
+      "createdText": "Copiala adesso. Viene mostrata una sola volta; in seguito si vedono solo i primi caratteri.",
+      "keyLabel": "Chiave API",
+      "done": "Fatto"
+    },
+    "list": {
+      "title": "Le tue chiavi API",
+      "description": "I programmi con queste chiavi possono leggere i backup delle tue playlist.",
+      "emptyTitle": "Ancora nessuna chiave API",
+      "emptyText": "Crea una chiave qui sopra e inseriscila nell'altro programma.",
+      "created": "Creata",
+      "lastUsed": "Ultimo uso",
+      "never": "mai",
+      "revoke": "Revoca",
+      "confirmTitle": "Revocare la chiave API?",
+      "confirmDescription": "I programmi che usano la chiave “{{name}}” non potranno più leggere le tue playlist.",
+      "revoked": "Chiave API revocata",
+      "revokeFailed": "Impossibile revocare: {{error}}"
+    }
+  }
+}

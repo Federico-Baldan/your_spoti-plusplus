@@ -1,0 +1,83 @@
+{
+  "artistDistribution": {
+    "description": "Ascolti per periodo, stessa scala in ogni riga. A destra il totale.",
+    "empty": "Qui vedi come si distribuiscono i tuoi artisti nel tempo.",
+    "title": "I tuoi artisti nel tempo",
+    "share_one": "Questo artista vale il {{percent}} dei tuoi ascolti.",
+    "share_other": "Questi {{count}} valgono il {{percent}} dei tuoi ascolti.",
+    "share_many": "Questi {{count}} valgono il {{percent}} dei tuoi ascolti."
+  },
+  "bestArtists": {
+    "byCount": "Per numero di brani riprodotti",
+    "byTime": "Per tempo di ascolto",
+    "empty": "Qui compaiono i tuoi artisti più ascoltati.",
+    "minutes": "{{n}} min",
+    "times_one": "{{n}} volta",
+    "times_many": "{{n}} volte",
+    "times_other": "{{n}} volte",
+    "title": "Artisti top"
+  },
+  "bestOfHour": {
+    "chooseKind": "Scegli il tipo",
+    "description": "Ascolti per ora del giorno, stessa scala in ogni riga",
+    "empty": {
+      "albums": "Qui vedi quali album ascolti a ogni ora del giorno.",
+      "artists": "Qui vedi quali artisti ascolti a ogni ora del giorno.",
+      "songs": "Qui vedi quali brani ascolti a ogni ora del giorno."
+    },
+    "hourRange": "Da {{from}} a {{to}}",
+    "kinds": {
+      "albums": "Album",
+      "artists": "Artisti",
+      "songs": "Brani"
+    },
+    "titles": {
+      "albums": "Album top per ora",
+      "artists": "Artisti top per ora",
+      "songs": "Brani top per ora"
+    },
+    "plays_one": "{{value}} ascolto",
+    "plays_other": "{{value}} ascolti",
+    "note": "Si contano solo i 20 più ascoltati di ogni ora. Fuori da quelli una voce vale 0.",
+    "plays_many": "{{value}} ascolti"
+  },
+  "chartCard": {
+    "showChart": "Mostra come grafico",
+    "showTable": "Mostra come tabella"
+  },
+  "columns": {
+    "period": "Periodo",
+    "time": "Ora"
+  },
+  "intervalLine": {
+    "empty": "Scegli un altro periodo o ascolta qualche brano."
+  },
+  "legend": "Legenda",
+  "noData": "Nessun dato in questo periodo",
+  "noHistory": "Non c'è una cronologia per questo periodo.",
+  "nothingListened": "Nessun ascolto",
+  "unknown": "Sconosciuto",
+  "series": {
+    "previous": "Stessa durata prima",
+    "previousFrom": "{{bucket}}, dal {{date}}",
+    "stillFilling": "Ancora in corso",
+    "open": {
+      "hour": "Ora in corso",
+      "day": "Oggi, ancora in corso",
+      "week": "Questa settimana, ancora in corso",
+      "month": "Questo mese, ancora in corso",
+      "year": "Quest’anno, ancora in corso"
+    },
+    "average": {
+      "hour": "Media oraria {{value}}",
+      "day": "Media giornaliera {{value}}",
+      "week": "Media settimanale {{value}}",
+      "month": "Media mensile {{value}}",
+      "year": "Media annuale {{value}}"
+    }
+  },
+  "trend": {
+    "low": "Min {{value}}",
+    "high": "Max {{value}}"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "columns": {
+    "album": "Album",
+    "artist": "Artista",
+    "cover": "Copertina",
+    "duration": "Durata",
+    "genres": "Generi",
+    "image": "Immagine",
+    "listened": "Riproduzioni",
+    "options": "Opzioni",
+    "title": "Titolo",
+    "totalTime": "Tempo totale",
+    "share": "Quota di ascolti",
+    "play": "Riproduci"
+  },
+  "createPlaylist": "Crea playlist",
+  "ranking": "Classifica",
+  "rankCell": {
+    "label": "Posizione {{rank}}"
+  },
+  "sessions": {
+    "empty": "In questo periodo non ci sono sessioni di ascolto. Scegli un periodo più lungo qui sopra.",
+    "emptyTitle": "Nessuna sessione in questo periodo",
+    "loading": "Calcolo delle sessioni più lunghe … può richiedere un po'.",
+    "panelTitle": "Le 5 sessioni più lunghe",
+    "songCount_one": "{{count}} brano",
+    "songCount_many": "{{count}} brani",
+    "songCount_other": "{{count}} brani",
+    "subtitle": "Le tue cinque sessioni di ascolto più lunghe. Una sessione finisce quando tra due brani c'è una pausa di più di 10 minuti.",
+    "title": "Sessioni più lunghe",
+    "truncated": "Sono mostrati i primi {{shown}} di {{total}} brani.",
+    "unknownSong": "Brano sconosciuto"
+  },
+  "topAlbums": {
+    "empty": "Nessun album in questo periodo",
+    "subtitle": "Gli album che hai ascoltato di più nel periodo selezionato.",
+    "title": "Album top"
+  },
+  "topArtists": {
+    "differentSongs_one": "{{n}} brano",
+    "differentSongs_many": "{{n}} brani diversi",
+    "differentSongs_other": "{{n}} brani diversi",
+    "empty": "Nessun artista in questo periodo",
+    "subtitle": "Gli artisti che hai ascoltato di più nel periodo selezionato.",
+    "title": "Artisti top"
+  },
+  "topList": {
+    "empty": "In questo periodo non è stato registrato nulla. Scegli un periodo più lungo qui sopra."
+  },
+  "topSongs": {
+    "empty": "Nessun brano in questo periodo",
+    "playlistName": "Brani top {{interval}}",
+    "selectionHint": "Fai clic sulle righe per selezionarle (Ctrl/Cmd per più righe, Maiusc per un intervallo). Il clic destro apre il menu.",
+    "subtitle": "I brani che hai ascoltato di più nel periodo selezionato.",
+    "title": "Brani top"
+  }
+}

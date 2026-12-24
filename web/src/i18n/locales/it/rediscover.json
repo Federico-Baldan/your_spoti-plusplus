@@ -1,0 +1,41 @@
+{
+  "title": "Preferiti dimenticati",
+  "subtitle": "Brani che ascoltavi tanto e che non senti da molto tempo.",
+  "playlistName": "Preferiti dimenticati ({{days}} giorni)",
+  "days": {
+    "title": "Non ascoltato da",
+    "label": "Non ascoltato da (giorni)",
+    "unit": "giorni"
+  },
+  "minPlays": {
+    "title": "Ascoltato prima almeno",
+    "label": "Riproduzioni minime",
+    "unit": "riproduzioni"
+  },
+  "list": {
+    "title": "Brani",
+    "description": "Ordinati per riproduzioni. Un clic seleziona un brano, Ctrl/Cmd+clic ne aggiunge altri, Maiusc+clic seleziona un intervallo."
+  },
+  "saveAsPlaylist": "Salva come playlist",
+  "selected_one": "{{count}} selezionato",
+  "selected_many": "{{count}} selezionati",
+  "selected_other": "{{count}} selezionati",
+  "songs_one": "{{count}} brano",
+  "songs_many": "{{count}} brani",
+  "songs_other": "{{count}} brani",
+  "empty": {
+    "title": "Nessun preferito dimenticato",
+    "text": "Nessun brano con almeno {{minPlays}} riproduzioni è rimasto non ascoltato per più di {{days}} giorni. Scegli meno giorni o meno riproduzioni."
+  },
+  "columns": {
+    "cover": "Copertina",
+    "title": "Titolo",
+    "album": "Album",
+    "plays": "Riproduzioni",
+    "firstPlayed": "Primo ascolto",
+    "lastPlayed": "Ultimo ascolto",
+    "options": "Opzioni",
+    "play": "Riproduci"
+  },
+  "lastPlayedShort": "Ultimo ascolto {{time}}"
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Podcast e audiolibri",
+  "subtitle": "Il parlato, separato dalla musica: qui conta il tempo che hai ascoltato, per la musica la durata dei brani.",
+  "kind": {
+    "label": "Tipo",
+    "all": "Tutto",
+    "episode": "Podcast",
+    "audiobook": "Audiolibri"
+  },
+  "tiles": {
+    "time": "Tempo di ascolto",
+    "episodes": "Episodi e capitoli",
+    "shows": "Programmi e libri",
+    "share": "Quota del tuo tempo di ascolto",
+    "music": "Musica: {{duration}}"
+  },
+  "timeline": {
+    "title": "Tempo di ascolto nel tempo",
+    "description": "Minuti di podcast e audiolibri",
+    "valueLabel": "Minuti"
+  },
+  "shows": {
+    "title": "Programmi top",
+    "description": "Fai clic su un programma per vederne gli episodi."
+  },
+  "episodes": {
+    "title": "Episodi top",
+    "ofShow": "Episodi di {{name}}",
+    "showAll": "Mostra tutti"
+  },
+  "episodeCount_one": "{{count}} episodio",
+  "episodeCount_many": "{{count}} episodi",
+  "episodeCount_other": "{{count}} episodi",
+  "unknownShow": "Programma sconosciuto",
+  "unknownEpisode": "Episodio sconosciuto",
+  "loadMore": "Carica altro",
+  "nothingInPeriod": "Nessun ascolto in questo periodo",
+  "empty": {
+    "title": "Ancora nessun podcast o audiolibro",
+    "body": "Importa la cronologia di streaming estesa di Spotify in Impostazioni → Account (solo quella contiene podcast e audiolibri). Lo skip tracker misura i nuovi episodi di podcast finché è attivo."
+  },
+  "importedUntil": "Cronologia importata fino al {{date}}, poi misura lo skip tracker (solo podcast).",
+  "noImport": "Senza una cronologia importata, i valori vengono dallo skip tracker (solo podcast).",
+  "attribution": "Titoli e nomi provengono da Spotify.",
+  "balance": {
+    "title": "Musica e parlato",
+    "spoken": "Parlato {{duration}}, {{percent}}",
+    "music": "Musica {{duration}}, {{percent}}"
+  }
+}

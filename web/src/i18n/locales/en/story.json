@@ -1,0 +1,142 @@
+{
+  "name": "Listening story",
+  "start": "Start",
+  "play": "Play listening story",
+  "controls": {
+    "pause": "Pause",
+    "play": "Play",
+    "close": "Close the story",
+    "back": "Back",
+    "next": "Next",
+    "credit": "Data and artwork",
+    "spotify": "Spotify"
+  },
+  "loading": "Loading your story",
+  "error": {
+    "title": "The story could not be loaded",
+    "text": "The server did not answer. Try again in a moment.",
+    "retry": "Try again"
+  },
+  "empty": {
+    "title": "Not enough to tell a story yet",
+    "text": "This period has fewer than 10 plays. Pick a longer period, or come back after some listening.",
+    "all": "Show all time",
+    "close": "Close"
+  },
+  "opening": {
+    "title": "Your listening story, {{period}}",
+    "text": "{{from}} to {{to}}, from your own history. Tap, swipe or use the arrow keys to move on.",
+    "textDay": "{{date}}, from your own history. Tap, swipe or use the arrow keys to move on."
+  },
+  "hours": {
+    "hours_one": "hour of music",
+    "hours_other": "hours of music",
+    "minutes_one": "minute of music",
+    "minutes_other": "minutes of music",
+    "more": "{{percent}} more time than the same length before.",
+    "less": "{{percent}} less time than the same length before.",
+    "same": "About as much time as the same length before.",
+    "fullest": {
+      "day": "{{name}} was your fullest day.",
+      "month": "{{name}} was your fullest month.",
+      "year": "{{name}} was your fullest year."
+    },
+    "label": "Listening time per period; the fullest one is highlighted"
+  },
+  "day": {
+    "title": "Your biggest day was {{date}}",
+    "text": "<b>{{plays}}</b>, {{time}} of music on one {{weekday}}.",
+    "label": "Plays per day of that month; the biggest day is highlighted"
+  },
+  "streak": {
+    "days_one": "day in a row",
+    "days_other": "days in a row",
+    "text": "From {{from}} to {{to}} you never missed a day. In all, <b>{{active}} of {{days}} days</b> had music.",
+    "window": "The circle shows {{from}} to {{to}}.",
+    "label": "Every day around a circle, with the longest streak marked inside"
+  },
+  "hour": {
+    "title": "{{time}} is your hour",
+    "text": "<b>{{share}}</b> of your listening happens between {{from}} and {{to}}.",
+    "label": "Share of listening by hour of day"
+  },
+  "artist": {
+    "plays": "Your most played artist: <b>{{value}}</b>, {{share}} of everything you listened to.",
+    "time": "Your most listened to artist: <b>{{value}}</b>, {{share}} of your listening time."
+  },
+  "artists": {
+    "title": "Your top artists",
+    "plays": "By plays, {{from}} to {{to}}.",
+    "time": "By listening time, {{from}} to {{to}}."
+  },
+  "song": {
+    "plays": "You played it <b>{{value}}</b>, more than any other song.",
+    "time": "<b>{{value}}</b> of it, more than any other song.",
+    "times_one": "once",
+    "times_other": "{{n}} times"
+  },
+  "songs": {
+    "title": "Your top songs",
+    "save": "Keep them: save them as a playlist in your Spotify account.",
+    "plays": "By plays, {{from}} to {{to}}.",
+    "time": "By listening time, {{from}} to {{to}}.",
+    "create": "Create playlist",
+    "playlist": "Top songs, {{period}}"
+  },
+  "album": {
+    "plays": "Your most played album: <b>{{value}}</b>.",
+    "time": "Your most listened to album: <b>{{value}}</b>."
+  },
+  "session": {
+    "hours": "hours without stopping",
+    "minutes": "minutes without stopping",
+    "text": "Your longest session: {{date}}, <b>{{songs}}</b>.",
+    "label": "The longest session on a clock line, from {{from}} to {{to}}"
+  },
+  "first": {
+    "title": "It began with {{song}}",
+    "text": "By {{artist}}, on {{date}} at {{time}}."
+  },
+  "year": {
+    "title": "Your music is from around {{year}}",
+    "text": "The average release year of the albums you played.",
+    "label": "Average release year {{year}} on a line from {{from}} to {{to}}"
+  },
+  "genres": {
+    "title": "You leaned to {{genre}}",
+    "text": "Plays by genre of the artist.",
+    "time": "Listening time by genre of the artist.",
+    "musicbrainz": "Genres partly from MusicBrainz."
+  },
+  "podcasts": {
+    "hours_one": "hour of podcasts and audiobooks",
+    "hours_other": "hours of podcasts and audiobooks",
+    "text": "Next to {{music}} of music. Spoken word was <b>{{share}}</b> of your time.",
+    "music": "Music",
+    "spoken": "Spoken",
+    "label": "Music {{music}}, spoken word {{spoken}}"
+  },
+  "summary": {
+    "title": "{{period}}, in figures",
+    "text": "From {{from}} to {{to}}.",
+    "again": "Watch again",
+    "all": "See all stats",
+    "time": "Time listened",
+    "plays": "Plays",
+    "artist": "Top artist",
+    "song": "Top song",
+    "album": "Top album",
+    "streak": "Longest streak",
+    "day": "Biggest day",
+    "hour": "Favourite hour",
+    "streakDays_one": "{{n}} day",
+    "streakDays_other": "{{n}} days"
+  },
+  "count": {
+    "plays_one": "{{n}} play",
+    "plays_other": "{{n}} plays",
+    "songs_one": "{{n}} song",
+    "songs_other": "{{n}} songs"
+  },
+  "openSpotify": "Open Spotify"
+}

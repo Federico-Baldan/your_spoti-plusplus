@@ -1,0 +1,125 @@
+{
+  "cover": {
+    "play": "Riproduci su Spotify",
+    "playTrack": "Riproduci “{{name}}” su Spotify",
+    "openSpotify": "Apri Spotify: {{name}}"
+  },
+  "history": {
+    "columns": {
+      "album": "Album",
+      "cover": "Copertina",
+      "duration": "Durata",
+      "listened": "Ascoltato",
+      "options": "Opzioni",
+      "title": "Titolo",
+      "play": "Riproduci"
+    },
+    "description": "Un clic seleziona un brano, {{mod}}+clic ne aggiunge altri, Maiusc+clic seleziona un intervallo. Il clic destro apre il menu.",
+    "emptyAll": "Appena ascolti musica su Spotify, dopo pochi minuti compare qui.",
+    "emptyDay": "In questo giorno non è stato registrato nulla.",
+    "emptyFollow": "Scegli un periodo più lungo o disattiva “Segui il periodo” per vedere tutta la cronologia.",
+    "emptyTitle": "Nessun brano in questo periodo",
+    "followInterval": "Segui il periodo",
+    "label": "Cronologia",
+    "loading": "Caricamento della cronologia …",
+    "title": "La tua cronologia"
+  },
+  "infiniteSentinel": {
+    "loadMore": "Carica altro"
+  },
+  "pageError": {
+    "title": "Impossibile mostrare questa pagina.",
+    "reload": "Ricarica la pagina"
+  },
+  "intervalSelector": {
+    "apply": "Applica periodo",
+    "description": "Scegli un periodo predefinito o una data di inizio e di fine.",
+    "from": "Dal",
+    "label": "Periodo",
+    "presets": "Predefiniti",
+    "startAfterEnd": "La data di inizio è successiva alla data di fine.",
+    "to": "Al (compreso)",
+    "short": {
+      "week": "Settimana",
+      "month": "Mese",
+      "year": "Anno",
+      "all": "Sempre",
+      "custom": "Altro",
+      "today": "Oggi"
+    }
+  },
+  "playlistDialog": {
+    "addedTo": "Aggiunto a “{{name}}”",
+    "addedToPlaylist": "Aggiunto alla playlist",
+    "choosePlaylist": "Scegli la playlist",
+    "count": {
+      "custom": "Personalizzato",
+      "customLabel": "Numero personalizzato",
+      "label": "Numero di brani",
+      "songs": "brani"
+    },
+    "create": "Crea playlist",
+    "created": "Playlist “{{name}}” creata",
+    "description": "Crea una nuova playlist Spotify o aggiungi a una esistente.",
+    "descriptionSongs_one": "Aggiungi {{count}} brano a una playlist Spotify nuova o esistente.",
+    "descriptionSongs_many": "Aggiungi {{count}} brani a una playlist Spotify nuova o esistente.",
+    "descriptionSongs_other": "Aggiungi {{count}} brani a una playlist Spotify nuova o esistente.",
+    "existingTab": "Playlist esistente",
+    "loading": "Caricamento delle playlist …",
+    "name": "Nome",
+    "namePlaceholder": "Nome della playlist",
+    "newTab": "Nuova playlist",
+    "noPlaylists": "Non hai ancora playlist tue su Spotify.",
+    "playlist": "Playlist",
+    "saveFailed": "Impossibile salvare la playlist.",
+    "title": "Aggiungi a una playlist"
+  },
+  "presetNumber": {
+    "customValue": "{{label}} (valore personalizzato)"
+  },
+  "searchDialog": {
+    "hint": "Scrivi almeno tre caratteri. Usa le frecce per scegliere, Invio per aprire.",
+    "minChars": "Scrivi almeno tre caratteri.",
+    "noResults": "Nessun risultato per “{{query}}”.",
+    "placeholder": "Cerca {{kinds}} …",
+    "placeholderKinds": {
+      "album": "album",
+      "artist": "artisti",
+      "track": "brani"
+    },
+    "results": "Risultati della ricerca",
+    "title": "Cerca"
+  },
+  "spotifyReconnect": {
+    "detailMissingScopes": "Al tuo accesso Spotify mancano i permessi per le playlist e i brani che ti piacciono.",
+    "detailRelogin": "Il collegamento al tuo account Spotify è scaduto o manca.",
+    "missingScopes": "Permessi mancanti: {{scopes}}",
+    "returnHint": "{{detail}} Ricollega una volta il tuo account, poi tornerai qui.",
+    "title": "Ricollega Spotify"
+  },
+  "states": {
+    "loadError": "Impossibile caricare: {{error}}",
+    "loading": "Caricamento …"
+  },
+  "statTile": {
+    "previousPeriod": "il periodo precedente",
+    "same": "come {{period}}",
+    "moreBy": "<change>{{percent}}% in più</change> rispetto a {{period}}",
+    "lessBy": "<change>{{percent}}% in meno</change> rispetto a {{period}}"
+  },
+  "trackSelection": {
+    "addToPlaylist": "Aggiungi a una playlist",
+    "artistStats": "Statistiche dell'artista",
+    "clearSelection": "Annulla la selezione",
+    "options": "Opzioni per “{{name}}”",
+    "selected_one": "{{count}} brano selezionato",
+    "selected_many": "{{count}} brani selezionati",
+    "selected_other": "{{count}} brani selezionati",
+    "songStats": "Statistiche del brano",
+    "openSpotify": "Apri su Spotify"
+  },
+  "openSpotify": {
+    "open": "Apri Spotify",
+    "play": "Ascolta su Spotify"
+  }
+}

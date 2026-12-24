@@ -1,0 +1,80 @@
+{
+  "artistDistribution": {
+    "description": "Wiedergaben je Zeitraum, gleiche Skala in jeder Zeile. Rechts die Summe.",
+    "empty": "Hier siehst du, wie sich deine Artists über die Zeit verteilen.",
+    "title": "Top Künstler im Zeitverlauf",
+    "share_one": "Dieser Künstler macht {{percent}} deiner Wiedergaben aus.",
+    "share_other": "Diese {{count}} machen {{percent}} deiner Wiedergaben aus."
+  },
+  "bestArtists": {
+    "byCount": "Nach Anzahl gehörter Songs",
+    "byTime": "Nach Hörzeit",
+    "empty": "Hier erscheinen deine meistgehörten Artists.",
+    "minutes": "{{n}} Min.",
+    "times_one": "{{n}} Mal",
+    "times_other": "{{n}} Mal",
+    "title": "Beste Artists"
+  },
+  "bestOfHour": {
+    "chooseKind": "Art auswählen",
+    "description": "Wiedergaben je Stunde, gleiche Skala in jeder Zeile",
+    "empty": {
+      "albums": "Hier siehst du, welche Alben du zu welcher Uhrzeit hörst.",
+      "artists": "Hier siehst du, welche Artists du zu welcher Uhrzeit hörst.",
+      "songs": "Hier siehst du, welche Songs du zu welcher Uhrzeit hörst."
+    },
+    "hourRange": "{{from}} bis {{to}}",
+    "kinds": {
+      "albums": "Alben",
+      "artists": "Artists",
+      "songs": "Songs"
+    },
+    "titles": {
+      "albums": "Beste Alben pro Stunde",
+      "artists": "Beste Artists pro Stunde",
+      "songs": "Beste Songs pro Stunde"
+    },
+    "plays_one": "{{value}} Wiedergabe",
+    "plays_other": "{{value}} Wiedergaben",
+    "note": "Gezählt werden nur die 20 meistgespielten jeder Stunde. Außerhalb davon zählt ein Eintrag 0."
+  },
+  "chartCard": {
+    "showChart": "Als Diagramm anzeigen",
+    "showTable": "Als Tabelle anzeigen"
+  },
+  "columns": {
+    "period": "Zeitraum",
+    "time": "Uhrzeit"
+  },
+  "intervalLine": {
+    "empty": "Wähle einen anderen Zeitraum oder höre ein paar Songs."
+  },
+  "legend": "Legende",
+  "noData": "Keine Daten in diesem Zeitraum",
+  "noHistory": "Für diesen Zeitraum gibt es keinen Verlauf.",
+  "nothingListened": "Nichts gehört",
+  "unknown": "Unbekannt",
+  "series": {
+    "previous": "Gleich lange davor",
+    "previousFrom": "{{bucket}}, ab {{date}}",
+    "stillFilling": "Läuft noch",
+    "open": {
+      "hour": "Diese Stunde, läuft noch",
+      "day": "Heute, läuft noch",
+      "week": "Diese Woche, läuft noch",
+      "month": "Dieser Monat, läuft noch",
+      "year": "Dieses Jahr, läuft noch"
+    },
+    "average": {
+      "hour": "Stundenschnitt {{value}}",
+      "day": "Tagesschnitt {{value}}",
+      "week": "Wochenschnitt {{value}}",
+      "month": "Monatsschnitt {{value}}",
+      "year": "Jahresschnitt {{value}}"
+    }
+  },
+  "trend": {
+    "low": "Min {{value}}",
+    "high": "Max {{value}}"
+  }
+}

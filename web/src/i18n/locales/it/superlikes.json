@@ -1,0 +1,24 @@
+{
+  "title": "Superlike",
+  "subtitle": "I tuoi Mi piace ripetuti e i contesti. Salvati solo in questa app, Spotify resta invariato.",
+  "context": "Contesto:",
+  "all": "Tutti i Superlike",
+  "ranking": "Classifica",
+  "periods": {
+    "last30": "30 giorni",
+    "last365": "12 mesi",
+    "all": "Sempre"
+  },
+  "empty": {
+    "title": "Ancora niente qui",
+    "ranking": "Dai un Superlike a un brano dalla sua pagina o tramite MCP.",
+    "context": "Nessun brano è assegnato a questo contesto."
+  },
+  "unknownSource": "Sconosciuta",
+  "undoFailed": "Impossibile annullare.",
+  "via": "tramite",
+  "lastSuperlike": "Ultimo Superlike",
+  "assignedAt": "Assegnato il",
+  "undo": "Annulla l'ultimo Superlike",
+  "undoFor": "Annulla l'ultimo Superlike di {{name}}"
+}

@@ -1,0 +1,43 @@
+{
+  "title": "New releases",
+  "subtitle": "New albums and singles of the artists you follow on Spotify, from the last twelve months.",
+  "kind": {
+    "label": "Kind",
+    "all": "All",
+    "album": "Albums",
+    "single": "Singles"
+  },
+  "type": {
+    "album": "Album",
+    "single": "Single or EP"
+  },
+  "groups": {
+    "week": "This week",
+    "month": "This month",
+    "earlier": "Earlier"
+  },
+  "new": "New",
+  "play": "Play {{name}}",
+  "refresh": "Check now",
+  "refreshQueued": "Queued. The artists are checked bit by bit.",
+  "refreshFrom": "Possible again from {{time}}",
+  "loadMore": "Load more",
+  "reconnect": "For new releases the app needs the permission to read your followed artists.",
+  "status": {
+    "waiting": "The list of your followed artists will be read shortly.",
+    "progress_one": "{{checked}} of {{count}} followed artist checked. The rest follows bit by bit.",
+    "progress_other": "{{checked}} of {{count}} followed artists checked. The rest follows bit by bit.",
+    "done_one": "{{count}} followed artist, checked daily.",
+    "done_other": "{{count}} followed artists, checked daily.",
+    "capped": "Only the first 2000 are read."
+  },
+  "empty": {
+    "title": "No new releases",
+    "body": "What the artists you follow on Spotify publish shows up here."
+  },
+  "attribution": "Data and covers come from Spotify.",
+  "off": {
+    "account": "Looking for new releases is off for your account. You can change that in the <settings>settings</settings>.",
+    "server": "Looking for new releases is off on this server."
+  }
+}

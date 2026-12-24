@@ -1,0 +1,25 @@
+{
+  "title": "Top genres",
+  "subtitle": "Each play counts in every genre of its main artist, so the shares add up to more than 100 %.",
+  "ranking": "Ranking",
+  "plays_one": "{{value}} play",
+  "plays_other": "{{value}} plays",
+  "artists": "Artists of {{genre}}",
+  "topArtists": "Most played:",
+  "loadMore": "Load more",
+  "coverage": "{{percent}} of the plays have a genre.",
+  "pending_one": "{{count}} artist is still waiting for the lookup.",
+  "pending_other": "{{count}} artists are still waiting for the lookup.",
+  "credit": "Genre data partly from <mb>MusicBrainz</mb> (CC BY-NC-SA 3.0).",
+  "nothingInPeriod": "Nothing listened to in this period",
+  "empty": {
+    "title": "No genres yet",
+    "off": "Spotify no longer sends genres to new apps. The owner of this server can set GENRE_LOOKUP=musicbrainz to look them up at musicbrainz.org.",
+    "waiting": "The server is looking up the genres at MusicBrainz, about one artist per second. Come back later."
+  },
+  "timeline": {
+    "title": "Genres over time",
+    "description": "The leading genres, same scale on every row. A play can count for several of them.",
+    "empty": "No genres in this period"
+  }
+}

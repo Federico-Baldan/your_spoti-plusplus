@@ -1,0 +1,70 @@
+{
+  "back": "Torna alla selezione",
+  "calculate": "Calcola l'affinità",
+  "calculation": "Calcolo",
+  "calculating": "Calcolo dell'affinità …",
+  "chooseFirst": "Prima scegli una persona.",
+  "compareWhat": "Che cosa vuoi confrontare?",
+  "createPlaylist": "Crea playlist",
+  "disabled": {
+    "text": "L'affinità confronta i dati di ascolto di più persone. Per questo un amministratore deve prima consentirla in Impostazioni, sezione Amministrazione.",
+    "title": "L'affinità è disattivata"
+  },
+  "invalid": {
+    "text": "Mancano le persone, il tipo o la modalità. Avvia di nuovo il calcolo dalla selezione.",
+    "title": "Questo indirizzo è incompleto"
+  },
+  "mode": "Modalità",
+  "modes": {
+    "average": {
+      "label": "Media",
+      "text": "Calcola la media delle quote. Una voce può essere in cima anche se una persona la ascolta molto spesso e le altre di rado."
+    },
+    "minima": {
+      "label": "Minimo",
+      "text": "Per ogni voce conta la quota più bassa tra tutte le persone. In cima c'è ciò che piace ascoltare a tutti in egual misura."
+    }
+  },
+  "noOthers": {
+    "text": "Nessun altro account consente ancora il confronto. Ognuno lo attiva da sé in Impostazioni, sezione Account.",
+    "title": "Nessun'altra persona"
+  },
+  "people": {
+    "description": "Scegli almeno un'altra persona.",
+    "title": "Persone",
+    "you": "(tu)"
+  },
+  "period": "Periodo",
+  "result": {
+    "columns": {
+      "album": "Album",
+      "artist": "Artista",
+      "cover": "Copertina",
+      "image": "Immagine",
+      "options": "Opzioni",
+      "title": "Titolo"
+    },
+    "empty": "Nel periodo selezionato non c'è nulla che tutti abbiano ascoltato. Prova un periodo più lungo.",
+    "emptyTitle": "Niente in comune",
+    "likedMostBy": "Piace di più a",
+    "likedMostByName": "Piace di più a {{name}}",
+    "playlistName": "Affinità {{names}}",
+    "ranking": "Classifica",
+    "subtitle": "{{names}}. Modalità {{mode}}, periodo <period>{{interval}}</period>.",
+    "title": {
+      "albums": "Album in comune",
+      "artists": "Artisti in comune",
+      "songs": "Brani in comune"
+    },
+    "unknownUser": "Sconosciuto",
+    "you": "Tu",
+    "valueHint": "Riproduzioni per persona nel periodo."
+  },
+  "subtitle": "Scopri quale musica hai in comune con le altre persone di questa istanza.",
+  "title": "Affinità",
+  "types": {
+    "albums": "Album",
+    "artists": "Artisti",
+    "songs": "Brani"
+  }
+}

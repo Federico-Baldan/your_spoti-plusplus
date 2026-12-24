@@ -1,0 +1,100 @@
+{
+  "actions": {
+    "add": "Aggiungi",
+    "back": "Indietro",
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "copy": "Copia",
+    "delete": "Elimina",
+    "play": "Riproduci",
+    "remove": "Rimuovi",
+    "retry": "Riprova",
+    "save": "Salva",
+    "search": "Cerca",
+    "undo": "Annulla modifica"
+  },
+  "actionErrors": {
+    "actionBusy": "Questa azione è ancora in corso. Riprova tra poco.",
+    "sourceChanged": "L'elenco è cambiato o non corrisponde più alla selezione. Non è stato modificato nulla: ricarica e seleziona di nuovo.",
+    "alreadyUndone": "Questa azione è già stata annullata.",
+    "missingScopes": "Al tuo accesso Spotify mancano i permessi per le playlist e i brani che ti piacciono. Collega di nuovo Spotify.",
+    "notWritable": "Non hai il permesso di modificare questa playlist (eliminata o di un'altra persona).",
+    "reconnect": "Ricollega",
+    "spotifyRelogin": "Il collegamento a Spotify è scaduto. Collega di nuovo Spotify."
+  },
+  "duration": {
+    "days": "{{n}} g",
+    "hours": "{{n}} h",
+    "minutes": "{{n}} min",
+    "seconds": "{{n}} s"
+  },
+  "entities": {
+    "album_one": "Album",
+    "album_many": "Album",
+    "album_other": "Album",
+    "artist_one": "Artista",
+    "artist_many": "Artisti",
+    "artist_other": "Artisti",
+    "play_one": "Riproduzione",
+    "play_many": "Riproduzioni",
+    "play_other": "Riproduzioni",
+    "song_one": "Brano",
+    "song_many": "Brani",
+    "song_other": "Brani"
+  },
+  "errors": {
+    "forbidden": "Non hai il permesso di farlo.",
+    "notFound": "Non trovato.",
+    "server": "Il server ha segnalato un errore ({{detail}}).",
+    "status": "Errore {{status}}",
+    "unknown": "Errore sconosciuto.",
+    "unreachable": "Impossibile raggiungere il server.",
+    "tooLarge": "Troppi dati per una sola risposta. Scegli un periodo più breve."
+  },
+  "format": {
+    "percent": "{{value}}%"
+  },
+  "intervals": {
+    "all": "Sempre",
+    "custom": "Periodo personalizzato",
+    "month": "Questo mese",
+    "presets": {
+      "last10Years": "Ultimi 10 anni",
+      "last12Months": "Ultimi 12 mesi",
+      "last24Hours": "Ultime 24 ore",
+      "last2Years": "Ultimi 2 anni",
+      "last30Days": "Ultimi 30 giorni",
+      "last3Months": "Ultimi 3 mesi",
+      "last7Days": "Ultimi 7 giorni",
+      "lastMonth": "Mese scorso",
+      "lastWeek": "Settimana scorsa",
+      "lastYear": "Anno scorso",
+      "yesterday": "Ieri"
+    },
+    "today": "Oggi",
+    "week": "Questa settimana",
+    "year": "Quest'anno"
+  },
+  "keys": {
+    "ctrl": "Ctrl"
+  },
+  "language": {
+    "de": "Deutsch",
+    "en": "English",
+    "it": "Italiano",
+    "label": "Lingua"
+  },
+  "play": {
+    "failed": "Impossibile riprodurre il brano.",
+    "playing": "In riproduzione",
+    "playingTrack": "In riproduzione “{{name}}”",
+    "failedAlbum": "Impossibile riprodurre l'album.",
+    "playName": "Riproduci {{name}}"
+  },
+  "spotifyErrors": {
+    "noActiveDevice": "Nessun dispositivo Spotify attivo. Avvia Spotify su un dispositivo e riprova.",
+    "notPlayable": "Questo brano non è disponibile nel Paese del tuo account Spotify.",
+    "premiumRequired": "Serve Spotify Premium per riprodurre musica da questa app.",
+    "relogin": "Il collegamento a Spotify è scaduto. Accedi di nuovo a Spotify in Impostazioni → Account."
+  }
+}

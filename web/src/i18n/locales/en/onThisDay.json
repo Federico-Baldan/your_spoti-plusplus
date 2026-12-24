@@ -1,0 +1,24 @@
+{
+  "title": "On this day",
+  "subtitle": "What you listened to on the same day in earlier years.",
+  "day": "Day",
+  "previousDay": "Previous day",
+  "nextDay": "Next day",
+  "yearsAgo_one": "{{count}} year ago",
+  "yearsAgo_other": "{{count}} years ago",
+  "plays_one": "{{formatted}} play",
+  "plays_other": "{{formatted}} plays",
+  "topTracks": "Top songs",
+  "topArtists": "Top artists",
+  "firstHeard": "Heard for the first time",
+  "saveDay": "Save the day as a playlist",
+  "playlistName": "Listened to on {{date}}",
+  "allYears": "See all years",
+  "since": "Your history starts on {{date}}. “First time” means the first time in the stored history.",
+  "empty": {
+    "title": "Nothing on this day",
+    "noHistory": "Nothing is stored yet.",
+    "nothing": "You listened to nothing on this day in earlier years. Your history starts on {{date}}.",
+    "young": "Your history starts on {{date}}. This page fills after a year; importing your Spotify history fills it right away."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "artistDistribution": {
+    "description": "Plays per period, same scale on every row. The figure on the right is the total.",
+    "empty": "Here you see how your artists are spread over time.",
+    "title": "Top artists over time",
+    "share_one": "This artist makes up {{percent}} of your plays.",
+    "share_other": "These {{count}} make up {{percent}} of your plays."
+  },
+  "bestArtists": {
+    "byCount": "By number of songs played",
+    "byTime": "By listening time",
+    "empty": "Your most played artists appear here.",
+    "minutes": "{{n}} min",
+    "times_one": "{{n}} time",
+    "times_other": "{{n}} times",
+    "title": "Top artists"
+  },
+  "bestOfHour": {
+    "chooseKind": "Choose type",
+    "description": "Plays by hour of day, same scale on every row",
+    "empty": {
+      "albums": "Here you see which albums you listen to at which time of day.",
+      "artists": "Here you see which artists you listen to at which time of day.",
+      "songs": "Here you see which songs you listen to at which time of day."
+    },
+    "hourRange": "{{from}} to {{to}}",
+    "kinds": {
+      "albums": "Albums",
+      "artists": "Artists",
+      "songs": "Songs"
+    },
+    "titles": {
+      "albums": "Top albums by hour",
+      "artists": "Top artists by hour",
+      "songs": "Top songs by hour"
+    },
+    "plays_one": "{{value}} play",
+    "plays_other": "{{value}} plays",
+    "note": "Only the 20 most played of each hour are counted. Outside them an item counts 0."
+  },
+  "chartCard": {
+    "showChart": "Show as chart",
+    "showTable": "Show as table"
+  },
+  "columns": {
+    "period": "Period",
+    "time": "Time"
+  },
+  "intervalLine": {
+    "empty": "Choose another period or listen to a few songs."
+  },
+  "legend": "Legend",
+  "noData": "No data in this period",
+  "noHistory": "There is no history for this period.",
+  "nothingListened": "Nothing played",
+  "unknown": "Unknown",
+  "series": {
+    "previous": "Same length before",
+    "previousFrom": "{{bucket}}, from {{date}}",
+    "stillFilling": "Still filling",
+    "open": {
+      "hour": "This hour, still filling",
+      "day": "Today, still filling",
+      "week": "This week, still filling",
+      "month": "This month, still filling",
+      "year": "This year, still filling"
+    },
+    "average": {
+      "hour": "Hourly average {{value}}",
+      "day": "Daily average {{value}}",
+      "week": "Weekly average {{value}}",
+      "month": "Monthly average {{value}}",
+      "year": "Yearly average {{value}}"
+    }
+  },
+  "trend": {
+    "low": "Min {{value}}",
+    "high": "Max {{value}}"
+  }
+}

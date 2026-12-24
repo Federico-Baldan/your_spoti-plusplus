@@ -1,0 +1,86 @@
+{
+  "setup": {
+    "title": "Apprise non è configurato",
+    "admin": "Imposta APPRISE_API_URL e APPRISE_CONFIG_Key oppure APPRISE_URLS nell'ambiente del server, poi riavvia. L'app parla solo con la tua Apprise API.",
+    "user": "Chi gestisce questo server non ha configurato le notifiche."
+  },
+  "mine": {
+    "title": "Le tue notifiche",
+    "description": "I messaggi vanno alla destinazione impostata da chi gestisce questo server, che quindi può leggerli lì."
+  },
+  "server": {
+    "title": "Notifiche del server",
+    "description": "Riguardano tutti gli account di questo server."
+  },
+  "categories": {
+    "music": "Nuova musica",
+    "playlists": "Playlist e libreria",
+    "recaps": "Riepiloghi",
+    "problems": "Problemi",
+    "security": "Sicurezza",
+    "system": "Sistema"
+  },
+  "events": {
+    "new_releases": "Nuove uscite",
+    "heavy_artist": "Nuovo artista preferito",
+    "songs_removed": "Brani spariti da una playlist",
+    "collaborator_added": "Brani aggiunti da altri",
+    "duplicates": "Nuovi duplicati",
+    "often_skipped": "Brani saltati spesso",
+    "weekly": "Riepilogo settimanale",
+    "monthly": "Riepilogo mensile",
+    "yearly": "L'anno in sintesi",
+    "on_this_day": "In questo giorno",
+    "top_changes": "Cambiamenti tra i tuoi artisti top su Spotify",
+    "reconnect": "Collegamento con Spotify perso",
+    "token_expiry": "L'accesso a Spotify scade presto",
+    "quota": "Quota di Spotify esaurita",
+    "sync_stale": "Nessuna sincronizzazione da 6 ore",
+    "skips_failing": "Skip tracker non funzionante",
+    "backup_failed": "Backup delle playlist non riuscito",
+    "cleanup_partial": "Pulizia non completata",
+    "import_failed": "Importazione non riuscita",
+    "new_account": "Nuovo account",
+    "mcp_connected": "App collegata tramite MCP",
+    "api_key": "Nuova chiave API",
+    "share_enabled": "Link pubblico attivato",
+    "import_finished": "Importazione completata",
+    "app_updated": "App aggiornata"
+  },
+  "delivery": {
+    "title": "Consegna",
+    "mode": {
+      "key": "Usa una configurazione salvata nella tua Apprise API.",
+      "urls": "Invia con ogni messaggio gli indirizzi di APPRISE_URLS. I tag non valgono."
+    },
+    "tag": "Tag per {{category}}",
+    "tagsHint": "Solo con una configurazione salvata: il messaggio va ai servizi con questo tag. Vuoto: APPRISE_TAG, altrimenti i servizi senza tag.",
+    "quietStart": "Silenzio dalle",
+    "quietEnd": "Silenzio fino alle",
+    "quietHint": "Ora del server. In questo intervallo non viene inviato nulla; arriva dopo.",
+    "digestTime": "Ora dei messaggi giornalieri e periodici",
+    "maxPerDay": "Massimo di messaggi al giorno",
+    "maxHint": "0 = nessun limite. L'ultimo del giorno raccoglie il resto.",
+    "save": "Salva",
+    "saved": "Salvato",
+    "saveFailed": "Salvataggio non riuscito: {{error}}",
+    "test": "Prova",
+    "testSent": "Inviato.",
+    "testFailed": "Non inviato: {{reason}}.",
+    "lastError": "L'ultima consegna non è riuscita ({{date}}): {{reason}}."
+  },
+  "codes": {
+    "blocked": "l'indirizzo non è consentito",
+    "unreachable": "Apprise non è raggiungibile",
+    "timeout": "Apprise non ha risposto in tempo",
+    "redirect": "Apprise reindirizza, usa l'indirizzo definitivo",
+    "auth": "Apprise ha rifiutato l'accesso",
+    "not_found": "Apprise non conosce questo indirizzo o questa configurazione",
+    "no_targets": "non c'è nessun destinatario",
+    "partial": "Apprise non è riuscito a consegnare a tutti i servizi, o nessun servizio ha il tag",
+    "bad_request": "Apprise ha rifiutato il messaggio",
+    "busy": "Apprise è occupato",
+    "server_error": "Apprise ha segnalato un errore",
+    "error": "impossibile inviare il messaggio"
+  }
+}

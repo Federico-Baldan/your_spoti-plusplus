@@ -1,0 +1,150 @@
+{
+  "name": "Storia di ascolto",
+  "start": "Inizia",
+  "play": "Riproduci la storia di ascolto",
+  "controls": {
+    "pause": "Pausa",
+    "play": "Riprendi",
+    "close": "Chiudi la storia",
+    "back": "Indietro",
+    "next": "Avanti",
+    "credit": "Dati e copertine",
+    "spotify": "Spotify"
+  },
+  "loading": "Carico la tua storia",
+  "error": {
+    "title": "Non è stato possibile caricare la storia",
+    "text": "Il server non ha risposto. Riprova tra un momento.",
+    "retry": "Riprova"
+  },
+  "empty": {
+    "title": "Ancora troppo poco per una storia",
+    "text": "Questo periodo ha meno di 10 ascolti. Scegline uno più lungo o torna dopo un po’ di musica.",
+    "all": "Mostra da sempre",
+    "close": "Chiudi"
+  },
+  "opening": {
+    "title": "La tua storia di ascolto, {{period}}",
+    "text": "Dal {{from}} al {{to}}, dalla tua cronologia. Tocca, scorri o usa le frecce.",
+    "textDay": "{{date}}, dalla tua cronologia. Tocca, scorri o usa le frecce."
+  },
+  "hours": {
+    "hours_one": "ora di musica",
+    "hours_many": "ore di musica",
+    "hours_other": "ore di musica",
+    "minutes_one": "minuto di musica",
+    "minutes_many": "minuti di musica",
+    "minutes_other": "minuti di musica",
+    "more": "{{percent}} di tempo in più rispetto al periodo precedente di pari durata.",
+    "less": "{{percent}} di tempo in meno rispetto al periodo precedente di pari durata.",
+    "same": "Più o meno lo stesso tempo del periodo precedente.",
+    "fullest": {
+      "day": "Il giorno più pieno: {{name}}.",
+      "month": "Il mese più pieno: {{name}}.",
+      "year": "L’anno più pieno: {{name}}."
+    },
+    "label": "Tempo di ascolto per periodo; il più pieno è evidenziato"
+  },
+  "day": {
+    "title": "Il tuo giorno più intenso: {{date}}",
+    "text": "<b>{{plays}}</b>, {{time}} di musica in un {{weekday}}.",
+    "label": "Ascolti per giorno di quel mese; il giorno più intenso è evidenziato"
+  },
+  "streak": {
+    "days_one": "giorno di fila",
+    "days_many": "giorni di fila",
+    "days_other": "giorni di fila",
+    "text": "Dal {{from}} al {{to}} non hai saltato un giorno. In tutto, <b>{{active}} giorni su {{days}}</b> con musica.",
+    "window": "Il cerchio mostra dal {{from}} al {{to}}.",
+    "label": "Ogni giorno in cerchio, con la serie più lunga segnata all’interno"
+  },
+  "hour": {
+    "title": "La tua ora: {{time}}",
+    "text": "Il <b>{{share}}</b> dei tuoi ascolti è tra le {{from}} e le {{to}}.",
+    "label": "Quota di ascolti per ora del giorno"
+  },
+  "artist": {
+    "plays": "L’artista che hai ascoltato di più: <b>{{value}}</b>, il {{share}} del totale.",
+    "time": "L’artista che hai ascoltato di più: <b>{{value}}</b>, il {{share}} del tempo di ascolto."
+  },
+  "artists": {
+    "title": "I tuoi artisti top",
+    "plays": "Per ascolti, dal {{from}} al {{to}}.",
+    "time": "Per tempo di ascolto, dal {{from}} al {{to}}."
+  },
+  "song": {
+    "plays": "L’hai ascoltato <b>{{value}}</b>, più di ogni altro brano.",
+    "time": "<b>{{value}}</b> di ascolto, più di ogni altro brano.",
+    "times_one": "una volta",
+    "times_many": "{{n}} volte",
+    "times_other": "{{n}} volte"
+  },
+  "songs": {
+    "title": "I tuoi brani top",
+    "save": "Tienili: salvali come playlist nel tuo account Spotify.",
+    "plays": "Per ascolti, dal {{from}} al {{to}}.",
+    "time": "Per tempo di ascolto, dal {{from}} al {{to}}.",
+    "create": "Crea playlist",
+    "playlist": "Brani top, {{period}}"
+  },
+  "album": {
+    "plays": "L’album che hai ascoltato di più: <b>{{value}}</b>.",
+    "time": "L’album che hai ascoltato di più: <b>{{value}}</b>."
+  },
+  "session": {
+    "hours": "ore senza fermarti",
+    "minutes": "minuti senza fermarti",
+    "text": "La sessione più lunga: {{date}}, <b>{{songs}}</b>.",
+    "label": "La sessione più lunga su una linea del tempo, da {{from}} a {{to}}"
+  },
+  "first": {
+    "title": "Tutto è iniziato con {{song}}",
+    "text": "Di {{artist}}, il {{date}} alle {{time}}."
+  },
+  "year": {
+    "title": "La tua musica è del {{year}} o giù di lì",
+    "text": "L’anno medio di uscita degli album che hai ascoltato.",
+    "label": "Anno medio di uscita {{year}} su una linea dal {{from}} al {{to}}"
+  },
+  "genres": {
+    "title": "Il tuo genere: {{genre}}",
+    "text": "Ascolti per genere dell’artista.",
+    "time": "Tempo di ascolto per genere dell’artista.",
+    "musicbrainz": "Generi in parte da MusicBrainz."
+  },
+  "podcasts": {
+    "hours_one": "ora di podcast e audiolibri",
+    "hours_many": "ore di podcast e audiolibri",
+    "hours_other": "ore di podcast e audiolibri",
+    "text": "Accanto a {{music}} di musica. Il parlato è il <b>{{share}}</b> del tuo tempo.",
+    "music": "Musica",
+    "spoken": "Parlato",
+    "label": "Musica {{music}}, parlato {{spoken}}"
+  },
+  "summary": {
+    "title": "{{period}} in cifre",
+    "text": "Dal {{from}} al {{to}}.",
+    "again": "Rivedi",
+    "all": "Tutte le statistiche",
+    "time": "Tempo di ascolto",
+    "plays": "Ascolti",
+    "artist": "Artista top",
+    "song": "Brano top",
+    "album": "Album top",
+    "streak": "Serie più lunga",
+    "day": "Giorno più intenso",
+    "hour": "Ora preferita",
+    "streakDays_one": "{{n}} giorno",
+    "streakDays_many": "{{n}} giorni",
+    "streakDays_other": "{{n}} giorni"
+  },
+  "count": {
+    "plays_one": "{{n}} ascolto",
+    "plays_many": "{{n}} ascolti",
+    "plays_other": "{{n}} ascolti",
+    "songs_one": "{{n}} brano",
+    "songs_many": "{{n}} brani",
+    "songs_other": "{{n}} brani"
+  },
+  "openSpotify": "Apri Spotify"
+}
