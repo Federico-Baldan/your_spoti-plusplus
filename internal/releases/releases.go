@@ -148,6 +148,11 @@ func (s *Service) syncNext(ctx context.Context) (bool, error) {
 		return false, err
 	}
 	err = s.syncFollows(ctx, userID)
+	// The day's budget is used up: this list waits, the artists go on.
+	if in := heldBack(err); in > 0 {
+		s.syncAfter = now.Add(max(in, routePause))
+		return false, nil
+	}
 	if err != nil {
 		if shortLimit(err) {
 			s.syncAfter = now.Add(routePause)
