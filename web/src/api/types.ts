@@ -110,8 +110,10 @@ export interface User {
   id: string;
   username: string;
   admin: boolean;
-  spotifyId: string;
-  expiresIn: number | null;
+  /** Only for the logged-in owner (not for guests). */
+  spotifyId?: string;
+  /** Only for the logged-in owner (not for guests). */
+  expiresIn?: number | null;
   lastTimestamp: number | null;
   settings: UserSettings;
   publicToken: string | null;

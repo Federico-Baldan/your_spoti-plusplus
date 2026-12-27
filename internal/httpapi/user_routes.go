@@ -70,13 +70,13 @@ func UserJSON(u *db.User, guest bool) map[string]any {
 		"id":              u.ID,
 		"username":        u.Username,
 		"admin":           u.Admin,
-		"spotifyId":       u.SpotifyID,
-		"expiresIn":       ms(u.TokenExpiresAt),
 		"lastTimestamp":   ms(u.LastTimestamp),
 		"settings":        u.Settings,
 		"firstListenedAt": u.FirstListenedAt,
 	}
 	if !guest {
+		m["spotifyId"] = u.SpotifyID
+		m["expiresIn"] = ms(u.TokenExpiresAt)
 		missing := spotify.MissingScopes(u.Scopes)
 		if missing == nil {
 			missing = []string{}
