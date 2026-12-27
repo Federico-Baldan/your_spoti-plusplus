@@ -36,8 +36,10 @@ func (p simPlay) skipped() bool {
 	return !p.ranOut && float64(p.heard) < skipMaxRatio*float64(p.dur) && p.dur-p.heard > 10*time.Second
 }
 
-// simDays builds days of four 2 h sessions.
-func simDays(rng *rand.Rand, days int) []simPlay {
+// simDays builds days of four 2 h sessions. Each song is skipped on its own,
+// or, with bursts, far more often after a skipped one (as sessions really are:
+// Brost et al., The Music Streaming Sessions Dataset, 2019).
+func simDays(rng *rand.Rand, days int, bursts bool) []simPlay {
 	between := func(a, b time.Duration) time.Duration { return a + time.Duration(rng.Int64N(int64(b-a)+1)) }
 	var out []simPlay
 	n := 0
@@ -45,7 +47,7 @@ func simDays(rng *rand.Rand, days int) []simPlay {
 		for session := range 4 {
 			now := time.Duration(day)*24*time.Hour + time.Duration(8+session*4)*time.Hour + between(0, time.Hour)
 			stop := now + 2*time.Hour
-			first := true
+			first, skipping := true, false
 			for now < stop {
 				n++
 				p := simPlay{id: fmt.Sprint("t", n), start: now, sessionStart: first}
@@ -53,7 +55,19 @@ func simDays(rng *rand.Rand, days int) []simPlay {
 				if rng.Float64() < 0.08 {
 					p.dur = between(60*time.Second, 120*time.Second)
 				}
-				switch r := rng.Float64(); {
+				r := rng.Float64()
+				if bursts {
+					// about half of the songs are still skipped
+					chance := 0.237
+					if skipping {
+						chance = 0.75
+					}
+					skipping = rng.Float64() < chance
+					if r = 1; skipping {
+						r = 0.4860 * rng.Float64()
+					}
+				}
+				switch {
 				case r < 0.2414:
 					p.heard = between(time.Second, 5*time.Second)
 				case r < 0.2897:
@@ -123,6 +137,7 @@ type simResult struct {
 type simWorld struct {
 	failed    float64       // share of requests that fail
 	crossfade time.Duration // a song that runs out gives way this much earlier
+	bursts    bool          // skips come in runs
 }
 
 // crossfaded cuts the songs that run out short and moves up what follows.
@@ -224,7 +239,8 @@ func fixedDelay(_ *skipState, st *spotify.PlaybackState) time.Duration {
 // The adaptive schedule against a poll every 10 s, in a perfect world and in
 // less perfect ones.
 func TestSkipPollSchedule(t *testing.T) {
-	plays := simDays(rand.New(rand.NewPCG(1, 2)), simDaysCount)
+	independent := simDays(rand.New(rand.NewPCG(1, 2)), simDaysCount, false)
+	inBursts := simDays(rand.New(rand.NewPCG(1, 2)), simDaysCount, true)
 	adaptive := func(s *skipState, st *spotify.PlaybackState) time.Duration { return s.nextPoll(st, 10*time.Second) }
 	for name, world := range map[string]simWorld{
 		"every request answered": {},
@@ -232,20 +248,28 @@ func TestSkipPollSchedule(t *testing.T) {
 		"6 s crossfade":          {crossfade: 6 * time.Second},
 		"12 s crossfade":         {crossfade: 12 * time.Second},
 		"12 s crossfade, fails":  {failed: 0.02, crossfade: 12 * time.Second},
+		"skips in bursts":        {bursts: true},
 	} {
 		t.Run(name, func(t *testing.T) {
+			// In bursts a skip late in a song can hide the short ones after it:
+			// there the tracker may learn a little less, never much.
+			plays, least := independent, 100
+			if world.bursts {
+				plays, least = inBursts, 95
+			}
 			fixed := simulate(plays, simDaysCount, world, fixedDelay)
 			sparse := simulate(plays, simDaysCount, world, adaptive)
 			t.Log("every 10 s:", fixed)
 			t.Log("adaptive:  ", sparse)
-			// far fewer requests, and nothing the tracker learns gets worse
+			// far fewer requests, and nothing the tracker learns gets (much) worse
 			if sparse.requests > fixed.requests*70/100 {
 				t.Errorf("too many requests: %d of %d", sparse.requests, fixed.requests)
 			}
 			if sparse.falseSkips*1000 > sparse.plays {
 				t.Errorf("songs wrongly marked as skipped: %d of %d", sparse.falseSkips, sparse.plays)
 			}
-			if sparse.seen < fixed.seen || sparse.found < fixed.found || sparse.quickFound < fixed.quickFound {
+			if sparse.seen < fixed.seen*least/100 || sparse.found < fixed.found*least/100 ||
+				sparse.quickFound < fixed.quickFound*least/100 {
 				t.Errorf("less recorded: %d plays, %d skips, %d quick ones, every 10 s %d, %d, %d",
 					sparse.seen, sparse.found, sparse.quickFound, fixed.seen, fixed.found, fixed.quickFound)
 			}

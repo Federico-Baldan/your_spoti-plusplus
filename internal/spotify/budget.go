@@ -19,7 +19,7 @@ var dailyBudgets = map[string]int{
 	"recently-played": 400,  // refused after about 540
 	"catalog":         400,  // no numbers known
 	"/search":         200,  // no numbers known
-	"player":          6000, // per account, the skip tracker: a day with 8 h of music takes about 2,200
+	"player":          6000, // per account, the skip tracker: a day with 8 h of music takes about 2,400
 }
 
 // otherBudget is the budget of every other group, against a runaway job.

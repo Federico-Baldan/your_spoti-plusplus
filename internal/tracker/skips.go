@@ -322,7 +322,8 @@ func (s *skipState) finish(reason string, now time.Time, pollInterval time.Durat
 
 // RunSkipTracker polls the player state of all users with the needed scope
 // until ctx ends. While something plays every SKIP_POLL_INTERVAL at the start
-// of a song and further apart later (see playingDelay), otherwise every minute.
+// of a song, further apart later and closer together around its end (see
+// playingDelay), otherwise every minute.
 func (t *Tracker) RunSkipTracker(ctx context.Context) {
 	ctx = spotify.Background(ctx)
 	t.log.Info("skip tracker started", "interval", t.cfg.SkipPollInterval)
