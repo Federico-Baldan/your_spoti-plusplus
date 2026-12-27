@@ -254,6 +254,8 @@ func TestCleanup(t *testing.T) {
 		('g_active', 'c1', $1, NULL), ('g_recent', 'c1', $1, now() - interval '1 day'), ('g_old', 'c1', $1, now() - interval '31 days')`, u.ID)
 	exec(`INSERT INTO oauth_tokens (token_hash, grant_id, kind, expires_at) VALUES
 		('t_old', 'g_active', 'access', now() - interval '1 minute'), ('t_new', 'g_active', 'refresh', now() + interval '1 day')`)
+	exec(`INSERT INTO sessions (token_hash, user_id, expires_at) VALUES
+		('s_old', $1, now() - interval '1 minute'), ('s_new', $1, now() + interval '1 day')`, u.ID)
 	if err := e.s.cleanupOnce(ctx); err != nil {
 		t.Fatal(err)
 	}
@@ -267,5 +269,8 @@ func TestCleanup(t *testing.T) {
 	if count(`SELECT count(*) FROM oauth_codes`) != 1 || count(`SELECT count(*) FROM oauth_pkce_challenges`) != 1 || count(`SELECT count(*) FROM oauth_tokens`) != 1 ||
 		count(`SELECT count(*) FROM oauth_grants`) != 2 || count(`SELECT count(*) FROM oauth_grants WHERE id = 'g_old'`) != 0 {
 		t.Fatal("cleanup removed the wrong rows")
+	}
+	if count(`SELECT count(*) FROM sessions WHERE token_hash = 's_old'`) != 0 || count(`SELECT count(*) FROM sessions WHERE token_hash = 's_new'`) != 1 {
+		t.Fatal("cleanup must remove expired sessions and keep the others")
 	}
 }

@@ -419,6 +419,7 @@ func (s *Server) Cleanup(ctx context.Context) {
 
 func (s *Server) cleanupOnce(ctx context.Context) error {
 	for _, q := range []string{
+		`DELETE FROM sessions WHERE expires_at < now()`, // of the web app
 		`DELETE FROM oauth_codes WHERE expires_at < now()`,
 		`DELETE FROM oauth_pkce_challenges WHERE expires_at < now()`,
 		`DELETE FROM oauth_tokens WHERE expires_at < now()`,
