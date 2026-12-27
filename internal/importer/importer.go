@@ -781,10 +781,11 @@ func cut(s string, n int) string {
 	return s
 }
 
-var diacritics = transform.Chain(norm.NFD, runes.Remove(runes.In(unicode.Mn)), norm.NFC)
-
+// removeDiacritics builds its transformer on every call: one keeps buffers
+// between calls, and the accounts import side by side.
 func removeDiacritics(s string) string {
-	out, _, err := transform.String(diacritics, s)
+	t := transform.Chain(norm.NFD, runes.Remove(runes.In(unicode.Mn)), norm.NFC)
+	out, _, err := transform.String(t, s)
 	if err != nil {
 		return s
 	}
