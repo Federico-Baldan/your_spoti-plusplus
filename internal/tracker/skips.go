@@ -31,12 +31,16 @@ const (
 
 	// Every request costs quota. Most skips happen in the first seconds of a
 	// song, so only there the player is polled every SKIP_POLL_INTERVAL; later
-	// sparseFactor times as far apart (at most sparseMax, never more often than
-	// asked), and again soon after the song ends.
+	// sparseFactor times as far apart (at most sparseMax), and again around the
+	// end of the song.
 	earlyProgress = 30 * time.Second
 	sparseFactor  = 3
 	sparseMax     = 30 * time.Second
 	endMargin     = 2 * time.Second
+	// With crossfade the next song starts up to this long before the end.
+	maxCrossfade = 12 * time.Second
+	// The shortest wait, when the end of a song is near.
+	minWait = 3 * time.Second
 )
 
 // PlaybackEvent is one finished playback of a track or podcast episode.
@@ -187,13 +191,22 @@ func (s *skipState) observe(now time.Time, st *spotify.PlaybackState, pollInterv
 	return out
 }
 
-// playingDelay is the wait after seeing a song playing at progress.
+// playingDelay is the wait after seeing a song playing at progress. Late in a
+// song it looks once before the next one can start (crossfade) and again right
+// after the end. A SKIP_POLL_INTERVAL above sparseMax is kept as it is.
 func playingDelay(progress, duration, base time.Duration) time.Duration {
-	if progress < earlyProgress || duration <= 0 {
+	// still "playing" long after the end: a state Spotify left behind
+	if duration > 0 && progress > duration+10*time.Second {
+		return max(base, idleInterval)
+	}
+	if progress < earlyProgress || duration <= 0 || base > sparseMax {
 		return base
 	}
-	sparse := max(base, min(sparseFactor*base, sparseMax))
-	return min(sparse, max(base, duration-progress+endMargin))
+	rest := duration - progress
+	if rest-maxCrossfade > base {
+		return min(sparseFactor*base, sparseMax, rest-maxCrossfade)
+	}
+	return min(base, max(minWait, rest+endMargin))
 }
 
 // nextPoll is how long to wait after the answer st.
