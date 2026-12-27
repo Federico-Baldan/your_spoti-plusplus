@@ -73,6 +73,8 @@ Derived from YourSpotify-extended (niclas3332, GPL-3.0; see `NOTICE`), a Go rebu
 
 - Small commits, one topic each. Push and release only when the owner asks.
 - Semantic Versioning, git tags `vX.Y.Z` (from 2.0.0), plus a GitHub release.
-- CI: a push to `main` publishes `ghcr.io/federico-baldan/your_spoti-plusplus:latest`, which `compose.yaml` pulls, so whatever is pushed to `main` reaches users; a tag `vX.Y.Z` publishes `:X.Y.Z`, `:X.Y` and `:latest`. No other image tags. Pull requests build the image but never push it.
-- Release notes: before every release add the new version at the top of `web/src/changelog/CHANGELOG.md` (English only, newest first; `changelog.test.ts` checks it). The app shows it when the version number is clicked. Use it for the GitHub release notes.
+- CI: a push to `main` publishes `ghcr.io/federico-baldan/your_spoti-plusplus:latest`, which `compose.yaml` pulls, so whatever is pushed to `main` reaches users. No other image tags than `latest` and version numbers. Pull requests build the image but never push it.
+- **A new version heading on `main` is the release.** When the top of `web/src/changelog/CHANGELOG.md` is `## vX.Y.Z · YYYY-MM-DD` and that tag does not exist, the same CI run publishes `:X.Y.Z`, `:X.Y` and `:latest` and creates the tag and the GitHub release from that section. So add the heading only when the owner asks for a release, and do not tag by hand. A heading without a date releases nothing.
+- Release notes: every release has its section there (English only, newest first; `changelog.test.ts` checks it). The app shows it when the version number is clicked.
+- If the job `release` fails (GitHub refuses when `main` has moved meanwhile and its workflows changed), the run of the newer commit releases it. A tag `vX.Y.Z` pushed by hand still publishes the images; its GitHub release is then made by hand.
 - Renovate updates the dependencies (`renovate.json`). A new PostgreSQL major needs a dump and restore (see `docs/postgres-upgrade.md`).

@@ -3,7 +3,9 @@ name: CI
 # Pull requests: test, build the image for both platforms and start it. Nothing is pushed.
 # main and tags vX.Y.Z: test, then build and push ghcr.io/<owner>/your_spoti-plusplus.
 # The only image tags are "latest" and version numbers. main moves "latest", so that
-# updates merged by Renovate reach it without a release; a release tag adds X.Y.Z and X.Y.
+# updates merged by Renovate reach it without a release. A new version heading at the
+# top of the release notes makes the run on main a release: it adds X.Y.Z and X.Y,
+# then creates the tag and the GitHub release. A tag pushed by hand publishes the same.
 on:
   pull_request:
     branches: [main]
@@ -143,6 +145,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+    outputs:
+      release: ${{ steps.v.outputs.release }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -152,22 +156,27 @@ jobs:
         id: v
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/your_spoti-plusplus"
+          release=
           # From v2 on: v1.x belongs to the original project.
-          if [[ "$GITHUB_REF" =~ ^refs/tags/v([2-9]|[1-9][0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
-            version="${BASH_REMATCH[1]}.${BASH_REMATCH[2]}.${BASH_REMATCH[3]}"
-            suffixes="$version ${BASH_REMATCH[1]}.${BASH_REMATCH[2]} latest"
+          number='(([2-9]|[1-9][0-9]+)\.[0-9]+\.[0-9]+)'
+          if [[ "$GITHUB_REF" =~ ^refs/tags/v$number$ ]]; then
+            version="${BASH_REMATCH[1]}"
+            suffixes="$version ${version%.*} latest"
           elif [[ "$GITHUB_REF" == refs/heads/main ]]; then
-            # Last release tag plus commits since then, e.g. 2.0.0-2-gabc1234.
-            # Only tags from v2 on: v1.x belongs to the original project.
-            if ! version="$(git describe --tags --match 'v[2-9].*.*' --match 'v[1-9][0-9].*.*' --abbrev=7 2>/dev/null)"; then
-              # No release tag yet: newest version of the release notes.
-              notes=web/src/changelog/CHANGELOG.md
-              version="$(grep -m1 -oP '^## v\K[0-9]+\.[0-9]+\.[0-9]+' "$notes")"
-              since="$(git rev-list --count "$(git log -1 --format=%H -- "$notes")..HEAD")"
-              if [ "$since" -gt 0 ]; then version="$version-$since-g${GITHUB_SHA:0:7}"; fi
+            # A dated version at the top of the release notes that has no tag
+            # yet: this run publishes it, and the job "release" tags it.
+            heading="$(grep -m1 '^## v' web/src/changelog/CHANGELOG.md || true)"
+            if [[ "$heading" =~ ^##\ v$number\ ·\ [0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] &&
+              ! git rev-parse -q --verify "refs/tags/v${BASH_REMATCH[1]}" >/dev/null; then
+              version="${BASH_REMATCH[1]}"
+              release="$version"
+              suffixes="$version ${version%.*} latest"
+            else
+              # Last release tag plus commits since then, e.g. 2.0.0-2-gabc1234.
+              version="$(git describe --tags --match 'v[2-9].*.*' --match 'v[1-9][0-9].*.*' --abbrev=7)"
+              version="${version#v}"
+              suffixes="latest"
             fi
-            version="${version#v}"
-            suffixes="latest"
           else
             echo "::error::$GITHUB_REF is not a release tag vX.Y.Z (X from 2 on): nothing is published"
             exit 1
@@ -176,6 +185,7 @@ jobs:
           for suffix in $suffixes; do tags="$tags,$image:$suffix"; done
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tags=${tags#,}" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
@@ -196,3 +206,30 @@ jobs:
           # must not end up in a published image
           provenance: mode=max
           sbom: true
+
+  # After the images, so a failed build leaves no tag and the next run tries
+  # again. The only job that may write to the repository. The tag it creates
+  # starts no further run.
+  release:
+    if: needs.publish.outputs.release != ''
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tag and GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.publish.outputs.release }}
+        run: |
+          notes="$RUNNER_TEMP/notes.md"
+          # the section of this version, without its heading
+          awk -v heading="## v$VERSION " 'index($0, heading) == 1 { on = 1; next } /^## v/ { on = 0 } on' \
+            web/src/changelog/CHANGELOG.md | sed '1{/^$/d}' > "$notes"
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "your_spoti++ $VERSION" \
+            --notes-file "$notes" --latest

@@ -52,6 +52,6 @@ Without a reachable database the database tests are skipped, so look for skips. 
 
 ## Image
 
-GitHub Actions publishes the image `ghcr.io/federico-baldan/your_spoti-plusplus` (linux/amd64 and linux/arm64) after the Go and web checks have passed: a release tag `vX.Y.Z` (from v2 on) is pushed as `:X.Y.Z`, `:X.Y` and `:latest`, every push to `main` (also an update merged by Renovate) as `:latest`. Any other tag fails the job and publishes nothing. Pull requests build and start the image but never push it.
+GitHub Actions publishes the image `ghcr.io/federico-baldan/your_spoti-plusplus` (linux/amd64 and linux/arm64) after the Go and web checks have passed: every push to `main` (also an update merged by Renovate) as `:latest`. When the top of the [release notes](../web/src/changelog/CHANGELOG.md) names a dated version without a tag, that run also pushes `:X.Y.Z` and `:X.Y` and creates the tag and the GitHub release. A tag `vX.Y.Z` (from v2 on) pushed by hand publishes the same images; any other tag fails the job and publishes nothing. Pull requests build and start the image but never push it.
 
 The runtime image is [distroless](https://github.com/GoogleContainerTools/distroless): the app, CA certificates and time zones, with no shell and no package manager. `docker compose exec app sh` does not work; run a command of the app instead (`docker compose exec app app healthcheck`) and read `docker compose logs app`.
