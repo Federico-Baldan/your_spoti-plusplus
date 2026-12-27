@@ -16,6 +16,7 @@ vi.mock("@/components/PageHeader", () => ({
 const overview = {
   running: false,
   failed: false,
+  limited: false,
   lastRunAt: "2026-06-01T00:00:00Z",
   nextRunAt: null,
   missingScopes: [],
@@ -27,11 +28,11 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-async function backUp(failed: boolean) {
+async function backUp(failed: boolean, limited = false) {
   vi.spyOn(api, "backups")
     .mockResolvedValueOnce(overview)
     .mockResolvedValueOnce({ ...overview, running: true })
-    .mockResolvedValue({ ...overview, failed });
+    .mockResolvedValue({ ...overview, failed, limited });
   vi.spyOn(api, "runBackup").mockResolvedValue({} as never);
   render(
     <QueryClientProvider client={new QueryClient()}>
@@ -51,6 +52,16 @@ describe("Back up now", () => {
     });
     expect(toast.success).not.toHaveBeenCalledWith("Sicherung abgeschlossen");
     expect(screen.getByRole("alert")).toBeInTheDocument();
+  });
+
+  it("says that the request limit stopped a run, not that it failed", async () => {
+    await backUp(false, true);
+    await vi.waitFor(() => expect(toast.info).toHaveBeenCalled(), {
+      timeout: 4000,
+    });
+    expect(toast.error).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalledWith("Sicherung abgeschlossen");
+    expect(screen.getByText(/Anfragelimit/)).toBeInTheDocument();
   });
 
   it("reports a good run as finished", async () => {

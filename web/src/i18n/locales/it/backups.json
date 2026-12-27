@@ -33,7 +33,8 @@
     "versions_one": "{{n}} versione",
     "versions_many": "{{n}} versioni",
     "versions_other": "{{n}} versioni",
-    "lastRunFailed": "L'ultimo backup non è riuscito. I dettagli sono nel log del server."
+    "lastRunFailed": "L'ultimo backup non è riuscito. I dettagli sono nel log del server.",
+    "lastRunLimited": "L'ultimo backup si è fermato per il limite di richieste di Spotify. Il resto viene salvato al prossimo giro."
   },
   "meta": {
     "collaborative": "Ora è collaborativa",

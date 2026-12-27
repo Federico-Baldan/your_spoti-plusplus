@@ -576,6 +576,8 @@ export interface BackupsResponse {
   running: boolean;
   /** the last run did not succeed */
   failed: boolean;
+  /** the last run stopped at Spotify's request limit */
+  limited: boolean;
   lastRunAt: string | null;
   nextRunAt: string | null;
   /** empty = all fine */

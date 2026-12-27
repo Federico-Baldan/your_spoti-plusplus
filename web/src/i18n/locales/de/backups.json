@@ -31,7 +31,8 @@
     },
     "versions_one": "{{n}} Version",
     "versions_other": "{{n}} Versionen",
-    "lastRunFailed": "Die letzte Sicherung ist fehlgeschlagen. Details stehen im Serverprotokoll."
+    "lastRunFailed": "Die letzte Sicherung ist fehlgeschlagen. Details stehen im Serverprotokoll.",
+    "lastRunLimited": "Die letzte Sicherung wurde durch Spotifys Anfragelimit angehalten. Der Rest folgt beim nächsten Lauf."
   },
   "meta": {
     "collaborative": "Jetzt gemeinsam",

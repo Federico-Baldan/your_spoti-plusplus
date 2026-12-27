@@ -80,12 +80,14 @@ type Service struct {
 	mu      sync.Mutex
 	running map[string]bool // user id → backup running
 	failed  map[string]bool // user id → the last run did not succeed
+	limited map[string]bool // user id → Spotify's request limit stopped it
 	nextRun time.Time
 }
 
 // New creates the service. interval = time between automatic backups.
 func New(pool *pgxpool.Pool, sp *spotify.Client, log *slog.Logger, interval time.Duration) *Service {
-	return &Service{pool: pool, sp: sp, log: log, interval: interval, running: map[string]bool{}, failed: map[string]bool{}}
+	return &Service{pool: pool, sp: sp, log: log, interval: interval, running: map[string]bool{}, failed: map[string]bool{},
+		limited: map[string]bool{}}
 }
 
 // ---------- JSON types ----------
@@ -606,6 +608,7 @@ func (s *Service) BackupUser(ctx context.Context, u *db.User) (int, error) {
 	}
 	seen := []string{LikedID}
 	var errs []error
+	limited := false // Spotify takes no more requests: the next run goes on
 	for i := range lists {
 		p := &lists[i]
 		seen = append(seen, p.ID)
@@ -617,12 +620,16 @@ func (s *Service) BackupUser(ctx context.Context, u *db.User) (int, error) {
 			}
 			continue
 		}
+		if limited {
+			continue
+		}
 		l, err := s.fetchPlaylist(ctx, u, p)
 		if err != nil {
 			if ctx.Err() != nil {
 				return versions, ctx.Err()
 			}
 			errs = append(errs, fmt.Errorf("%s: %w", p.Name, err))
+			limited = spotify.IsStatus(err, http.StatusTooManyRequests)
 			continue
 		}
 		if ok, err := s.save(ctx, u, l); err != nil {
@@ -692,8 +699,10 @@ func (s *Service) runUser(ctx context.Context, u *db.User) {
 	start := time.Now()
 	n, err := s.BackupUser(ctx, u)
 	s.record(ctx, u.ID, err)
+	limited := onlyLimited(err)
 	s.mu.Lock()
-	s.failed[u.ID] = err != nil // before unlock, so "not running" comes with it
+	// before unlock, so "not running" comes with them
+	s.failed[u.ID], s.limited[u.ID] = err != nil && !limited, limited
 	s.mu.Unlock()
 	if err != nil {
 		s.log.Warn("playlist backup", "user", u.Username, "new_versions", n, "err", err)
@@ -702,10 +711,24 @@ func (s *Service) runUser(ctx context.Context, u *db.User) {
 	s.log.Info("playlist backup done", "user", u.Username, "new_versions", n, "took", time.Since(start).Round(time.Millisecond))
 }
 
+// onlyLimited reports that nothing but Spotify's request limit (or the app's
+// budget) went wrong, also for several errors joined.
+func onlyLimited(err error) bool {
+	if joined, ok := err.(interface{ Unwrap() []error }); ok {
+		for _, e := range joined.Unwrap() {
+			if !onlyLimited(e) {
+				return false
+			}
+		}
+		return true
+	}
+	return spotify.IsStatus(err, http.StatusTooManyRequests)
+}
+
 // record keeps for the notifications whether the backup works. A pause
 // demanded by Spotify and a stopping server say nothing about that.
 func (s *Service) record(ctx context.Context, userID string, err error) {
-	if ctx.Err() != nil || spotify.IsStatus(err, http.StatusTooManyRequests) {
+	if ctx.Err() != nil || onlyLimited(err) {
 		return
 	}
 	if err == nil {
@@ -818,8 +841,10 @@ func scanBackup(row pgx.Row) (Backup, error) {
 
 // Overview is the answer of GET /api/backups.
 type Overview struct {
-	Running       bool       `json:"running"`
-	Failed        bool       `json:"failed"` // the last run since the server started
+	Running bool `json:"running"`
+	Failed  bool `json:"failed"` // the last run since the server started
+	// Limited: that run stopped at Spotify's request limit; the next goes on.
+	Limited       bool       `json:"limited"`
 	LastRunAt     *time.Time `json:"lastRunAt"`
 	NextRunAt     *time.Time `json:"nextRunAt"`
 	MissingScopes []string   `json:"missingScopes"`
@@ -843,7 +868,7 @@ func (s *Service) List(ctx context.Context, u *db.User) (*Overview, error) {
 	// Running first: a run that ends in between has stored its result.
 	o := &Overview{Running: s.Running(u.ID), MissingScopes: []string{}, Playlists: list}
 	s.mu.Lock()
-	o.Failed = s.failed[u.ID]
+	o.Failed, o.Limited = s.failed[u.ID], s.limited[u.ID]
 	s.mu.Unlock()
 	if o.Playlists == nil {
 		o.Playlists = []Backup{}

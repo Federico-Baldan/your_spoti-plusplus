@@ -6,6 +6,7 @@ import {
   AlertCircle,
   ChevronRight,
   DatabaseBackup,
+  Hourglass,
   Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -59,6 +60,7 @@ export default function Backups() {
     if (!data) return;
     if (wasRunning.current && !data.running) {
       if (data.failed) toast.error(t("list.toast.failed"));
+      else if (data.limited) toast.info(t("list.lastRunLimited"));
       else toast.success(t("list.toast.done"));
       void queryClient.invalidateQueries({ queryKey: ["backup"] });
     }
@@ -142,6 +144,12 @@ export default function Backups() {
               aria-hidden
             />
             {t("list.lastRunFailed")}
+          </p>
+        )}
+        {data?.limited && !data.running && (
+          <p role="status" className="text-ui flex items-start gap-2">
+            <Hourglass className="mt-0.5 size-4 shrink-0" aria-hidden />
+            {t("list.lastRunLimited")}
           </p>
         )}
 
