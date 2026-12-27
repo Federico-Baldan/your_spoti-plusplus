@@ -239,11 +239,19 @@ func (s *Service) CreateSession(ctx context.Context, w http.ResponseWriter, user
 	return nil
 }
 
+// endSession removes the session the request came with, if any.
+func (s *Service) endSession(r *http.Request) error {
+	c, err := s.RequestSession(r)
+	if err != nil {
+		return nil // no cookie, no session
+	}
+	_, err = s.pool.Exec(r.Context(), `DELETE FROM sessions WHERE token_hash = $1`, HashToken(s.cfg.SessionKey, c.Value))
+	return err
+}
+
 // Logout ends the session of the request and clears the cookie.
 func (s *Service) Logout(w http.ResponseWriter, r *http.Request) {
-	if c, err := s.RequestSession(r); err == nil {
-		_, _ = s.pool.Exec(r.Context(), `DELETE FROM sessions WHERE token_hash = $1`, HashToken(s.cfg.SessionKey, c.Value))
-	}
+	_ = s.endSession(r)
 	http.SetCookie(w, s.cookie(SessionCookie, "", "/", -1))
 	w.WriteHeader(http.StatusNoContent)
 }
@@ -375,6 +383,11 @@ func (s *Service) HandleCallback(w http.ResponseWriter, r *http.Request) {
 	}
 	if err != nil {
 		fail("database", err)
+		return
+	}
+	// The new session replaces the one the browser had.
+	if err := s.endSession(r); err != nil {
+		fail("session", err)
 		return
 	}
 	if err := s.CreateSession(ctx, w, userID); err != nil {
