@@ -214,6 +214,8 @@ func enrichPending(ctx context.Context, pool *pgxpool.Pool, sp *spotify.Client, 
 	if err != nil {
 		return err
 	}
+	// back-filling uses at most half of the day's requests
+	ctx = spotify.Bulk(ctx)
 	var failed error
 	serverErrors := 0
 	for _, p := range pending {
@@ -229,6 +231,10 @@ func enrichPending(ctx context.Context, pool *pgxpool.Pool, sp *spotify.Client, 
 			}
 		}
 		if err != nil && !spotify.IsStatus(err, 404) && !spotify.IsStatus(err, 403) {
+			var se *spotify.Error
+			if errors.As(err, &se) && se.Budget() {
+				return failed // the rest waits for tomorrow's budget
+			}
 			one, server := oneID(err)
 			if !one {
 				return errors.Join(failed, err)

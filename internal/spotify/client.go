@@ -21,6 +21,7 @@ import (
 	"time"
 
 	"golang.org/x/oauth2"
+	"golang.org/x/time/rate"
 )
 
 const (
@@ -106,7 +107,14 @@ type Client struct {
 	store                  TokenStore
 	observe                Observer
 
+	// pace spaces out the requests of jobs: Spotify also limits bursts
+	pace   *rate.Limiter
+	now    func() time.Time // the clock of the budgets (replaced by tests)
+	saveMu sync.Mutex
+
 	mu      sync.Mutex
+	counts  map[string]map[int64]int // endpoint family → hour → requests
+	limits  LimitStore
 	userMu  map[string]*sync.Mutex // serializes token refresh per user
 	blocked map[string]block       // endpoint family → pause demanded by Spotify
 	apiBase string
@@ -123,6 +131,8 @@ func New(clientID, clientSecret string, store TokenStore, observe Observer) *Cli
 		http:    &http.Client{Timeout: 30 * time.Second},
 		userMu:  map[string]*sync.Mutex{},
 		blocked: map[string]block{},
+		counts:  map[string]map[int64]int{}, now: time.Now,
+		pace:    rate.NewLimiter(rate.Every(time.Second), 20),
 		apiBase: apiURL, accBase: accountsURL,
 	}
 }
@@ -150,8 +160,9 @@ func (e *Error) Error() string {
 	return fmt.Sprintf("spotify: %d %s", e.Status, e.Message)
 }
 
-// quotaPause is the pause after a quota error without Retry-After.
-const quotaPause = 5 * time.Minute
+// quotaPause is the pause after a quota error without Retry-After. Asking again
+// during a quota pause may prolong it.
+const quotaPause = time.Hour
 
 // maxWait is the longest rate limit pause a request waits out itself.
 const maxWait = 2 * time.Minute
@@ -392,10 +403,21 @@ func (c *Client) do(ctx context.Context, userID, method, path string, query url.
 			return err
 		}
 	}
+	// Play, pause and skip are a person's wish, also when the MCP server sends
+	// them for one: the player's polls must not use up their room.
+	if method != http.MethodGet && family(path) == "player" {
+		ctx = context.WithValue(ctx, priorityKey{}, interactive)
+	}
 	endpoint := endpointLabel(method, path)
 	forceRefresh, refreshed := false, false
 	waits := 0
 	for attempt := 0; ; attempt++ {
+		// Before the pauses are checked: one may start while a job waits.
+		if priorityOf(ctx) != interactive {
+			if err := c.pace.Wait(ctx); err != nil {
+				return err
+			}
+		}
 		// A short pause another request ran into is waited out, when there is
 		// time: it must not fail a long running job.
 		for e, long := c.blockedError(path); e != nil; e, long = c.blockedError(path) {
@@ -427,6 +449,9 @@ func (c *Client) do(ctx context.Context, userID, method, path string, query url.
 		req.Header.Set("Authorization", "Bearer "+token)
 		if payload != nil {
 			req.Header.Set("Content-Type", "application/json")
+		}
+		if e := c.reserve(ctx, userID, family(path)); e != nil {
+			return e
 		}
 		start := time.Now()
 		resp, err := c.http.Do(req)
@@ -460,6 +485,7 @@ func (c *Client) do(ctx context.Context, userID, method, path string, query url.
 					e.RetryAfter = quotaPause
 				}
 				c.block(path, e.Reason, e.RetryAfter, true)
+				c.save(ctx)
 				return e
 			}
 			wait := max(e.RetryAfter, time.Second)

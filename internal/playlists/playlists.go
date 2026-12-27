@@ -731,6 +731,7 @@ func (s *Service) StartUser(u *db.User) bool {
 // Run backs up all eligible users every interval (first run after 1 minute)
 // and stores the Spotify top lists once a day.
 func (s *Service) Run(ctx context.Context) {
+	ctx = spotify.Background(ctx)
 	s.log.Info("playlist backup started", "interval", s.interval)
 	s.mu.Lock()
 	s.nextRun = time.Now().Add(time.Minute)

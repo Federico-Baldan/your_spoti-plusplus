@@ -192,6 +192,8 @@ type handler[In any] func(ctx context.Context, c *caller, in In) (any, error)
 func addTool[In any](s *mcp.Server, t *tools, tool *mcp.Tool, h handler[In]) {
 	mcp.AddTool(s, tool, func(ctx context.Context, req *mcp.CallToolRequest, in In) (*mcp.CallToolResult, any, error) {
 		start := time.Now()
+		// An assistant may call in a loop: it gets the budget of a job.
+		ctx = spotify.Background(ctx)
 		out, err := func() (any, error) {
 			c, err := t.caller(ctx, req)
 			if err != nil {

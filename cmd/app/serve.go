@@ -64,6 +64,9 @@ func serve(ctx context.Context, cfg *config.Config, log *slog.Logger) error {
 	metrics.RegisterPool(pool)
 
 	sp := spotify.New(cfg.SpotifyClientID, cfg.SpotifyClientSecret, &auth.TokenStore{Pool: pool, Log: log}, metrics.ObserveSpotify)
+	if err := sp.KeepLimits(ctx, db.SpotifyLimits{Pool: pool}); err != nil {
+		return fmt.Errorf("load Spotify request limits: %w", err)
+	}
 	authSvc := auth.New(cfg, pool, sp, log)
 	statsSvc := stats.New(pool, cfg.DefaultTimezone)
 	statsSvc.MusicBrainz = cfg.GenreLookup
