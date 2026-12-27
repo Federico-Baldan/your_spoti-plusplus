@@ -38,7 +38,7 @@ func (m *memStore) SaveToken(ctx context.Context, userID string, t Token) error 
 	return nil
 }
 
-func (m *memStore) TokenRevoked(ctx context.Context, userID string) error {
+func (m *memStore) TokenRevoked(ctx context.Context, userID, refreshToken string) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	m.revoked = true

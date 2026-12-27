@@ -440,8 +440,22 @@ func (t *TokenStore) SaveToken(ctx context.Context, userID string, tok spotify.T
 	return db.UpdateSpotifyTokens(ctx, t.Pool, userID, tok.AccessToken, tok.RefreshToken, tok.ExpiresAt, tok.Scope)
 }
 
-// TokenRevoked implements spotify.TokenStore.
-func (t *TokenStore) TokenRevoked(ctx context.Context, userID string) error {
-	t.Log.Warn("spotify refresh token revoked, user must log in again", "user", userID)
-	return db.ClearSpotifyTokens(ctx, t.Pool, userID)
+// TokenRevoked implements spotify.TokenStore. It removes the tokens only while
+// the refused one is still stored: a login meanwhile brought new ones.
+func (t *TokenStore) TokenRevoked(ctx context.Context, userID, refused string) error {
+	return db.InTx(ctx, t.Pool, func(tx pgx.Tx) error {
+		var stored string
+		err := tx.QueryRow(ctx, `SELECT coalesce(refresh_token, '') FROM users WHERE id = $1 FOR UPDATE`, userID).Scan(&stored)
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		if _, current, ok := db.OpenTokens(userID, "", stored); !ok || current != refused {
+			return nil
+		}
+		t.Log.Warn("spotify refresh token revoked, user must log in again", "user", userID)
+		return db.ClearSpotifyTokens(ctx, tx, userID)
+	})
 }

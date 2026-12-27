@@ -93,8 +93,9 @@ type TokenStore interface {
 	LoadToken(ctx context.Context, userID string) (access, refresh string, expiresAt time.Time, err error)
 	// SaveToken stores refreshed tokens (refresh may be empty = unchanged).
 	SaveToken(ctx context.Context, userID string, t Token) error
-	// TokenRevoked is called when Spotify rejects the refresh token.
-	TokenRevoked(ctx context.Context, userID string) error
+	// TokenRevoked is called when Spotify rejects refreshToken. A newer one
+	// stored meanwhile must stay.
+	TokenRevoked(ctx context.Context, userID, refreshToken string) error
 }
 
 // Observer receives one call per HTTP request (for metrics).
@@ -372,7 +373,7 @@ func (c *Client) accessToken(ctx context.Context, userID string, force bool) (st
 	}
 	t, err := c.refresh(ctx, refresh)
 	if errors.Is(err, ErrRevoked) {
-		_ = c.store.TokenRevoked(ctx, userID)
+		_ = c.store.TokenRevoked(ctx, userID, refresh)
 		return "", err
 	}
 	if err != nil {
