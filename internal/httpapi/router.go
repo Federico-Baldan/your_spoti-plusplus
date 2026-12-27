@@ -67,7 +67,7 @@ type Router struct {
 	Pool db.Querier
 	Log  *slog.Logger
 	// ReadWait, ReadTimeout and WriteTimeout bound the statistics routes (0:
-	// defaults).
+	// defaults); WriteTimeout also the files of a report.
 	ReadWait, ReadTimeout, WriteTimeout time.Duration
 
 	gateOnce sync.Once
