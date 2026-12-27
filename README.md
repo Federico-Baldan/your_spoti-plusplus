@@ -131,6 +131,8 @@ A connected assistant can read your history, change playlists and control playba
 
 ## Backup and upgrade
 
+Your listening history and settings are stored in PostgreSQL, in the `db-data` volume of `compose.yaml`. **The app container needs no data volume.** The only files it keeps on disk are uploaded data exports, which wait in `IMPORT_DIR` (default `/tmp/imports`, inside the container) until their import is done. Recreating the container, for example to update, deletes them. To keep them, mount a volume on that folder that user `99:100` can write to.
+
 ```sh
 # back up (the file holds your Spotify tokens: keep it private)
 (umask 077; docker compose exec -T db pg_dump -U your_spoti -Fc your_spoti > your_spoti.dump)
