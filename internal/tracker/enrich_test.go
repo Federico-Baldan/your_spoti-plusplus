@@ -2,11 +2,14 @@ package tracker
 
 import (
 	"context"
+	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -82,5 +85,50 @@ func TestEnrichSkipsOnlyWhatFailsForOneID(t *testing.T) {
 			}
 			t.Fatalf("%d good placeholders never fetched", good)
 		})
+	}
+}
+
+// The accounts are synced at once: the placeholders, shared by all, are asked
+// for once and not once per account.
+func TestEnrichOfSeveralAccountsAsksOnce(t *testing.T) {
+	pool := dbtest.New(t)
+	ctx := context.Background()
+	var calls atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls.Add(1)
+		time.Sleep(200 * time.Millisecond)
+		io.WriteString(w, `{"id":"bbb","name":"Full","release_date":"2020"}`)
+	}))
+	defer srv.Close()
+	log := slog.New(slog.NewTextHandler(io.Discard, nil))
+	sp := spotify.New("id", "secret", &auth.TokenStore{Pool: pool, Log: log}, nil)
+	sp.SetBaseURLs(srv.URL+"/v1", srv.URL)
+	exp := time.Now().Add(time.Hour)
+	var ids []string
+	for i := range 3 {
+		u := &db.User{ID: db.NewID(), SpotifyID: fmt.Sprint("sp", i), Username: "n", Settings: db.DefaultSettings(),
+			AccessToken: "a", RefreshToken: "r", TokenExpiresAt: &exp}
+		if err := db.InsertUser(ctx, pool, u); err != nil {
+			t.Fatal(err)
+		}
+		ids = append(ids, u.ID)
+	}
+	if err := db.UpsertAlbums(ctx, pool, []db.Album{{ID: "bbb"}}); err != nil {
+		t.Fatal(err)
+	}
+	if err := markPending(ctx, pool, "albums", []string{"bbb"}, nil); err != nil {
+		t.Fatal(err)
+	}
+	var wg sync.WaitGroup
+	for _, id := range ids {
+		wg.Go(func() {
+			if err := enrichPending(ctx, pool, sp, id); err != nil {
+				t.Error(err)
+			}
+		})
+	}
+	wg.Wait()
+	if n := calls.Load(); n != 1 {
+		t.Errorf("%d requests", n)
 	}
 }

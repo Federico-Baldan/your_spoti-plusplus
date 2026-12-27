@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"sync"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -181,6 +182,8 @@ const enrichBatch = 20
 // serverErrorLimit ends a pass: that many server errors in a row are an outage.
 const serverErrorLimit = 3
 
+var enriching sync.Mutex
+
 // oneID reports an answer that is about the asked id only (bad request, server
 // error, unreadable); server says it was a server error. A rate limit, the
 // login and the network concern every id.
@@ -201,6 +204,12 @@ func oneID(err error) (ok, server bool) {
 // that fails on its own is pushed back (1 h, doubled each time, at most a
 // week); anything else ends the pass and the next sync continues.
 func enrichPending(ctx context.Context, pool *pgxpool.Pool, sp *spotify.Client, userID string) error {
+	// The placeholders are shared and nothing claims them: one pass at a time,
+	// or the accounts synced together all ask for the same ids.
+	if !enriching.TryLock() {
+		return nil
+	}
+	defer enriching.Unlock()
 	// Only rows that still exist: deleted plays can leave entries behind.
 	rows, err := pool.Query(ctx, `SELECT kind, id FROM catalog_pending c
 		WHERE retry_at <= now() AND ((kind = 'albums' AND EXISTS (SELECT 1 FROM albums WHERE id = c.id))
