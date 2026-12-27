@@ -420,7 +420,8 @@ func TestOAuthAndMCPEndToEnd(t *testing.T) {
 		if tool.Description == "" || tool.Annotations == nil {
 			t.Errorf("tool %s without description or annotations", tool.Name)
 		}
-		if strings.HasPrefix(tool.Name, "remove_") && (tool.Annotations.DestructiveHint == nil || !*tool.Annotations.DestructiveHint) {
+		// Saving a report can replace the files of a shared one.
+		if (strings.HasPrefix(tool.Name, "remove_") || tool.Name == "save_listening_report") && (tool.Annotations.DestructiveHint == nil || !*tool.Annotations.DestructiveHint) {
 			t.Errorf("tool %s must be destructive", tool.Name)
 		}
 	}

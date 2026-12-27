@@ -16,7 +16,8 @@ const maxTextReturn = 2 << 20
 
 func (t *tools) registerReports(s *mcp.Server) {
 	addTool(s, t, &mcp.Tool{Name: "save_listening_report",
-		Annotations: &mcp.ToolAnnotations{Title: "Save a listening report", DestructiveHint: boolp(false), OpenWorldHint: boolp(false)},
+		// Destructive: with an id it replaces the files, also of a shared report.
+		Annotations: &mcp.ToolAnnotations{Title: "Save a listening report", DestructiveHint: boolp(true), OpenWorldHint: boolp(false)},
 		Description: "Store a listening report: a static website (index.html plus optional JS, CSS, SVG, images, fonts, audio) about the user's listening, " +
 			"shown in the web UI of the app and shareable by the user with a public link. Without id a new report is created; with id the existing one is " +
 			"updated (all files replaced, or only the given files with keep_existing_files). Files: path relative (index.html is required), content as text " +
