@@ -162,3 +162,35 @@ func TestKnownSongKeepsItsName(t *testing.T) {
 		t.Fatalf("%+v %v", tr, err)
 	}
 }
+
+// An import that takes a song from the catalogue leaves its row as it is,
+// also the columns the reused row does not carry.
+func TestImportLeavesAKnownSongUntouched(t *testing.T) {
+	s, u, _ := setup(t)
+	ctx := context.Background()
+	run := func(at string) {
+		t.Helper()
+		id := db.NewID()
+		f := write(t, s.Dir(id), "000.json", "["+played("t1", at)+"]")
+		if _, err := s.process(ctx, u.ID, id, TypeFullPrivacy, []string{f}, 0); err != nil {
+			t.Fatal(err)
+		}
+	}
+	row := func() (out string) {
+		t.Helper()
+		if err := s.pool.QueryRow(ctx, `SELECT t::text FROM tracks t WHERE id = 't1'`).Scan(&out); err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	run("2020-01-01T10:00:00Z")
+	if _, err := s.pool.Exec(ctx, `UPDATE tracks SET external_ids = '{"isrc":"X1"}',
+		external_urls = '{"spotify":"https://open.spotify.com/track/t1"}', href = 'h' WHERE id = 't1'`); err != nil {
+		t.Fatal(err)
+	}
+	before := row()
+	run("2020-01-02T10:00:00Z")
+	if after := row(); after != before {
+		t.Errorf("row changed:\n%s\n%s", before, after)
+	}
+}
