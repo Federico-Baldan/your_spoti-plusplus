@@ -490,10 +490,10 @@ func (c *Client) do(ctx context.Context, userID, method, path string, query url.
 				return e
 			}
 			wait := max(e.RetryAfter, time.Second)
-			// Not waited out here: remember it, so that nothing else is sent
-			// before it ends.
+			// Remembered also while this request waits itself, so that nothing
+			// else is sent to these endpoints before the pause ends.
+			c.block(path, e.Reason, wait, false)
 			if attempt >= 5 || !canWait(ctx, wait) {
-				c.block(path, e.Reason, wait, false)
 				return e
 			}
 			if err := sleep(ctx, wait); err != nil {
