@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	authelia.com/provider/jose v0.2.1
 	authelia.com/provider/oauth2 v0.4.8
-	github.com/jackc/pgx/v5 v5.13.0
+	github.com/jackc/pgx/v5 v5.14.1
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/pressly/goose/v3 v3.30.2
 	github.com/prometheus/client_golang v1.25.0
