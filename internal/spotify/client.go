@@ -488,16 +488,8 @@ func (c *Client) do(ctx context.Context, userID, method, path string, query url.
 			continue
 		case resp.StatusCode == http.StatusTooManyRequests:
 			e := parseError(resp.StatusCode, data)
-			if s, err := strconv.Atoi(resp.Header.Get("Retry-After")); err == nil && s > 0 {
-				e.RetryAfter = time.Duration(s) * time.Second
-			}
 			// A quota error and a long pause are never waited out here.
-			if e.Quota() || e.RetryAfter > maxWait {
-				if e.RetryAfter == 0 {
-					e.RetryAfter = quotaPause
-				}
-				c.block(path, e.Reason, e.RetryAfter, true)
-				c.save(ctx)
+			if c.refused(ctx, path, e, resp.Header) {
 				return e
 			}
 			wait := max(e.RetryAfter, time.Second)
@@ -526,6 +518,23 @@ func (c *Client) do(ctx context.Context, userID, method, path string, query url.
 		}
 		return nil
 	}
+}
+
+// refused reads Retry-After of a 429 into e. It reports a used up quota or a
+// long pause, which it remembers: that one is not waited out.
+func (c *Client) refused(ctx context.Context, path string, e *Error, h http.Header) bool {
+	if s, err := strconv.Atoi(h.Get("Retry-After")); err == nil && s > 0 {
+		e.RetryAfter = time.Duration(s) * time.Second
+	}
+	if !e.Quota() && e.RetryAfter <= maxWait {
+		return false
+	}
+	if e.RetryAfter == 0 {
+		e.RetryAfter = quotaPause
+	}
+	c.block(path, e.Reason, e.RetryAfter, true)
+	c.save(ctx)
+	return true
 }
 
 func parseError(status int, data []byte) *Error {

@@ -119,6 +119,14 @@ func (c *Client) Me(ctx context.Context, userID string) (*Me, error) {
 
 // MeWithToken calls /me with a fresh access token (during login, before the user exists).
 func (c *Client) MeWithToken(ctx context.Context, accessToken string) (*Me, error) {
+	// A login is a click: never refused by the budget, but counted, and not
+	// sent while Spotify demands a pause.
+	if e, long := c.blockedError("/me"); long {
+		return nil, e
+	}
+	if e := c.reserve(ctx, "", "/me"); e != nil {
+		return nil, e
+	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, c.apiBase+"/me", nil)
 	if err != nil {
 		return nil, err
@@ -134,7 +142,11 @@ func (c *Client) MeWithToken(ctx context.Context, accessToken string) (*Me, erro
 	if resp.StatusCode != http.StatusOK {
 		var raw json.RawMessage
 		_ = json.NewDecoder(resp.Body).Decode(&raw)
-		return nil, parseError(resp.StatusCode, raw)
+		e := parseError(resp.StatusCode, raw)
+		if resp.StatusCode == http.StatusTooManyRequests {
+			c.refused(ctx, "/me", e, resp.Header)
+		}
+		return nil, e
 	}
 	var m Me
 	return &m, json.NewDecoder(resp.Body).Decode(&m)
