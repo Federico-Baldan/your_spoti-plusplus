@@ -24,8 +24,8 @@ func (e *LookupError) Error() string { return "spotify catalog lookup: " + e.Err
 func (e *LookupError) Unwrap() error { return e.Err }
 
 // EnsureCatalog stores the given tracks and fetches their albums and artists
-// from Spotify when they are not in the database yet (one request per id:
-// Spotify removed the batch endpoints for Development Mode apps).
+// from Spotify when they are not in the database yet (one request per id: a
+// batch would cost the same quota).
 func EnsureCatalog(ctx context.Context, pool *pgxpool.Pool, sp *spotify.Client, userID string, tracks []spotify.Track) error {
 	if len(tracks) == 0 {
 		return nil

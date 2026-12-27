@@ -220,7 +220,7 @@ func (c *Client) TopItems(ctx context.Context, userID, kind, timeRange string) (
 	return all, nil
 }
 
-// GetTrack returns one track (batch fetch was removed).
+// GetTrack returns one track.
 func (c *Client) GetTrack(ctx context.Context, userID, id string) (*Track, error) {
 	var t Track
 	return &t, c.Do(ctx, userID, http.MethodGet, "/tracks/"+url.PathEscape(id), nil, nil, &t)

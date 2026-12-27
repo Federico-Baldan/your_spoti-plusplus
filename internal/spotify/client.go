@@ -1,9 +1,10 @@
 // Package spotify is a small Spotify Web API client: OAuth (authorization
 // code flow), per-user token refresh and the endpoints the app needs.
 //
-// Endpoints follow the Development Mode rules since 2026-03-09: no batch
-// fetches (GET /tracks?ids=...), playlist routes use /items, library writes
-// use /me/library with URIs, search returns at most 10 results per page.
+// Endpoints follow the Development Mode rules since 2026-03-09: playlist routes
+// use /items, library writes use /me/library with URIs, search returns at most
+// 10 results per page. Tracks, albums and artists are read one by one: the
+// batch routes, back since December 2026, cost one unit of quota per item.
 package spotify
 
 import (
