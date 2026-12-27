@@ -17,6 +17,7 @@ import (
 	"io"
 	"log/slog"
 	"math"
+	"net/http"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -562,7 +563,8 @@ type pending struct {
 // reads the files once to store the history and once to add the plays.
 func (s *Service) run(userID, stateID, typ string, start int, files []string) {
 	defer s.unlock(userID)
-	ctx := context.Background()
+	// an import takes at most half of the day's requests and waits for the rest
+	ctx := spotify.Bulk(context.Background())
 	total := 0
 	err := s.storeHistory(ctx, userID, stateID, typ, files)
 	if err == nil {
@@ -657,11 +659,29 @@ func (s *Service) process(ctx context.Context, userID, stateID, typ string, file
 }
 
 func (s *Service) fetchTrack(ctx context.Context, userID, id string) (*spotify.Track, error) {
-	tr, err := s.spotify.GetTrack(ctx, userID, id)
+	tr, err := patient(ctx, func() (*spotify.Track, error) { return s.spotify.GetTrack(ctx, userID, id) })
 	if spotify.IsStatus(err, 404) || spotify.IsStatus(err, 400) {
 		return nil, nil
 	}
 	return tr, err
+}
+
+// patient repeats a lookup after a pause, of Spotify or of the request budget:
+// a long import waits instead of failing. A restart marks it as failed, to be
+// taken up again from the same place.
+func patient[T any](ctx context.Context, lookup func() (T, error)) (T, error) {
+	for {
+		v, err := lookup()
+		var se *spotify.Error
+		if !errors.As(err, &se) || se.Status != http.StatusTooManyRequests || se.RetryAfter <= 0 {
+			return v, err
+		}
+		select {
+		case <-ctx.Done():
+			return v, ctx.Err()
+		case <-time.After(se.RetryAfter):
+		}
+	}
 }
 
 // searchTrack matches "track - artist": first hit of
@@ -669,7 +689,9 @@ func (s *Service) fetchTrack(ctx context.Context, userID, id string) (*spotify.T
 func (s *Service) searchTrack(ctx context.Context, userID, track, artist string) (*spotify.Track, error) {
 	try := func(t, a string) (*spotify.Track, error) {
 		t, a = cut(removeDiacritics(t), 100), cut(removeDiacritics(a), 100)
-		res, err := s.spotify.Search(ctx, userID, "track:"+t+" artist:"+a, []string{"track"}, 10, 0)
+		res, err := patient(ctx, func() (*spotify.SearchResult, error) {
+			return s.spotify.Search(ctx, userID, "track:"+t+" artist:"+a, []string{"track"}, 10, 0)
+		})
 		if spotify.IsStatus(err, 404) {
 			return nil, nil
 		}
@@ -700,8 +722,13 @@ func (s *Service) store(ctx context.Context, userID, typ string, batch []pending
 	for _, p := range batch {
 		tracks = append(tracks, p.track)
 	}
+	// A failed album or artist lookup leaves placeholders that are filled later:
+	// it must not fail the import.
 	if err := tracker.EnsureCatalog(ctx, s.pool, s.spotify, userID, tracks); err != nil {
-		return err
+		if le := (*tracker.LookupError)(nil); !errors.As(err, &le) {
+			return err
+		}
+		s.log.Warn("import: catalog incomplete, filled later", "err", err)
 	}
 	var plays []db.Play
 	var first time.Time
