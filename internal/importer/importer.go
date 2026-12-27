@@ -62,12 +62,13 @@ type Service struct {
 	log     *slog.Logger
 
 	mu      sync.Mutex
-	running map[string]bool // user id → import running
+	running map[string]bool      // user id → import running
+	waiting map[string]time.Time // import id → end of the pause it waits out
 }
 
 // New creates the import service.
 func New(cfg *config.Config, pool *pgxpool.Pool, sp *spotify.Client, log *slog.Logger) *Service {
-	return &Service{cfg: cfg, pool: pool, spotify: sp, log: log, running: map[string]bool{}}
+	return &Service{cfg: cfg, pool: pool, spotify: sp, log: log, running: map[string]bool{}, waiting: map[string]time.Time{}}
 }
 
 // FixRunningAtStart marks imports that were running at shutdown as failed.
@@ -87,7 +88,10 @@ type State struct {
 	Error     *string   `json:"error,omitempty"`
 	CreatedAt time.Time `json:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt"`
-	files     []string
+	// WaitingUntil: nothing is looked up before this, because of Spotify's
+	// request limit or the app's budget.
+	WaitingUntil *time.Time `json:"waitingUntil,omitempty"`
+	files        []string
 }
 
 // List returns the import states of the user, newest first.
@@ -107,6 +111,7 @@ func (s *Service) List(ctx context.Context, userID string) ([]State, error) {
 			return nil, err
 		}
 		_ = json.Unmarshal(files, &st.files)
+		st.WaitingUntil = s.waitingUntil(st.ID)
 		out = append(out, st)
 	}
 	return out, rows.Err()
@@ -123,6 +128,25 @@ func (s *Service) get(ctx context.Context, id string) (*State, error) {
 	}
 	_ = json.Unmarshal(files, &st.files)
 	return &st, nil
+}
+
+func (s *Service) setWaiting(stateID string, until time.Time) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if until.IsZero() {
+		delete(s.waiting, stateID)
+		return
+	}
+	s.waiting[stateID] = until
+}
+
+func (s *Service) waitingUntil(stateID string) *time.Time {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if until, ok := s.waiting[stateID]; ok {
+		return &until
+	}
+	return nil
 }
 
 // Dir returns the directory for the files of a new import.
@@ -608,6 +632,7 @@ func (s *Service) process(ctx context.Context, userID, stateID, typ string, file
 		_, err := s.pool.Exec(ctx, `UPDATE import_states SET current = $2, updated_at = now() WHERE id = $1`, stateID, current)
 		return err
 	}
+	paused := func(until time.Time) { s.setWaiting(stateID, until) }
 	total, err := scanFiles(typ, files, func(i int, it item) error {
 		if i < start || it.MsPlayed < 30_000 {
 			return nil
@@ -631,9 +656,9 @@ func (s *Service) process(ctx context.Context, userID, stateID, typ string, file
 		if !ok {
 			var err error
 			if typ == TypeFullPrivacy {
-				tr, err = s.fetchTrack(ctx, userID, key)
+				tr, err = s.fetchTrack(ctx, userID, key, paused)
 			} else {
-				tr, err = s.searchTrack(ctx, userID, it.Track, it.Artist)
+				tr, err = s.searchTrack(ctx, userID, it.Track, it.Artist, paused)
 			}
 			if err != nil {
 				return err
@@ -658,11 +683,11 @@ func (s *Service) process(ctx context.Context, userID, stateID, typ string, file
 	return total, flush(total)
 }
 
-func (s *Service) fetchTrack(ctx context.Context, userID, id string) (*spotify.Track, error) {
+func (s *Service) fetchTrack(ctx context.Context, userID, id string, paused func(time.Time)) (*spotify.Track, error) {
 	if tr, err := s.knownTrack(ctx, id); tr != nil || err != nil {
 		return tr, err
 	}
-	tr, err := patient(ctx, func() (*spotify.Track, error) { return s.spotify.GetTrack(ctx, userID, id) })
+	tr, err := patient(ctx, paused, func() (*spotify.Track, error) { return s.spotify.GetTrack(ctx, userID, id) })
 	if spotify.IsStatus(err, 404) || spotify.IsStatus(err, 400) {
 		return nil, nil
 	}
@@ -697,28 +722,32 @@ func (s *Service) knownTrack(ctx context.Context, id string) (*spotify.Track, er
 
 // patient repeats a lookup after a pause, of Spotify or of the request budget:
 // a long import waits instead of failing. A restart marks it as failed, to be
-// taken up again from the same place.
-func patient[T any](ctx context.Context, lookup func() (T, error)) (T, error) {
+// taken up again from the same place. paused is told the end of a pause, and
+// the zero time when it is over.
+func patient[T any](ctx context.Context, paused func(time.Time), lookup func() (T, error)) (T, error) {
 	for {
 		v, err := lookup()
 		var se *spotify.Error
 		if !errors.As(err, &se) || se.Status != http.StatusTooManyRequests || se.RetryAfter <= 0 {
 			return v, err
 		}
+		paused(time.Now().Add(se.RetryAfter))
 		select {
 		case <-ctx.Done():
+			paused(time.Time{})
 			return v, ctx.Err()
 		case <-time.After(se.RetryAfter):
+			paused(time.Time{})
 		}
 	}
 }
 
 // searchTrack matches "track - artist": first hit of
 // track:<t> artist:<a>, then the same with the text before brackets.
-func (s *Service) searchTrack(ctx context.Context, userID, track, artist string) (*spotify.Track, error) {
+func (s *Service) searchTrack(ctx context.Context, userID, track, artist string, paused func(time.Time)) (*spotify.Track, error) {
 	try := func(t, a string) (*spotify.Track, error) {
 		t, a = cut(removeDiacritics(t), 100), cut(removeDiacritics(a), 100)
-		res, err := patient(ctx, func() (*spotify.SearchResult, error) {
+		res, err := patient(ctx, paused, func() (*spotify.SearchResult, error) {
 			return s.spotify.Search(ctx, userID, "track:"+t+" artist:"+a, []string{"track"}, 10, 0)
 		})
 		if spotify.IsStatus(err, 404) {

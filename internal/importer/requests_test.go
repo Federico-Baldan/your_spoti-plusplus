@@ -2,6 +2,7 @@ package importer
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -9,6 +10,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/Federico-Baldan/your_spoti-plusplus/internal/db"
 )
@@ -99,5 +101,49 @@ func TestImportSearchesANameOnce(t *testing.T) {
 	}
 	if got := calls(); len(got) != 1 {
 		t.Errorf("sent %v", got)
+	}
+}
+
+// While an import waits for Spotify's limit its state says until when: it
+// would look hung for hours otherwise.
+func TestWaitingImportSaysUntilWhen(t *testing.T) {
+	s, u, _ := setup(t)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Retry-After", "3600")
+		w.WriteHeader(http.StatusTooManyRequests)
+		io.WriteString(w, `{"error":{"status":429,"message":"Too many requests","reason":"QUOTA_EXCEEDED"}}`)
+	}))
+	defer srv.Close()
+	s.spotify.SetBaseURLs(srv.URL+"/v1", srv.URL)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	id := db.NewID()
+	f := write(t, s.Dir(id), "000.json", "["+played("t1", "2020-01-01T10:00:00Z")+"]")
+	if _, err := s.pool.Exec(ctx, `INSERT INTO import_states (id, user_id, type, status, total, current, files)
+		VALUES ($1, $2, $3, 'progress', 1, 0, '[]')`, id, u.ID, TypeFullPrivacy); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan error, 1)
+	go func() {
+		_, err := s.process(ctx, u.ID, id, TypeFullPrivacy, []string{f}, 0)
+		done <- err
+	}()
+	var until *time.Time
+	for deadline := time.Now().Add(5 * time.Second); until == nil && time.Now().Before(deadline); time.Sleep(20 * time.Millisecond) {
+		list, err := s.List(ctx, u.ID)
+		if err != nil || len(list) != 1 {
+			t.Fatal(list, err)
+		}
+		until = list[0].WaitingUntil
+	}
+	if until == nil || time.Until(*until) < 59*time.Minute {
+		t.Fatalf("waiting until %v", until)
+	}
+	cancel()
+	if err := <-done; !errors.Is(err, context.Canceled) {
+		t.Fatal(err)
+	}
+	if list, err := s.List(context.Background(), u.ID); err != nil || list[0].WaitingUntil != nil {
+		t.Errorf("still waiting: %+v %v", list, err)
 	}
 }
