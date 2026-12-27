@@ -217,9 +217,10 @@ func (s *skipState) observe(now time.Time, st *spotify.PlaybackState, pollInterv
 }
 
 // playingDelay is the wait after seeing a song playing at progress. Late in a
-// song it looks once before the next one can start (crossfade) and again right
-// after the end. A SKIP_POLL_INTERVAL above sparseMax is kept as it is. When
-// the position cannot be trusted (unsure), it stays at the wide spacing.
+// song it does not wait past the point where the next one can start
+// (crossfade), from there it looks more often and again right after the end.
+// A SKIP_POLL_INTERVAL above sparseMax is kept as it is. When the position
+// cannot be trusted (unsure), it stays at the wide spacing.
 func playingDelay(progress, duration, base time.Duration, unsure bool) time.Duration {
 	sparse := max(base, min(sparseFactor*base, sparseMax))
 	// still "playing" long after the end: a state Spotify left behind
@@ -233,10 +234,12 @@ func playingDelay(progress, duration, base time.Duration, unsure bool) time.Dura
 		return base
 	}
 	rest := duration - progress
-	if rest-maxCrossfade > base {
-		return min(sparse, rest-maxCrossfade)
+	if rest > maxCrossfade {
+		return min(sparse, max(minWait, rest-maxCrossfade))
 	}
-	return min(base, max(minWait, rest+endMargin))
+	// 6 s at the default interval
+	closer := min(base, max(minWait, base*3/5))
+	return min(closer, max(minWait, rest+endMargin))
 }
 
 // nextPoll is how long to wait after the answer st.
