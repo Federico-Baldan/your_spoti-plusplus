@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { ApiError } from "@/api/client";
 import { api } from "@/api/endpoints";
 import type { CleanupTrack, CleanupTracksResponse } from "@/api/types";
 import Cleanup from "./Cleanup";
@@ -151,5 +152,33 @@ describe("Cleanup removal", () => {
     expect(
       within(screen.getByRole("status")).getByText("1 Song ausgewählt"),
     ).toBeInTheDocument();
+  });
+});
+
+describe("a refused list", () => {
+  it("is not asked again at once: that would cost the request twice", async () => {
+    vi.spyOn(api, "cleanupSources").mockResolvedValue([
+      { id: "liked", name: "Mix", isLiked: true, trackCount: 3 },
+    ] as never);
+    vi.spyOn(api, "cleanupActions").mockResolvedValue([]);
+    const load = vi
+      .spyOn(api, "cleanupTracks")
+      .mockRejectedValue(new ApiError(429, "SPOTIFY_LIMIT", "x", 60));
+    render(
+      <MemoryRouter initialEntries={["/cleanup?source=liked"]}>
+        <QueryClientProvider
+          client={
+            new QueryClient({
+              defaultOptions: { queries: { retryDelay: 0, retry: false } },
+            })
+          }
+        >
+          <Cleanup />
+        </QueryClientProvider>
+      </MemoryRouter>,
+    );
+    await vi.waitFor(() => expect(load).toHaveBeenCalled());
+    await act(() => new Promise((r) => setTimeout(r, 1500)));
+    expect(load).toHaveBeenCalledTimes(1);
   });
 });

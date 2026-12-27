@@ -85,7 +85,6 @@ export default function Cleanup() {
     // Loading a big source takes seconds and saves a backup on the server: no automatic refetch.
     staleTime: 10 * 60_000,
     refetchOnWindowFocus: false,
-    retry: (count, err) => !needsSpotifyReconnect(err) && count < 1,
   });
 
   const [filters, setFilters] = useState<CleanupFilters>(DEFAULT_FILTERS);
