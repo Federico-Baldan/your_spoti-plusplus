@@ -2,6 +2,27 @@
 
 Newest version first. your_spoti++ ([GitHub](https://github.com/Federico-Baldan/your_spoti-plusplus/releases)) is derived from [YourSpotify-extended](https://github.com/niclas3332/YourSpotify-extended) by niclas3332, whose releases up to 1.3.0 are listed [there](https://github.com/niclas3332/YourSpotify-extended/releases).
 
+## v2.0.1 · 2026-12-27
+
+Fixes "Spotify accepts no requests from your app until …" after a few songs: the app's own jobs used up the daily request quota of Spotify.
+
+### Fixed
+
+- New releases asked for the albums of every followed artist at once. It now reads at most 30 artists a day; with many followed artists a round takes several days.
+- Recently played songs were fetched every 2 minutes. Now every 10 minutes (`POLL_INTERVAL`), and shortly after a song ends. With several accounts, less often each.
+- A song that ran out after a short pause could be recorded as skipped.
+- A short page of recently played songs no longer costs a second request.
+- The skip tracker no longer asks Spotify for a song that the player state already contained, and checks an idle player every minute.
+
+### New
+
+- A daily request budget per kind of request for everything the app does on its own, including MCP calls, kept across restarts together with the pauses Spotify demands. Clicks in the app and player commands are never held back.
+- Large imports use at most half of a budget and wait instead of failing. A large history now takes days or weeks.
+
+### Upgrading
+
+- If you set `POLL_INTERVAL` yourself, remove it or keep it at `10m` or more.
+
 ## v2.0.0 · 2026-12-24
 
 The first release of your_spoti++, derived from YourSpotify-extended 1.3.0. Compared with it:
