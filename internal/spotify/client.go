@@ -466,9 +466,20 @@ func (c *Client) do(ctx context.Context, userID, method, path string, query url.
 			}
 			return err
 		}
-		data, _ := io.ReadAll(io.LimitReader(resp.Body, 16<<20))
+		data, readErr := io.ReadAll(io.LimitReader(resp.Body, 16<<20))
 		resp.Body.Close()
 		c.observe(endpoint, resp.StatusCode, time.Since(start))
+		// A cut off answer must not pass for an empty list. A write is judged
+		// by its status: Spotify has applied it.
+		if readErr != nil && method == http.MethodGet && resp.StatusCode < 300 {
+			if attempt < 2 && ctx.Err() == nil {
+				if err := sleep(ctx, time.Second); err != nil {
+					return err
+				}
+				continue
+			}
+			return fmt.Errorf("spotify %s: read answer: %w", endpoint, readErr)
+		}
 
 		switch {
 		case resp.StatusCode == http.StatusUnauthorized && !refreshed:

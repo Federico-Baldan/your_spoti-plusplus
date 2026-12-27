@@ -47,3 +47,19 @@ func TestShortPauseHoldsBackTheOthersWhileOneWaits(t *testing.T) {
 		t.Errorf("sent %v", calls())
 	}
 }
+
+// An answer whose body is cut off is a failure, not an empty list: the backup
+// would mark every playlist as deleted.
+func TestCutOffAnswerIsNoEmptyList(t *testing.T) {
+	c, calls := scripted(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Length", "100")
+		w.WriteHeader(http.StatusOK)
+	})
+	list, err := c.MyPlaylists(context.Background(), "u")
+	if err == nil {
+		t.Fatalf("read as %d playlists", len(list))
+	}
+	if len(calls()) != 3 { // tried again like a lost connection
+		t.Errorf("sent %v", calls())
+	}
+}
