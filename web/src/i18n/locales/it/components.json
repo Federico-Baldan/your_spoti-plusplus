@@ -102,10 +102,10 @@
     "loading": "Caricamento …"
   },
   "statTile": {
-    "previousPeriod": "il periodo precedente",
-    "same": "come {{period}}",
-    "moreBy": "<change>{{percent}}% in più</change> rispetto a {{period}}",
-    "lessBy": "<change>{{percent}}% in meno</change> rispetto a {{period}}"
+    "previousPeriod": "periodo precedente",
+    "same": "come il {{period}}",
+    "moreBy": "<change>{{percent}}% in più</change> rispetto al {{period}}",
+    "lessBy": "<change>{{percent}}% in meno</change> rispetto al {{period}}"
   },
   "trackSelection": {
     "addToPlaylist": "Aggiungi a una playlist",

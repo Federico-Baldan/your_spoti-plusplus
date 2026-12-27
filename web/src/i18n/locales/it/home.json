@@ -100,7 +100,7 @@
       "all": "finora",
       "custom": "in questo periodo"
     },
-    "previous": "il periodo precedente di pari durata ({{range}})"
+    "previous": "periodo precedente di pari durata ({{range}})"
   },
   "empty": {
     "today": "Oggi ancora niente musica.",
