@@ -147,3 +147,18 @@ func TestWaitingImportSaysUntilWhen(t *testing.T) {
 		t.Errorf("still waiting: %+v %v", list, err)
 	}
 }
+
+// The row of a known song goes back to the catalogue when it was removed in
+// between (an account deleted during a long import): it must keep its name.
+func TestKnownSongKeepsItsName(t *testing.T) {
+	s, u, _ := setup(t)
+	id := db.NewID()
+	f := write(t, s.Dir(id), "000.json", "["+played("t1", "2020-01-01T10:00:00Z")+"]")
+	if _, err := s.process(context.Background(), u.ID, id, TypeFullPrivacy, []string{f}, 0); err != nil {
+		t.Fatal(err)
+	}
+	tr, err := s.knownTrack(context.Background(), "t1")
+	if err != nil || tr == nil || tr.Name != "Track t1" || tr.URI != "spotify:track:t1" {
+		t.Fatalf("%+v %v", tr, err)
+	}
+}

@@ -697,24 +697,30 @@ func (s *Service) fetchTrack(ctx context.Context, userID, id string, paused func
 // knownTrack is a track of the catalogue with what a play needs, without a
 // request. nil when it, its album or an artist is missing or a placeholder.
 func (s *Service) knownTrack(ctx context.Context, id string) (*spotify.Track, error) {
-	var album string
-	var artists []string
-	var duration int
-	err := s.pool.QueryRow(ctx, `SELECT t.album_id, t.artist_ids, t.duration_ms FROM tracks t
+	var complete bool
+	err := s.pool.QueryRow(ctx, `SELECT true FROM tracks t
 		WHERE t.id = $1 AND t.duration_ms > 0 AND cardinality(t.artist_ids) > 0
 			AND EXISTS (SELECT 1 FROM albums WHERE id = t.album_id)
 			AND NOT EXISTS (SELECT 1 FROM unnest(t.artist_ids) AS x(id)
 				WHERE NOT EXISTS (SELECT 1 FROM artists a WHERE a.id = x.id))
 			AND NOT EXISTS (SELECT 1 FROM catalog_pending p WHERE (p.kind = 'albums' AND p.id = t.album_id)
-				OR (p.kind = 'artists' AND p.id = ANY(t.artist_ids)))`, id).Scan(&album, &artists, &duration)
+				OR (p.kind = 'artists' AND p.id = ANY(t.artist_ids)))`, id).Scan(&complete)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, nil
 	}
 	if err != nil {
 		return nil, err
 	}
-	tr := &spotify.Track{ID: id, DurationMs: duration, Album: spotify.SimpleAlbum{ID: album}}
-	for _, a := range artists {
+	// The whole row: it is stored again if it is removed before the batch is.
+	rows, err := db.GetTracks(ctx, s.pool, []string{id})
+	if err != nil || rows[id] == nil {
+		return nil, err
+	}
+	t := rows[id]
+	tr := &spotify.Track{ID: id, Name: t.Name, URI: t.URI, DurationMs: t.DurationMs, DiscNumber: t.DiscNumber,
+		TrackNumber: t.TrackNumber, Explicit: t.Explicit, Popularity: t.Popularity, PreviewURL: t.PreviewURL,
+		IsLocal: t.IsLocal, Album: spotify.SimpleAlbum{ID: t.AlbumID}}
+	for _, a := range t.ArtistIDs {
 		tr.Artists = append(tr.Artists, spotify.SimpleArtist{ID: a})
 	}
 	return tr, nil
