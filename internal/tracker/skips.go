@@ -206,8 +206,8 @@ func (s *skipState) observe(now time.Time, st *spotify.PlaybackState, pollInterv
 	}
 	s.isPlaying = st.IsPlaying
 	s.lastSeen = now
-	if st.ProgressMs != nil {
-		s.read = st.ProgressMs
+	if st.ProgressMs != nil || !same {
+		s.read = st.ProgressMs // never the one of the song before
 	}
 	s.frozen = frozen
 	// a position to go by is missing: no reason to poll often

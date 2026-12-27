@@ -244,3 +244,19 @@ func TestSkipStateCrossfade(t *testing.T) {
 		})
 	}
 }
+
+// A position read for one song says nothing about the next one.
+func TestSkipStatePositionOfTheSongBefore(t *testing.T) {
+	const base = 10 * time.Second
+	t0 := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
+	s := &skipState{}
+	s.observe(t0, state("a", 200_000, 50_000, true), base)
+	noPosition := state("b", 200_000, 0, true)
+	noPosition.ProgressMs = nil
+	s.observe(t0.Add(30*time.Second), noPosition, base)
+	s.observe(t0.Add(40*time.Second), state("b", 200_000, 50_500, true), base)
+	ev := s.observe(t0.Add(50*time.Second), state("c", 200_000, 1_000, true), base)
+	if len(ev) != 1 || ev[0].TrackID != "b" || ev[0].EndReason != "track_change" || !ev[0].Skipped {
+		t.Fatalf("%+v", ev)
+	}
+}
