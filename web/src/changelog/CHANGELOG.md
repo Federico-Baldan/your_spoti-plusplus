@@ -2,6 +2,21 @@
 
 Newest version first. your_spoti++ ([GitHub](https://github.com/Federico-Baldan/your_spoti-plusplus/releases)) is derived from [YourSpotify-extended](https://github.com/niclas3332/YourSpotify-extended) by niclas3332, whose releases up to 1.3.0 are listed [there](https://github.com/niclas3332/YourSpotify-extended/releases).
 
+## v2.0.3 · 2026-12-27
+
+Skip tracking needs about a third fewer requests to Spotify.
+
+### Changed
+
+- The skip tracker asks Spotify what is playing every 10 seconds at the start of a song, where most skips happen, every 30 seconds later, and more often again around its end. In a simulation a day with 8 hours of music takes about 2,400 requests instead of 3,600, and about as many skips are found.
+- A song counts as skipped only when more than 13 seconds of it are left (before: 10), so that crossfade does not make finished songs look skipped.
+- With Automix or a mixed playlist, or after jumping forward inside a song, a finished song can still look skipped.
+
+### Fixed
+
+- A song that played to its end could be counted as skipped when a request to Spotify failed.
+- A position that Spotify leaves frozen, or does not send, no longer produces a skip or a restart.
+
 ## v2.0.2 · 2026-12-27
 
 Security fixes and fewer requests to Spotify. Updating is recommended.
