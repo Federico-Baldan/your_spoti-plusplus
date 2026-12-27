@@ -5,7 +5,7 @@
   "internalChecksFilter": "strict",
   "platformAutomerge": false,
   "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
-  "constraints": { "npm": "^11" },
+  "constraints": { "npm": "^12.0.0" },
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "labels": ["security"],
