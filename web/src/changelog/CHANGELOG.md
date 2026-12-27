@@ -10,7 +10,7 @@ Security fixes and fewer requests to Spotify. Updating is recommended.
 
 - The PostgreSQL driver is updated for its security fixes (pgx 5.14.1).
 - Logging in again ends the session the browser had before.
-- Share links show less about the account.
+- Guests of a share link no longer receive the account's Spotify id and login expiry.
 - Saving the instance settings twice at once can no longer undo one of the changes.
 - Deleting an account no longer removes songs that other accounts have marked.
 - The MCP consent page lists everything a connected app can do, and the tools that overwrite data are marked as destructive: an assistant may now ask before saving a report or changing a playlist.
