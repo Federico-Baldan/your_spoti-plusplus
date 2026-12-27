@@ -180,7 +180,7 @@ func TestPrivacyImportDoesNotKeepLongNames(t *testing.T) {
 		switch searches++; searches {
 		case 10:
 			first = heap()
-		case 2 * n: // a name not found is searched twice
+		case n:
 			last = heap()
 		}
 		io.WriteString(w, `{"tracks":{"items":[]}}`)
@@ -197,7 +197,7 @@ func TestPrivacyImportDoesNotKeepLongNames(t *testing.T) {
 	if _, err := s.process(context.Background(), u.ID, db.NewID(), TypePrivacy, []string{f}, 0); err != nil {
 		t.Fatal(err)
 	}
-	if searches != 2*n || int64(last)-int64(first) > 8<<20 {
+	if searches != n || int64(last)-int64(first) > 8<<20 {
 		t.Fatalf("%d searches, %d MB more held at the end", searches, (int64(last)-int64(first))>>20)
 	}
 }

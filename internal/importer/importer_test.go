@@ -168,7 +168,7 @@ func TestPrivacyImportSearch(t *testing.T) {
 		t.Fatalf("n=%d first=%v", n, playedAt)
 	}
 	want := []string{"track:Cafe artist:Artist", "track:Song (Remix) artist:X", "track:Song  artist:X",
-		"track:Unknown artist:X", "track:Unknown artist:X"}
+		"track:Unknown artist:X"}
 	if strings.Join(*searches, "|") != strings.Join(want, "|") {
 		t.Fatalf("searches %q", *searches)
 	}

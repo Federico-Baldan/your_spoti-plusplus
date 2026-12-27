@@ -86,3 +86,18 @@ func TestImportAsksSpotifyForUnknownSongsOnly(t *testing.T) {
 		t.Errorf("sent %v", got)
 	}
 }
+
+// A name without brackets is searched once: the second search would be the
+// first one again.
+func TestImportSearchesANameOnce(t *testing.T) {
+	s, u, _ := setup(t)
+	calls := counting(t, s)
+	id := db.NewID()
+	f := write(t, s.Dir(id), "000.json", `[{"endTime":"2019-05-01 10:30","artistName":"X","trackName":"Unknown","msPlayed":200000}]`)
+	if _, err := s.process(context.Background(), u.ID, id, TypePrivacy, []string{f}, 0); err != nil {
+		t.Fatal(err)
+	}
+	if got := calls(); len(got) != 1 {
+		t.Errorf("sent %v", got)
+	}
+}

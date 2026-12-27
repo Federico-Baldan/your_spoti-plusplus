@@ -737,7 +737,11 @@ func (s *Service) searchTrack(ctx context.Context, userID, track, artist string)
 	if err != nil || tr != nil {
 		return tr, err
 	}
-	return try(beforeParenthesis(track), beforeParenthesis(artist))
+	t, a := beforeParenthesis(track), beforeParenthesis(artist)
+	if t == track && a == artist {
+		return nil, nil // the same search again
+	}
+	return try(t, a)
 }
 
 // store saves a batch: catalog, duplicate check (same track ±60 s in the DB,
