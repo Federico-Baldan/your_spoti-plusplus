@@ -218,3 +218,27 @@ func TestSkipStateStaleDayStaysInBudget(t *testing.T) {
 		})
 	}
 }
+
+// With crossfade (up to 12 s) the next song starts before this one ends, so a
+// song that ran out still has that much left.
+func TestSkipStateCrossfade(t *testing.T) {
+	const base = 10 * time.Second
+	t0 := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
+	for name, c := range map[string]struct {
+		left    time.Duration // of the song when the next one starts
+		skipped bool
+	}{
+		"crossfaded into the next": {12 * time.Second, false},
+		"given up before that":     {14 * time.Second, true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			s := &skipState{}
+			s.observe(t0, state("a", 100_000, 70_000, true), base)
+			on := 30*time.Second - c.left
+			ev := s.observe(t0.Add(on+2*time.Second), state("b", 180_000, 2_000, true), base)
+			if len(ev) != 1 || ev[0].Skipped != c.skipped {
+				t.Fatalf("%+v", ev)
+			}
+		})
+	}
+}

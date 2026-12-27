@@ -20,9 +20,10 @@ import (
 
 const (
 	// A playback that ends by a track change with more than skipMinRemaining
-	// left and less than skipMaxRatio of the track heard is a skip.
+	// left and less than skipMaxRatio of the track heard is a skip. A song
+	// that crossfades into the next one leaves up to maxCrossfade unheard.
 	skipMaxRatio     = 0.9
-	skipMinRemaining = 10 * time.Second
+	skipMinRemaining = maxCrossfade + time.Second
 	// Paused or nothing playing for this long ends the current playback.
 	stopTimeout = 30 * time.Minute
 	// Poll less often when nothing plays. Longer than this and the first song
