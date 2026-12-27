@@ -238,7 +238,7 @@ func (a *API) play(w http.ResponseWriter, r *http.Request) error {
 	}
 	err := a.Spotify.Play(ctx, uid, "", opts)
 	var se *spotify.Error
-	if errors.As(err, &se) {
+	if errors.As(err, &se) && se.Status != http.StatusTooManyRequests {
 		// 400 with Spotify's reason as code, e.g. NO_ACTIVE_DEVICE or
 		// PREMIUM_REQUIRED, which the web UI explains.
 		code := se.Reason

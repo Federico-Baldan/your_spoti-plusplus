@@ -88,6 +88,8 @@
     "playName": "{{name}} abspielen"
   },
   "spotifyErrors": {
+    "limit": "Spotifys Anfragelimit ist erreicht. Versuche es später erneut.",
+    "limitUntil": "Spotifys Anfragelimit ist erreicht. Versuche es nach {{time}} erneut.",
     "noActiveDevice": "Kein aktives Spotify-Gerät gefunden. Starte Spotify auf einem Gerät und versuche es erneut.",
     "notPlayable": "Der Song ist im Land deines Spotify-Accounts nicht verfügbar.",
     "premiumRequired": "Zum Abspielen aus dieser App brauchst du Spotify Premium.",

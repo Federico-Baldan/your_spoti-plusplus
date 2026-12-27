@@ -92,6 +92,8 @@
     "playName": "Riproduci {{name}}"
   },
   "spotifyErrors": {
+    "limit": "Limite di richieste di Spotify raggiunto. Riprova più tardi.",
+    "limitUntil": "Limite di richieste di Spotify raggiunto. Riprova dopo: {{time}}.",
     "noActiveDevice": "Nessun dispositivo Spotify attivo. Avvia Spotify su un dispositivo e riprova.",
     "notPlayable": "Questo brano non è disponibile nel Paese del tuo account Spotify.",
     "premiumRequired": "Serve Spotify Premium per riprodurre musica da questa app.",

@@ -5,6 +5,7 @@ import { ApiError } from "@/api/client";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import i18n from "@/i18n";
+import { DateFormatter } from "@/lib/date";
 import { cn } from "@/lib/utils";
 
 export function Spinner({
@@ -104,6 +105,14 @@ export function EmptyState({
 /** Error text for an API error (in the UI language). */
 export function errorText(err: unknown): string {
   if (err instanceof ApiError) {
+    if (err.code === "SPOTIFY_LIMIT")
+      return err.retryAfter
+        ? i18n.t("common:spotifyErrors.limitUntil", {
+            time: DateFormatter.dateTime(
+              new Date(Date.now() + err.retryAfter * 1000),
+            ),
+          })
+        : i18n.t("common:spotifyErrors.limit");
     if (err.code === "ANSWER_TOO_LARGE")
       return i18n.t("common:errors.tooLarge");
     if (err.status === 403) return i18n.t("common:errors.forbidden");

@@ -65,8 +65,14 @@ export default function Importer() {
   const imports = useQuery({
     queryKey: ["imports"],
     queryFn: api.imports,
-    refetchInterval: (q) =>
-      (q.state.data ?? []).some((i) => i.status === "progress") ? 2000 : false,
+    refetchInterval: (q) => {
+      const active = (q.state.data ?? []).filter(
+        (i) => i.status === "progress",
+      );
+      if (active.length === 0) return false;
+      // Nothing moves while it waits for Spotify's limit.
+      return active.every((i) => i.waitingUntil) ? 30_000 : 2000;
+    },
   });
   const [type, setType] = useState<ImportType>("privacy");
   const [files, setFiles] = useState<File[]>([]);
@@ -161,7 +167,11 @@ export default function Importer() {
             />
           </div>
           <p className="text-meta text-muted-foreground">
-            {t("importer.refreshHint")}
+            {running.waitingUntil
+              ? t("importer.waiting", {
+                  time: DateFormatter.dateTime(new Date(running.waitingUntil)),
+                })
+              : t("importer.refreshHint")}
           </p>
         </div>
       )}

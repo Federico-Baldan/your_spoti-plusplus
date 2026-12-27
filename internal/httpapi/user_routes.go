@@ -140,6 +140,11 @@ func spotifyError(err error) error {
 	case errors.Is(err, spotify.ErrNoToken), errors.Is(err, spotify.ErrRevoked):
 		return Errorf(http.StatusBadRequest, "SPOTIFY_RELOGIN", "please log in with Spotify again")
 	case errors.As(err, &se):
+		if se.Status == http.StatusTooManyRequests {
+			// Spotify's quota or rate limit, which the web UI explains.
+			return &Error{Status: se.Status, Code: "SPOTIFY_LIMIT", Message: se.Message,
+				RetryAfter: int(math.Ceil(se.RetryAfter.Seconds()))}
+		}
 		code := se.Reason
 		if code == "" {
 			code = "SPOTIFY_ERROR"

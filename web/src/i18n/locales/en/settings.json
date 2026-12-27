@@ -283,6 +283,7 @@
     "progress": "{{current}} of {{total}}",
     "progressLabel": "Import progress",
     "refreshHint": "The progress is updated every 2 seconds.",
+    "waiting": "The import waits for Spotify's request limit and goes on by itself at {{time}}.",
     "exportType": "Export type",
     "requestExport": "You request the export in the <link>Spotify privacy settings</link>.",
     "filesSelected_one": "{{count}} file selected",

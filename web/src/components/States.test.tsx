@@ -12,3 +12,14 @@ describe("errorText", () => {
     expect(errorText(err)).toContain("shorter period");
   });
 });
+
+describe("errorText for Spotify's request limit", () => {
+  it("says so in the reader's language, with the time when known", async () => {
+    await i18n.changeLanguage("it");
+    const err = new ApiError(429, "SPOTIFY_LIMIT", "not sent: ...", 3600);
+    expect(errorText(err)).toMatch(/Riprova dopo: .*\d/);
+    expect(errorText(new ApiError(429, "SPOTIFY_LIMIT", "x"))).toContain(
+      "Riprova più tardi",
+    );
+  });
+});

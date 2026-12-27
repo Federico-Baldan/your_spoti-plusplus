@@ -138,12 +138,14 @@ interface RequestOptions {
 async function parseError(res: Response): Promise<ApiError> {
   let code = "";
   let message = "";
+  let inBody: number | undefined;
   try {
     const data: unknown = await res.json();
     if (data && typeof data === "object") {
       const d = data as Record<string, unknown>;
       if (typeof d.code === "string") code = d.code;
       if (typeof d.message === "string") message = d.message;
+      if (typeof d.retryAfter === "number") inBody = d.retryAfter;
     }
   } catch {
     // no JSON body
@@ -153,7 +155,7 @@ async function parseError(res: Response): Promise<ApiError> {
     res.status,
     code,
     message,
-    Number.isFinite(wait) ? wait : undefined,
+    Number.isFinite(wait) ? wait : inBody,
   );
 }
 

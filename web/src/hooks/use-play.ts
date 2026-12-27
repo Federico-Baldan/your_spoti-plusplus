@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { toast } from "sonner";
 import { ApiError } from "@/api/client";
 import { api } from "@/api/endpoints";
+import { errorText } from "@/components/States";
 import i18n from "@/i18n";
 
 /** Toast text for Spotify errors of play/playlist calls. */
@@ -26,6 +27,8 @@ export function spotifyErrorMessage(
         level: "error",
         text: i18n.t("common:spotifyErrors.notPlayable"),
       };
+    case "SPOTIFY_LIMIT":
+      return { level: "error", text: errorText(err) };
     case "SPOTIFY_RELOGIN":
       return {
         level: "error",

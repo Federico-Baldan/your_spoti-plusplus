@@ -88,6 +88,8 @@
     "playName": "Play {{name}}"
   },
   "spotifyErrors": {
+    "limit": "Spotify's request limit is reached. Try again later.",
+    "limitUntil": "Spotify's request limit is reached. Try again after {{time}}.",
     "noActiveDevice": "No active Spotify device found. Start Spotify on a device and try again.",
     "notPlayable": "This song is not available in your Spotify account's country.",
     "premiumRequired": "You need Spotify Premium to play music from this app.",

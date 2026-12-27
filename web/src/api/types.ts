@@ -445,6 +445,8 @@ export interface ImporterState {
   current: number;
   total: number;
   status: ImportStatus;
+  /** Set while the import waits for Spotify's request limit. */
+  waitingUntil?: string;
 }
 
 // ---------- skips ----------
