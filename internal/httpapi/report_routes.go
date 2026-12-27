@@ -201,6 +201,9 @@ func (a *API) reportUpload(w http.ResponseWriter, r *http.Request) error {
 	}
 	if title == "" && id == "" {
 		title = strings.TrimSuffix(path.Base(strings.ReplaceAll(fileName, "\\", "/")), path.Ext(fileName))
+		if r := []rune(title); len(r) > reports.MaxTitleLen {
+			title = string(r[:reports.MaxTitleLen])
+		}
 	}
 	if title == "" && id == "" {
 		title = "Listening report"
