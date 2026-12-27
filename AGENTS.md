@@ -73,6 +73,6 @@ Derived from YourSpotify-extended (niclas3332, GPL-3.0; see `NOTICE`), a Go rebu
 
 - Small commits, one topic each. Push and release only when the owner asks.
 - Semantic Versioning, git tags `vX.Y.Z` (from 2.0.0), plus a GitHub release.
-- CI: a push to `main` publishes `ghcr.io/federico-baldan/your_spoti-plusplus:edge` and `:<commit>`; a tag `vX.Y.Z` publishes `:X.Y.Z`, `:X.Y` and `:latest`, which `compose.yaml` pulls. Pull requests build the image but never push it.
+- CI: a push to `main` publishes `ghcr.io/federico-baldan/your_spoti-plusplus:latest`, which `compose.yaml` pulls, so whatever is pushed to `main` reaches users; a tag `vX.Y.Z` publishes `:X.Y.Z`, `:X.Y` and `:latest`. No other image tags. Pull requests build the image but never push it.
 - Release notes: before every release add the new version at the top of `web/src/changelog/CHANGELOG.md` (English only, newest first; `changelog.test.ts` checks it). The app shows it when the version number is clicked. Use it for the GitHub release notes.
 - Renovate updates the dependencies (`renovate.json`). A new PostgreSQL major needs a dump and restore (see `docs/postgres-upgrade.md`).

@@ -2,7 +2,8 @@ name: CI
 
 # Pull requests: test, build the image for both platforms and start it. Nothing is pushed.
 # main and tags vX.Y.Z: test, then build and push ghcr.io/<owner>/your_spoti-plusplus.
-# Only a release tag moves "latest"; main is published as "edge".
+# The only image tags are "latest" and version numbers. main moves "latest", so that
+# updates merged by Renovate reach it without a release; a release tag adds X.Y.Z and X.Y.
 on:
   pull_request:
     branches: [main]
@@ -166,7 +167,7 @@ jobs:
               if [ "$since" -gt 0 ]; then version="$version-$since-g${GITHUB_SHA:0:7}"; fi
             fi
             version="${version#v}"
-            suffixes="edge $GITHUB_SHA"
+            suffixes="latest"
           else
             echo "::error::$GITHUB_REF is not a release tag vX.Y.Z (X from 2 on): nothing is published"
             exit 1
