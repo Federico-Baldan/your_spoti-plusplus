@@ -46,7 +46,7 @@ func TestSkipStateTrackChange(t *testing.T) {
 	if e.TrackID != "a" || !e.Skipped || e.EndReason != "track_change" {
 		t.Fatalf("event %+v", e)
 	}
-	if e.ProgressMs != 30_000 { // 25 s seen + half of the 10 s gap
+	if e.ProgressMs != 33_000 { // b began 2 s ago: 8 s of the gap were a's
 		t.Fatalf("progress %d", e.ProgressMs)
 	}
 	if !e.StartedAt.Equal(t0.Add(-5 * time.Second)) {
@@ -135,7 +135,7 @@ func TestSkipStateStartReasonAndDetails(t *testing.T) {
 	if s.cur.StartReason != "context_change" || s.cur.ContextURI != "spotify:playlist:mood" {
 		t.Fatalf("d start %+v", s.cur)
 	}
-	ev = []PlaybackEvent{s.finish("interrupted", t0.Add(280*time.Second), 0)}
+	ev = []PlaybackEvent{s.finish("interrupted", t0.Add(280*time.Second), 0, nil)}
 	if ev[0].Skipped || ev[0].EndReason != "interrupted" {
 		t.Fatalf("interrupted %+v", ev[0])
 	}

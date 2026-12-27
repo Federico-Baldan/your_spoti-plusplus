@@ -25,8 +25,18 @@ const (
 	skipMinRemaining = 10 * time.Second
 	// Paused or nothing playing for this long ends the current playback.
 	stopTimeout = 30 * time.Minute
-	// Poll less often when nothing plays.
+	// Poll less often when nothing plays. Longer than this and the first song
+	// after a break is often missed.
 	idleInterval = time.Minute
+
+	// Every request costs quota. Most skips happen in the first seconds of a
+	// song, so only there the player is polled every SKIP_POLL_INTERVAL; later
+	// sparseFactor times as far apart (at most sparseMax, never more often than
+	// asked), and again soon after the song ends.
+	earlyProgress = 30 * time.Second
+	sparseFactor  = 3
+	sparseMax     = 30 * time.Second
+	endMargin     = 2 * time.Second
 )
 
 // PlaybackEvent is one finished playback of a track or podcast episode.
@@ -63,6 +73,7 @@ type skipState struct {
 	lastPlay   time.Time      // last poll where cur was playing
 	isPlaying  bool
 	lastPollOK time.Time
+	planned    time.Duration   // wait chosen at lastSeen
 	unsaved    []PlaybackEvent // finished, but the database refused them
 }
 
@@ -100,7 +111,7 @@ func (s *skipState) observe(now time.Time, st *spotify.PlaybackState, pollInterv
 	if item == nil {
 		// Nothing (or an episode/ad) playing: end the current playback after a while.
 		if s.cur != nil && now.Sub(s.lastPlay) > stopTimeout {
-			out = append(out, s.finish("stopped", now, pollInterval))
+			out = append(out, s.finish("stopped", now, pollInterval, nil))
 		}
 		return out
 	}
@@ -129,12 +140,12 @@ func (s *skipState) observe(now time.Time, st *spotify.PlaybackState, pollInterv
 			if gap := now.Sub(s.lastSeen); gap > rest+gapPolls*pollInterval || (!s.isPlaying && gap >= rest) {
 				reason = "interrupted"
 			}
-			out = append(out, s.finish(reason, now, pollInterval))
-		case progress+10_000 < s.cur.ProgressMs && progress < 15_000:
+			out = append(out, s.finish(reason, now, pollInterval, st))
+		case progress+10_000 < s.cur.ProgressMs && progress < s.restartBelow(now, pollInterval):
 			// Same track started again (repeat one or played again).
-			out = append(out, s.finish("restart", now, pollInterval))
+			out = append(out, s.finish("restart", now, pollInterval, st))
 		case !st.IsPlaying && now.Sub(s.lastPlay) > stopTimeout:
-			out = append(out, s.finish("stopped", now, pollInterval))
+			out = append(out, s.finish("stopped", now, pollInterval, nil))
 		}
 	}
 
@@ -172,34 +183,83 @@ func (s *skipState) observe(now time.Time, st *spotify.PlaybackState, pollInterv
 	}
 	s.isPlaying = st.IsPlaying
 	s.lastSeen = now
+	s.planned = playingDelay(time.Duration(progress)*time.Millisecond, time.Duration(item.DurationMs)*time.Millisecond, pollInterval)
 	return out
 }
 
-// finish closes the current playback. When the track changed while playing,
-// it may have run up to one poll interval longer than last seen: half an
-// interval is added as estimate (capped at the duration).
-func (s *skipState) finish(reason string, now time.Time, pollInterval time.Duration) PlaybackEvent {
-	e := *s.cur
-	s.cur = nil
-	progress := e.ProgressMs
+// playingDelay is the wait after seeing a song playing at progress.
+func playingDelay(progress, duration, base time.Duration) time.Duration {
+	if progress < earlyProgress || duration <= 0 {
+		return base
+	}
+	sparse := max(base, min(sparseFactor*base, sparseMax))
+	return min(sparse, max(base, duration-progress+endMargin))
+}
+
+// nextPoll is how long to wait after the answer st.
+func (s *skipState) nextPoll(st *spotify.PlaybackState, base time.Duration) time.Duration {
+	if st != nil && st.IsPlaying {
+		if s.cur != nil && st.Item != nil && st.Item.ID == s.cur.TrackID {
+			return s.planned
+		}
+		return base // an ad, or something not tracked
+	}
+	return max(base, idleInterval)
+}
+
+// restartBelow is the progress (ms) under which a song that fell back was
+// started again: it cannot be further than the time since it was last seen.
+func (s *skipState) restartBelow(now time.Time, base time.Duration) int {
+	since := min(now.Sub(s.lastSeen), max(s.planned, base))
+	return int(max(15*time.Second, since+5*time.Second).Milliseconds())
+}
+
+// playedOn is how long the current song went on after lastSeen, and when it
+// ended. next is the poll that shows the playback after it: its progress says
+// when it began, however long ago the last poll was.
+func (s *skipState) playedOn(now time.Time, base time.Duration, next *spotify.PlaybackState) (time.Duration, time.Time) {
+	gap := now.Sub(s.lastSeen)
+	planned := max(s.planned, base)
+	began := time.Duration(0)
+	if next != nil && next.ProgressMs != nil {
+		began = time.Duration(*next.ProgressMs) * time.Millisecond
+	}
+	if began <= gap {
+		// no longer than the wait, whatever "nothing playing" came in between
+		on := min(gap-began, planned)
+		return on, s.lastSeen.Add(on)
+	}
+	// The next one did not start at its beginning (resumed). When the rest of
+	// the song fitted in a long gap, that is no evidence of a skip.
+	rest := time.Duration(s.cur.DurationMs-s.cur.ProgressMs) * time.Millisecond
+	if gap > base && gap >= rest {
+		return rest, now
+	}
+	return min(gap, planned) / 2, now
+}
+
+// finish closes the current playback. When it was playing and another one
+// follows, it ran on after the last poll: see playedOn.
+func (s *skipState) finish(reason string, now time.Time, pollInterval time.Duration, next *spotify.PlaybackState) PlaybackEvent {
+	progress := s.cur.ProgressMs
 	// "stopped" and "interrupted": only what was seen counts.
 	unseen := reason == "stopped" || reason == "interrupted"
-	if !unseen && s.isPlaying {
-		extra := now.Sub(s.lastSeen)
-		if extra > pollInterval {
-			extra = pollInterval
-		}
-		progress += int(extra.Milliseconds() / 2)
+	ended := now
+	if unseen {
+		ended = s.lastSeen
+	} else if s.isPlaying {
+		on, at := s.playedOn(now, pollInterval, next)
+		progress += int(on.Milliseconds())
+		ended = at
 	}
+	e := *s.cur
+	s.cur = nil
 	if e.DurationMs > 0 && progress > e.DurationMs {
 		progress = e.DurationMs
 	}
 	e.ProgressMs = progress
 	e.EndReason = reason
-	e.EndedAt = s.lastSeen
-	if !unseen {
-		e.EndedAt = now
-	}
+	e.EndedAt = ended
 	remaining := time.Duration(e.DurationMs-progress) * time.Millisecond
 	e.Skipped = reason == "track_change" && e.DurationMs > 0 &&
 		float64(progress) < skipMaxRatio*float64(e.DurationMs) && remaining > skipMinRemaining
@@ -209,8 +269,8 @@ func (s *skipState) finish(reason string, now time.Time, pollInterval time.Durat
 }
 
 // RunSkipTracker polls the player state of all users with the needed scope
-// until ctx ends. Polls every SKIP_POLL_INTERVAL while something plays,
-// otherwise every minute.
+// until ctx ends. While something plays every SKIP_POLL_INTERVAL at the start
+// of a song and further apart later (see playingDelay), otherwise every minute.
 func (t *Tracker) RunSkipTracker(ctx context.Context) {
 	ctx = spotify.Background(ctx)
 	t.log.Info("skip tracker started", "interval", t.cfg.SkipPollInterval)
@@ -333,7 +393,7 @@ func (t *Tracker) pollSkips(ctx context.Context, u *db.User) time.Duration {
 	events := append(s.unsaved, s.observe(now, st, t.cfg.SkipPollInterval)...)
 	s.unsaved = nil
 	s.lastPollOK = now
-	playing := st != nil && st.IsPlaying
+	next := s.nextPoll(st, t.cfg.SkipPollInterval)
 	t.mu.Unlock()
 
 	// Not cut off by a shutdown: the playbacks exist only here. One limit for
@@ -358,10 +418,7 @@ func (t *Tracker) pollSkips(ctx context.Context, u *db.User) time.Duration {
 			time.AfterFunc(wait, func() { t.Kick(u.ID) })
 		}
 	}
-	if playing {
-		return t.cfg.SkipPollInterval
-	}
-	return idleInterval
+	return next
 }
 
 // heardSong reports a finished song that recently-played will list: Spotify
@@ -406,7 +463,7 @@ func (t *Tracker) saveRunning(users []*db.User) {
 		last := s.unsaved
 		s.unsaved = nil
 		if s.cur != nil {
-			last = append(last, s.finish("interrupted", time.Now(), 0))
+			last = append(last, s.finish("interrupted", time.Now(), 0, nil))
 		}
 		for _, e := range last {
 			events = append(events, e)
