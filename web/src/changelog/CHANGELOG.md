@@ -31,6 +31,7 @@ Security fixes and fewer requests to Spotify. Updating is recommended.
 - A rejected Spotify request no longer logs you out of the web app.
 - Text the database cannot store is answered with a clear error, and a report with a very long file name can be uploaded.
 
+## v2.0.1 · 2026-12-27
 
 Fixes "Spotify accepts no requests from your app until …" after a few songs: the app's own jobs used up the daily request quota of Spotify.
 
