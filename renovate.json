@@ -9,7 +9,6 @@
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "labels": ["security"],
-    "automerge": false,
     "minimumReleaseAge": null
   },
   "lockFileMaintenance": {
