@@ -25,12 +25,20 @@ Intervals are written like `30s`, `2m` or `6h`.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `POLL_INTERVAL` | `120s` | How often recently played songs are fetched. |
+| `POLL_INTERVAL` | `10m` | How often recently played songs are fetched. With the skip tracker on they are also fetched shortly after a song ends (at most every 4 minutes). Spotify limits these requests per day: reading every 2 minutes used up the quota. With several accounts both pauses are multiplied by their number, because the quota is shared. |
 | `SKIP_TRACKER` | `true` | Watches the player to detect skips. Each account can also turn it off under **Settings → Statistics**. |
-| `SKIP_POLL_INTERVAL` | `10s` | How often the player is checked while you listen. Raise it (for example to `30s`) if Spotify reports that the request quota is used up; the quota counts per developer account. |
-| `NEW_RELEASES` | `true` | Looks up releases of followed artists, slowly and each artist once a day. Each account can also turn it off under **Settings → Statistics**. |
+| `SKIP_POLL_INTERVAL` | `10s` | How often the player is checked while you listen. Spotify limits requests per developer account, across all its apps. |
+| `NEW_RELEASES` | `true` | Looks up releases of followed artists, slowly: up to 30 artists a day, so with more of them a round takes several days. Each account can also turn it off under **Settings → Statistics**. |
 | `PLAYLIST_BACKUP_INTERVAL` | `6h` | How often playlists and Liked Songs are backed up. |
 | `GENRE_LOOKUP` | `off` | `musicbrainz` asks musicbrainz.org for the genres of artists Spotify gives none for. Only the Spotify addresses of those artists are sent. MusicBrainz genre data is licensed [CC BY-NC-SA 3.0](https://musicbrainz.org/doc/MusicBrainz_Database). |
+
+### Spotify request limits
+
+Spotify gives an app in Development Mode a daily quota per group of requests, shared by all apps of the developer account, and publishes no numbers. So that it is not used up, everything the app does on its own (and every MCP call) has a budget per group over 24 hours and is spaced out; when a budget is spent, that job waits. Clicks in the web app and play, pause and skip commands are never held back. The player state has a budget per account. The counters and any pause Spotify demands are kept in the database across restarts.
+
+Large imports are slow because of this: they use at most half of a budget, 200 lookups a day shared by songs, albums and artists (some 65 to 100 new songs), and wait for the rest. Until it ends, that account cannot start another import. A restart marks a running import as failed; **retry** takes it up from the same place.
+
+The limits are chosen with a margin, but Spotify can change them, and other apps on your developer account use the same quota.
 
 ## Notifications
 
