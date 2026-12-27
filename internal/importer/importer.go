@@ -659,11 +659,40 @@ func (s *Service) process(ctx context.Context, userID, stateID, typ string, file
 }
 
 func (s *Service) fetchTrack(ctx context.Context, userID, id string) (*spotify.Track, error) {
+	if tr, err := s.knownTrack(ctx, id); tr != nil || err != nil {
+		return tr, err
+	}
 	tr, err := patient(ctx, func() (*spotify.Track, error) { return s.spotify.GetTrack(ctx, userID, id) })
 	if spotify.IsStatus(err, 404) || spotify.IsStatus(err, 400) {
 		return nil, nil
 	}
 	return tr, err
+}
+
+// knownTrack is a track of the catalogue with what a play needs, without a
+// request. nil when it, its album or an artist is missing or a placeholder.
+func (s *Service) knownTrack(ctx context.Context, id string) (*spotify.Track, error) {
+	var album string
+	var artists []string
+	var duration int
+	err := s.pool.QueryRow(ctx, `SELECT t.album_id, t.artist_ids, t.duration_ms FROM tracks t
+		WHERE t.id = $1 AND t.duration_ms > 0 AND cardinality(t.artist_ids) > 0
+			AND EXISTS (SELECT 1 FROM albums WHERE id = t.album_id)
+			AND NOT EXISTS (SELECT 1 FROM unnest(t.artist_ids) AS x(id)
+				WHERE NOT EXISTS (SELECT 1 FROM artists a WHERE a.id = x.id))
+			AND NOT EXISTS (SELECT 1 FROM catalog_pending p WHERE (p.kind = 'albums' AND p.id = t.album_id)
+				OR (p.kind = 'artists' AND p.id = ANY(t.artist_ids)))`, id).Scan(&album, &artists, &duration)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	tr := &spotify.Track{ID: id, DurationMs: duration, Album: spotify.SimpleAlbum{ID: album}}
+	for _, a := range artists {
+		tr.Artists = append(tr.Artists, spotify.SimpleArtist{ID: a})
+	}
+	return tr, nil
 }
 
 // patient repeats a lookup after a pause, of Spotify or of the request budget:
