@@ -26,7 +26,7 @@ const (
 	// Paused or nothing playing for this long ends the current playback.
 	stopTimeout = 30 * time.Minute
 	// Poll less often when nothing plays.
-	idleInterval = 30 * time.Second
+	idleInterval = time.Minute
 )
 
 // PlaybackEvent is one finished playback of a track or podcast episode.
@@ -124,7 +124,9 @@ func (s *skipState) observe(now time.Time, st *spotify.PlaybackState, pollInterv
 			reason := "track_change"
 			// Without news for longer than the rest of the song: it may have
 			// played to the end, so this is no evidence of a skip.
-			if rest := time.Duration(s.cur.DurationMs-s.cur.ProgressMs) * time.Millisecond; now.Sub(s.lastSeen) > rest+gapPolls*pollInterval {
+			// The same after a pause: resumed at once, the rest fits in the gap.
+			rest := time.Duration(s.cur.DurationMs-s.cur.ProgressMs) * time.Millisecond
+			if gap := now.Sub(s.lastSeen); gap > rest+gapPolls*pollInterval || (!s.isPlaying && gap >= rest) {
 				reason = "interrupted"
 			}
 			out = append(out, s.finish(reason, now, pollInterval))
@@ -208,8 +210,9 @@ func (s *skipState) finish(reason string, now time.Time, pollInterval time.Durat
 
 // RunSkipTracker polls the player state of all users with the needed scope
 // until ctx ends. Polls every SKIP_POLL_INTERVAL while something plays,
-// otherwise every 30 s.
+// otherwise every minute.
 func (t *Tracker) RunSkipTracker(ctx context.Context) {
+	ctx = spotify.Background(ctx)
 	t.log.Info("skip tracker started", "interval", t.cfg.SkipPollInterval)
 	var mu sync.Mutex
 	next := map[string]time.Time{}
@@ -350,10 +353,39 @@ func (t *Tracker) pollSkips(ctx context.Context, u *db.User) time.Duration {
 		s.unsaved = s.unsaved[max(0, len(s.unsaved)-maxUnsaved):]
 		t.mu.Unlock()
 	}
+	if heardSong(events) {
+		if wait, ok := t.readIn(u.ID, now); ok {
+			time.AfterFunc(wait, func() { t.Kick(u.ID) })
+		}
+	}
 	if playing {
 		return t.cfg.SkipPollInterval
 	}
 	return idleInterval
+}
+
+// heardSong reports a finished song that recently-played will list: Spotify
+// counts a play from 30 s on.
+func heardSong(events []PlaybackEvent) bool {
+	for _, e := range events {
+		if e.ItemType == "track" && e.ProgressMs >= 30_000 {
+			return true
+		}
+	}
+	return false
+}
+
+// stateTrack is the track of the playback as the player state sent it, nil when
+// it is not complete enough for the catalog.
+func stateTrack(e PlaybackEvent) *spotify.Track {
+	var st struct {
+		Item *spotify.Track `json:"item"`
+	}
+	if json.Unmarshal(e.StateStart, &st) != nil || st.Item == nil || st.Item.ID != e.TrackID ||
+		st.Item.Album.ID == "" || len(st.Item.Artists) == 0 {
+		return nil
+	}
+	return st.Item
 }
 
 // saveRunning stores the running playbacks when the server stops.
@@ -428,7 +460,12 @@ func (t *Tracker) saveEvent(ctx, store context.Context, u *db.User, e PlaybackEv
 	}
 	// Make sure the track exists in the catalog (track pages, joins).
 	if missing, err := db.MissingIDs(ctx, t.pool, "tracks", []string{e.TrackID}); err == nil && len(missing) == 1 {
-		if tr, err := t.spotify.GetTrack(ctx, u.ID, e.TrackID); err == nil {
+		// the player state already holds the track: no request for it
+		tr := stateTrack(e)
+		if tr == nil {
+			tr, _ = t.spotify.GetTrack(ctx, u.ID, e.TrackID)
+		}
+		if tr != nil {
 			_ = EnsureCatalog(ctx, t.pool, t.spotify, u.ID, []spotify.Track{*tr})
 		}
 	}

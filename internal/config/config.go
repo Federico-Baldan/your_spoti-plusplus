@@ -48,7 +48,7 @@ type Config struct {
 
 	MongoURI string // MONGO_URI, only for "app import-mongo"
 
-	PollInterval     time.Duration // POLL_INTERVAL, recently-played, default 120s
+	PollInterval     time.Duration // POLL_INTERVAL, recently-played, default 10m
 	SkipPollInterval time.Duration // SKIP_POLL_INTERVAL, currently-playing, default 10s
 	SkipTracker      bool          // SKIP_TRACKER, default true
 
@@ -93,7 +93,7 @@ func Load() (*Config, error) {
 	c.BaseURL, c.ReportsURL = lowerScheme(c.BaseURL), lowerScheme(c.ReportsURL)
 	var errs []error
 	var err error
-	if c.PollInterval, err = duration("POLL_INTERVAL", 120*time.Second); err != nil {
+	if c.PollInterval, err = duration("POLL_INTERVAL", 10*time.Minute); err != nil {
 		errs = append(errs, err)
 	}
 	if c.SkipPollInterval, err = duration("SKIP_POLL_INTERVAL", 10*time.Second); err != nil {

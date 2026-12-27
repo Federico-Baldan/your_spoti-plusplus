@@ -155,7 +155,8 @@ type Context struct {
 	URI  string `json:"uri"`
 }
 
-// RecentlyPlayed returns all plays after the given time (follows "next").
+// RecentlyPlayed returns all plays after the given time. "next" is followed after
+// a full page only, so that a short page never costs a second request.
 func (c *Client) RecentlyPlayed(ctx context.Context, userID string, after time.Time) ([]PlayHistory, error) {
 	var all []PlayHistory
 	q := url.Values{"limit": {"50"}, "after": {strconv.FormatInt(after.UnixMilli(), 10)}}
@@ -178,7 +179,7 @@ func (c *Client) RecentlyPlayed(ctx context.Context, userID string, after time.T
 			it.Raw = raw
 			all = append(all, it)
 		}
-		if res.Next == nil || *res.Next == "" || len(res.Items) == 0 || res.Cursors == nil || res.Cursors.After == "" {
+		if res.Next == nil || *res.Next == "" || len(res.Items) < 50 || res.Cursors == nil || res.Cursors.After == "" {
 			break
 		}
 		q = url.Values{"limit": {"50"}, "after": {res.Cursors.After}}

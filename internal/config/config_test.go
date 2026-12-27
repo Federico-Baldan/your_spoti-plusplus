@@ -3,6 +3,7 @@ package config
 import (
 	"strings"
 	"testing"
+	"time"
 )
 
 // REPORTS_URL is an origin: kept without the trailing slash, never with a path.
@@ -51,5 +52,14 @@ func TestTimeZone(t *testing.T) {
 	t.Setenv("TZ", "Mars/Olympus")
 	if _, err := Load(); err == nil || !strings.Contains(err.Error(), "TZ: ") {
 		t.Errorf("an unknown zone must be refused by name: %v", err)
+	}
+}
+
+// recently-played has a daily quota: every 2 minutes used it up.
+func TestPollIntervalDefault(t *testing.T) {
+	t.Setenv("POLL_INTERVAL", "")
+	c, err := Load()
+	if err != nil || c.PollInterval != 10*time.Minute {
+		t.Errorf("POLL_INTERVAL default: %v, %v", c.PollInterval, err)
 	}
 }
