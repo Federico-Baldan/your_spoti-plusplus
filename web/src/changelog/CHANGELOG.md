@@ -2,7 +2,35 @@
 
 Newest version first. your_spoti++ ([GitHub](https://github.com/Federico-Baldan/your_spoti-plusplus/releases)) is derived from [YourSpotify-extended](https://github.com/niclas3332/YourSpotify-extended) by niclas3332, whose releases up to 1.3.0 are listed [there](https://github.com/niclas3332/YourSpotify-extended/releases).
 
-## v2.0.1 · 2026-12-27
+## v2.0.2 · 2026-12-27
+
+Security fixes and fewer requests to Spotify. Updating is recommended.
+
+### Security
+
+- The PostgreSQL driver is updated for its security fixes (pgx 5.14.1).
+- Logging in again ends the session the browser had before.
+- Share links show less about the account.
+- Saving the instance settings twice at once can no longer undo one of the changes.
+- Deleting an account no longer removes songs that other accounts have marked.
+- The MCP consent page lists everything a connected app can do, and the tools that overwrite data are marked as destructive: an assistant may now ask before saving a report or changing a playlist.
+- A download of a report that stalls is ended.
+- Stronger protection against formulas in CSV exports.
+
+### Fixed
+
+- Two accounts importing at the same time could crash the server.
+- A short rate limit of Spotify now holds back the other requests too.
+- An answer of Spotify that was cut off could be read as an empty list, and the playlist backup then took every playlist for deleted.
+- An import takes songs the app already knows from its own catalogue, and the same song, artist or search is no longer asked twice.
+- A backup stopped by Spotify's request limit is no longer shown as failed.
+- A waiting import says until when. Playing a song and opening the playlist list answer with the limit after 15 seconds at most, instead of waiting for minutes.
+- Playlist names looked up for a page, and the followed artists, stay within the daily budget. A used up budget no longer holds back new releases of the artists already known.
+- Backups started with an API key stay within the daily budget.
+- A new login is no longer lost when an older one is refused by Spotify at the same moment.
+- A rejected Spotify request no longer logs you out of the web app.
+- Text the database cannot store is answered with a clear error, and a report with a very long file name can be uploaded.
+
 
 Fixes "Spotify accepts no requests from your app until …" after a few songs: the app's own jobs used up the daily request quota of Spotify.
 
