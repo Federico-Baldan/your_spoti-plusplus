@@ -145,6 +145,9 @@ func (rt *Router) authorize(w http.ResponseWriter, r *http.Request, access Acces
 }
 
 func (rt *Router) sendError(w http.ResponseWriter, r *http.Request, err error) {
+	if unstorableText(err) {
+		err = BadRequest("the request holds characters that cannot be stored")
+	}
 	var apiErr *Error
 	if errors.As(err, &apiErr) {
 		WriteJSON(w, apiErr.Status, apiErr)
