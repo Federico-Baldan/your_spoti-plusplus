@@ -416,7 +416,11 @@ func (c *Client) do(ctx context.Context, userID, method, path string, query url.
 		// Before the pauses are checked: one may start while a job waits.
 		if priorityOf(ctx) != interactive {
 			if err := c.pace.Wait(ctx); err != nil {
-				return err
+				if ctx.Err() != nil {
+					return ctx.Err()
+				}
+				// the turn would come after the caller's deadline
+				return fmt.Errorf("spotify %s: %w", endpoint, context.DeadlineExceeded)
 			}
 		}
 		// A short pause another request ran into is waited out, when there is

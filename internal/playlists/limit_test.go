@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"strings"
 	"testing"
+	"time"
 )
 
 // A backup stopped by Spotify's request limit is not a failed one, and after
@@ -52,5 +53,25 @@ func TestBackupStoppedByTheLimitIsNotFailed(t *testing.T) {
 	s.runUser(ctx, u)
 	if o, err = s.List(ctx, u); err != nil || o.Limited || o.Failed {
 		t.Errorf("after a good run: %+v %v", o, err)
+	}
+}
+
+// Names looked up while a page loads are the app's own errand, not a click:
+// they are paced and count against the budget like the jobs' requests.
+func TestContextNamesOfAPageAreNotAClick(t *testing.T) {
+	s, f, u := setup(t)
+	for i := range 5 {
+		if _, err := s.pool.Exec(ctx, `INSERT INTO playback_events (user_id, track_id, started_at, ended_at, progress_ms, duration_ms, skipped, end_reason, context_uri)
+			VALUES ($1, 't', now() - $2 * interval '1 minute', now(), 1, 2, false, 'x', 'spotify:playlist:p' || $2::text)`, u.ID, i); err != nil {
+			t.Fatal(err)
+		}
+	}
+	s.sp.SetPace(time.Hour, 2)
+	start := time.Now()
+	s.ResolveQuick(ctx, u)
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if len(f.calls) != 2 || time.Since(start) > 4*time.Second {
+		t.Errorf("%d requests after %v: %v", len(f.calls), time.Since(start), f.calls)
 	}
 }

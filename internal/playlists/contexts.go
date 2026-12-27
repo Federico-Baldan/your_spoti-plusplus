@@ -156,11 +156,14 @@ func (s *Service) sourceURIs(ctx context.Context, u *db.User, id string) ([]stri
 }
 
 // ResolveQuick resolves context names with a time limit of 5 s (before a
-// page that shows them).
+// page that shows them). Nobody clicked for these lookups: they are paced and
+// stop at the daily budget like a job's.
 func (s *Service) ResolveQuick(ctx context.Context, u *db.User) {
-	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	ctx, cancel := context.WithTimeout(spotify.Background(ctx), 5*time.Second)
 	defer cancel()
-	if err := s.ResolveContextNames(ctx, u, 10); err != nil && ctx.Err() == nil {
+	err := s.ResolveContextNames(ctx, u, 10)
+	// no room for them now: the backup cycle resolves the rest
+	if err != nil && ctx.Err() == nil && !errors.Is(err, context.DeadlineExceeded) && !spotify.IsStatus(err, http.StatusTooManyRequests) {
 		s.log.Warn("resolve context names", "user", u.Username, "err", err)
 	}
 }
