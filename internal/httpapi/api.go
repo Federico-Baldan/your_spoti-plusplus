@@ -43,6 +43,7 @@ type API struct {
 	notifyTests testLimit
 	lookupOnce  sync.Once
 	lookupLimit *ratelimit.Keyed // on-demand catalog lookups per account
+	loading     sync.Map         // lookups under way → chan closed at their end
 }
 
 // Register adds all REST routes to the router.

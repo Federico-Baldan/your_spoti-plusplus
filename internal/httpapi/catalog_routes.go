@@ -3,6 +3,7 @@ package httpapi
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"strings"
 	"time"
@@ -94,11 +95,33 @@ func (a *API) ensureItem(ctx context.Context, who *auth.Identity, kind stats.Ite
 	if ok, err := a.Stats.Exists(ctx, kind, id); err != nil || ok {
 		return err
 	}
+	// A page asks for statistics and rank at once: the second request waits
+	// for the lookup of the first.
+	userID := who.User.ID
+	key := fmt.Sprint(userID, " ", kind, " ", id)
+	done := make(chan struct{})
+	if other, busy := a.loading.LoadOrStore(key, done); busy {
+		select {
+		case <-other.(chan struct{}):
+		case <-ctx.Done():
+		}
+		return nil
+	}
+	defer func() {
+		a.loading.Delete(key)
+		close(done)
+	}()
+	// the waiting request needs the answer also when this one goes away
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 30*time.Second)
+	defer cancel()
+	// an earlier lookup may have ended since the check above
+	if ok, err := a.Stats.Exists(ctx, kind, id); err != nil || ok {
+		return err
+	}
 	if !a.lookups().Allow(who.User.ID) {
 		return nil // over the budget: not found for now
 	}
 	var err error
-	userID := who.User.ID
 	if kind == stats.KindTrack {
 		var t *spotify.Track
 		if t, err = a.Spotify.GetTrack(ctx, userID, id); err == nil && t.ID != "" {

@@ -1,10 +1,17 @@
 package httpapi
 
 import (
+	"context"
 	"io"
 	"net/http"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"testing"
+	"time"
+
+	"github.com/Federico-Baldan/your_spoti-plusplus/internal/auth"
+	"github.com/Federico-Baldan/your_spoti-plusplus/internal/stats"
 )
 
 // A click refused for Spotify's request limit is named as such, with the wait,
@@ -22,5 +29,38 @@ func TestSpotifyLimitIsNamed(t *testing.T) {
 		if status != 429 || got["code"] != "SPOTIFY_LIMIT" || wait < 3500 || wait > 3600 {
 			t.Errorf("%s: %d %v", body, status, got)
 		}
+	}
+}
+
+// The song page asks for statistics and rank at once: an unknown song is
+// looked up once, not twice.
+func TestUnknownSongIsLookedUpOnce(t *testing.T) {
+	var lookups atomic.Int32
+	e := newMeServer(t, func(w http.ResponseWriter, r *http.Request) {
+		switch {
+		case strings.HasPrefix(r.URL.Path, "/v1/tracks/"):
+			lookups.Add(1)
+			time.Sleep(200 * time.Millisecond)
+			io.WriteString(w, `{"id":"t1","name":"One","duration_ms":1000}`)
+		default:
+			w.WriteHeader(404)
+		}
+	})
+	e.api.Stats = stats.New(e.api.Pool, "Europe/Paris")
+	who := &auth.Identity{User: e.user}
+	var wg sync.WaitGroup
+	for range 2 {
+		wg.Go(func() {
+			if err := e.api.ensureItem(context.Background(), who, stats.KindTrack, "t1"); err != nil {
+				t.Error(err)
+			}
+			if ok, err := e.api.Stats.Exists(context.Background(), stats.KindTrack, "t1"); !ok {
+				t.Error("returned before the song was stored", err)
+			}
+		})
+	}
+	wg.Wait()
+	if n := lookups.Load(); n != 1 {
+		t.Errorf("%d lookups", n)
 	}
 }
