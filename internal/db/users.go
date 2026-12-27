@@ -254,6 +254,16 @@ func GetGlobalPreferences(ctx context.Context, q Querier) (GlobalPreferences, er
 	return p, err
 }
 
+// MergeGlobalPreferences changes only the given settings, in one statement, so
+// that an overlapping change of the other one is kept, and returns the result.
+func MergeGlobalPreferences(ctx context.Context, q Querier, allowRegistrations, allowAffinity *bool) (GlobalPreferences, error) {
+	var p GlobalPreferences
+	err := q.QueryRow(ctx, `UPDATE global_preferences SET allow_registrations = coalesce($1, allow_registrations),
+		allow_affinity = coalesce($2, allow_affinity) WHERE id = 1 RETURNING allow_registrations, allow_affinity`,
+		allowRegistrations, allowAffinity).Scan(&p.AllowRegistrations, &p.AllowAffinity)
+	return p, err
+}
+
 // SaveGlobalPreferences stores the instance-wide settings.
 func SaveGlobalPreferences(ctx context.Context, q Querier, p GlobalPreferences) error {
 	_, err := q.Exec(ctx, `UPDATE global_preferences SET allow_registrations = $1, allow_affinity = $2 WHERE id = 1`,

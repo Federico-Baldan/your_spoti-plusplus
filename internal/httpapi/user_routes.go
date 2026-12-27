@@ -426,17 +426,8 @@ func (a *API) saveGlobalPreferences(w http.ResponseWriter, r *http.Request) erro
 	if err := DecodeJSON(r, &body); err != nil {
 		return err
 	}
-	p, err := db.GetGlobalPreferences(r.Context(), a.Pool)
+	p, err := db.MergeGlobalPreferences(r.Context(), a.Pool, body.AllowRegistrations, body.AllowAffinity)
 	if err != nil {
-		return err
-	}
-	if body.AllowRegistrations != nil {
-		p.AllowRegistrations = *body.AllowRegistrations
-	}
-	if body.AllowAffinity != nil {
-		p.AllowAffinity = *body.AllowAffinity
-	}
-	if err := db.SaveGlobalPreferences(r.Context(), a.Pool, p); err != nil {
 		return err
 	}
 	return OK(w, p)
