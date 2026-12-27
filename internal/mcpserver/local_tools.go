@@ -53,6 +53,10 @@ func (t *tools) resolveLocalTrack(ctx context.Context, c *caller, raw string) (s
 	if !idRe.MatchString(id) {
 		return "", userErrorf("track: Spotify track id, URI or URL expected")
 	}
+	// a track of the catalogue needs no request
+	if missing, err := db.MissingIDs(ctx, t.d.Pool, "tracks", []string{id}); err == nil && len(missing) == 0 {
+		return id, nil
+	}
 	if t.d.Spotify != nil {
 		tr, err := t.d.Spotify.GetTrack(ctx, c.user.ID, id)
 		if err == nil && tr.ID != "" {
