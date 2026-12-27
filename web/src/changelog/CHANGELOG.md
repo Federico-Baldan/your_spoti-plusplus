@@ -22,6 +22,7 @@ Fixes "Spotify accepts no requests from your app until …" after a few songs: t
 ### Upgrading
 
 - If you set `POLL_INTERVAL` yourself, remove it or keep it at `10m` or more.
+- The image tags `edge` and `<commit>` are no longer published: use `latest` or a version number. `latest` now also gets the updates merged between releases.
 
 ## v2.0.0 · 2026-12-24
 
