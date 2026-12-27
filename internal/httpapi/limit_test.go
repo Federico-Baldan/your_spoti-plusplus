@@ -64,3 +64,32 @@ func TestUnknownSongIsLookedUpOnce(t *testing.T) {
 		t.Errorf("%d lookups", n)
 	}
 }
+
+// A click is answered at once when Spotify asks for a long wait: a spinner for
+// minutes, then music long after the click, would be worse than the message.
+func TestClickDoesNotWaitOutALongPause(t *testing.T) {
+	e := newMeServer(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Retry-After", "60")
+		w.WriteHeader(429)
+		io.WriteString(w, `{"error":{"status":429,"message":"Too many requests"}}`)
+	})
+	e.api.Router.Handle("POST /api/spotify/play", Logged, e.api.play)
+	e.api.Router.Handle("GET /api/spotify/playlists", Logged, e.api.playlists)
+	client := &http.Client{Timeout: 3 * time.Second}
+	for _, c := range []struct{ method, path, body string }{
+		{http.MethodPost, "/api/spotify/play", `{"id":"a","type":"album"}`},
+		{http.MethodGet, "/api/spotify/playlists", ""},
+	} {
+		req, _ := http.NewRequest(c.method, e.srv.URL+c.path, strings.NewReader(c.body))
+		req.AddCookie(&http.Cookie{Name: auth.SessionCookie, Value: "tok"})
+		resp, err := client.Do(req)
+		if err != nil {
+			t.Fatalf("%s: %v", c.path, err)
+		}
+		b, _ := io.ReadAll(resp.Body)
+		resp.Body.Close()
+		if resp.StatusCode != 429 || !strings.Contains(string(b), "SPOTIFY_LIMIT") {
+			t.Errorf("%s: %d %s", c.path, resp.StatusCode, b)
+		}
+	}
+}

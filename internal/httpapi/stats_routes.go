@@ -192,6 +192,11 @@ func (a *API) collaborative(w http.ResponseWriter, r *http.Request, kind stats.I
 	return sendRaw(w)(a.Stats.Collaborative(r.Context(), kind, users, start, end, mode, 50))
 }
 
+// clickWait is how long a click may take, Spotify's pauses included: a longer
+// one is answered with the limit, not with music minutes later. Writes of many
+// steps have no such limit, they must not stop halfway.
+const clickWait = 15 * time.Second
+
 func (a *API) play(w http.ResponseWriter, r *http.Request) error {
 	var body struct {
 		ID   string `json:"id"`
@@ -203,7 +208,9 @@ func (a *API) play(w http.ResponseWriter, r *http.Request) error {
 	if body.ID == "" {
 		return BadRequest("id is required")
 	}
-	ctx, uid := r.Context(), Me(r).User.ID
+	ctx, cancel := context.WithTimeout(r.Context(), clickWait)
+	defer cancel()
+	uid := Me(r).User.ID
 	var opts spotify.PlayOptions
 	switch body.Type {
 	case "artist":
@@ -257,7 +264,9 @@ func (a *API) play(w http.ResponseWriter, r *http.Request) error {
 
 func (a *API) playlists(w http.ResponseWriter, r *http.Request) error {
 	u := Me(r).User
-	all, err := a.Spotify.MyPlaylists(r.Context(), u.ID)
+	ctx, cancel := context.WithTimeout(r.Context(), clickWait)
+	defer cancel()
+	all, err := a.Spotify.MyPlaylists(ctx, u.ID)
 	if err != nil {
 		return spotifyError(err)
 	}
