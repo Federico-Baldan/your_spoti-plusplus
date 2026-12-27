@@ -111,3 +111,32 @@ func TestSkipStateNextPoll(t *testing.T) {
 		}
 	})
 }
+
+// A song that had time to run out since the last answer is no skip, however
+// short the planned wait was: a request failed, or Spotify answered "nothing
+// playing" once.
+func TestSkipStateLatePollSongRanOut(t *testing.T) {
+	const base = 10 * time.Second
+	t0 := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
+	b := state("b", 200_000, 25_000, true)
+	for name, c := range map[string]struct {
+		polls map[time.Duration]*spotify.PlaybackState
+		next  time.Duration
+	}{
+		"a failed request": {map[time.Duration]*spotify.PlaybackState{
+			0: state("a", 250_000, 155_000, true), 30 * time.Second: state("a", 250_000, 185_000, true)}, 120 * time.Second},
+		"one empty answer": {map[time.Duration]*spotify.PlaybackState{
+			0: state("a", 250_000, 185_000, true), 30 * time.Second: nil}, 90 * time.Second},
+	} {
+		t.Run(name, func(t *testing.T) {
+			s := &skipState{}
+			for _, at := range []time.Duration{0, 30 * time.Second} {
+				s.observe(t0.Add(at), c.polls[at], base)
+			}
+			ev := s.observe(t0.Add(c.next), b, base)
+			if len(ev) != 1 || ev[0].ProgressMs != 250_000 || ev[0].Skipped {
+				t.Fatalf("%+v", ev)
+			}
+		})
+	}
+}

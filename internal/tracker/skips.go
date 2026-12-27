@@ -224,14 +224,20 @@ func (s *skipState) playedOn(now time.Time, base time.Duration, next *spotify.Pl
 	if next != nil && next.ProgressMs != nil {
 		began = time.Duration(*next.ProgressMs) * time.Millisecond
 	}
+	rest := time.Duration(s.cur.DurationMs-s.cur.ProgressMs) * time.Millisecond
 	if began <= gap {
-		// no longer than the wait, whatever "nothing playing" came in between
-		on := min(gap-began, planned)
+		on := gap - began
+		if on >= rest-skipMinRemaining {
+			// time enough to run out, even if this poll came late
+			on = max(0, min(on, rest))
+		} else {
+			// no longer than the wait, whatever "nothing playing" came in between
+			on = min(on, planned)
+		}
 		return on, s.lastSeen.Add(on)
 	}
 	// The next one did not start at its beginning (resumed). When the rest of
 	// the song fitted in a long gap, that is no evidence of a skip.
-	rest := time.Duration(s.cur.DurationMs-s.cur.ProgressMs) * time.Millisecond
 	if gap > base && gap >= rest {
 		return rest, now
 	}
