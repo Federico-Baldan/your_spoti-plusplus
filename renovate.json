@@ -74,6 +74,12 @@
   ],
   "packageRules": [
     {
+      "description": "npm 11 in \"constraints\" on purpose: npm 12 fails lock file maintenance (EALLOWREMOTE, npm/cli#9800). Raise by hand",
+      "matchManagers": ["renovate-config"],
+      "matchDepNames": ["npm"],
+      "allowedVersions": "<12"
+    },
+    {
       "description": "The Go and Node.js ARGs of the Dockerfile are handled by the custom managers above, not twice",
       "matchManagers": ["dockerfile"],
       "matchDepNames": ["golang", "node"],
