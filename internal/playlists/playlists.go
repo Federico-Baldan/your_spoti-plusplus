@@ -719,12 +719,13 @@ func (s *Service) record(ctx context.Context, userID string, err error) {
 }
 
 // StartUser starts a backup of the user in the background. Returns false
-// when one is already running.
-func (s *Service) StartUser(u *db.User) bool {
+// when one is already running. The backup outlives ctx and keeps its values,
+// among them the priority of its Spotify requests (spotify.Background).
+func (s *Service) StartUser(ctx context.Context, u *db.User) bool {
 	if !s.lock(u.ID) {
 		return false
 	}
-	go s.runUser(context.Background(), u)
+	go s.runUser(context.WithoutCancel(ctx), u)
 	return true
 }
 

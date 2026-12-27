@@ -6,6 +6,7 @@ import (
 
 	"github.com/Federico-Baldan/your_spoti-plusplus/internal/auth"
 	"github.com/Federico-Baldan/your_spoti-plusplus/internal/db"
+	"github.com/Federico-Baldan/your_spoti-plusplus/internal/spotify"
 )
 
 // registerExt adds the API key management (settings page) and the read API
@@ -18,7 +19,7 @@ func (a *API) registerExt() {
 
 	rt.Handle("GET /api/ext/v1/playlists", APIKey, a.extPlaylists)
 	rt.Handle("GET /api/ext/v1/playlists/{playlistId}", APIKey, a.extPlaylist)
-	rt.Handle("POST /api/ext/v1/backups/run", APIKey, a.backupRun)
+	rt.Handle("POST /api/ext/v1/backups/run", APIKey, a.extBackupRun)
 }
 
 func (a *API) apiKeyList(w http.ResponseWriter, r *http.Request) error {
@@ -62,6 +63,12 @@ func (a *API) apiKeyRevoke(w http.ResponseWriter, r *http.Request) error {
 		return NotFound("API key not found")
 	}
 	return NoContent(w)
+}
+
+// extBackupRun starts a backup for a program. Unlike a click in the web app it
+// is a job like the app's own and keeps to the daily request budget.
+func (a *API) extBackupRun(w http.ResponseWriter, r *http.Request) error {
+	return a.startBackup(spotify.Background(r.Context()), w, r)
 }
 
 func (a *API) extPlaylists(w http.ResponseWriter, r *http.Request) error {

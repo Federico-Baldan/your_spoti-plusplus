@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"context"
 	"encoding/csv"
 	"errors"
 	"fmt"
@@ -82,12 +83,17 @@ func (a *API) backupList(w http.ResponseWriter, r *http.Request) error {
 }
 
 func (a *API) backupRun(w http.ResponseWriter, r *http.Request) error {
+	return a.startBackup(r.Context(), w, r)
+}
+
+// startBackup starts the backup with the Spotify priority of ctx.
+func (a *API) startBackup(ctx context.Context, w http.ResponseWriter, r *http.Request) error {
 	u := Me(r).User
 	if err := playlistsError(a.Playlists.CheckRead(u)); err != nil {
 		return err
 	}
 	code := "BACKUP_STARTED"
-	if !a.Playlists.StartUser(u) {
+	if !a.Playlists.StartUser(ctx, u) {
 		code = "BACKUP_RUNNING"
 	}
 	WriteJSON(w, http.StatusAccepted, map[string]string{"code": code})

@@ -81,6 +81,7 @@ Tracks of the newest version. `404 NOT_FOUND` when there is no stored version.
 ### `POST /api/ext/v1/backups/run`
 
 Starts a backup of all your playlists in the background. Answer `202 {"code": "BACKUP_STARTED"}`, or `{"code": "BACKUP_RUNNING"}` when one is already running. Afterwards poll `GET /api/ext/v1/playlists` until `lastCheckedAt` is newer. `400 SPOTIFY_RELOGIN` or `400 MISSING_SCOPES`: log in to the app with Spotify again.
+A backup started with a key keeps to the app's daily [Spotify request budget](configuration.md#spotify-request-limits), like the scheduled ones: when the budget is spent, it fails and the next one tries again.
 
 ## Example
 
