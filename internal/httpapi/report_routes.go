@@ -212,6 +212,10 @@ func (a *API) reportUpload(w http.ResponseWriter, r *http.Request) error {
 	return OK(w, wr)
 }
 
+// reportWriteWindow is how long a visitor has to take one file of a report:
+// the file is held in memory until then (15 MB at most, 50 KB/s is enough).
+const reportWriteWindow = 5 * time.Minute
+
 // reportContent serves a file of a report for a valid view token, sandboxed.
 func (a *API) reportContent(w http.ResponseWriter, r *http.Request) error {
 	// With REPORTS_URL the content never runs on the origin of the app.
@@ -258,6 +262,12 @@ func (a *API) reportContent(w http.ResponseWriter, r *http.Request) error {
 	h.Set("Cache-Control", "private, no-cache")
 	sum := sha256.Sum256(f.Data)
 	h.Set("ETag", `"`+hex.EncodeToString(sum[:16])+`"`)
+	window := a.Router.WriteTimeout
+	if window == 0 {
+		window = reportWriteWindow
+	}
+	// fails only for writers without a connection (tests with a recorder)
+	_ = http.NewResponseController(w).SetWriteDeadline(time.Now().Add(window))
 	http.ServeContent(w, r, p, mod, bytes.NewReader(f.Data))
 	return nil
 }
