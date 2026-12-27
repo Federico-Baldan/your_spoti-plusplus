@@ -145,7 +145,8 @@ func spotifyError(err error) error {
 			code = "SPOTIFY_ERROR"
 		}
 		status := se.Status
-		if status < 400 || status >= 500 {
+		// 401 means "no session here" to the web app.
+		if status < 400 || status >= 500 || status == http.StatusUnauthorized {
 			status = http.StatusBadGateway
 		}
 		return &Error{Status: status, Code: code, Message: se.Message}
