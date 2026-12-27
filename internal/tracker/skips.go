@@ -41,6 +41,11 @@ const (
 	maxCrossfade = 12 * time.Second
 	// The shortest wait, when the end of a song is near.
 	minWait = 3 * time.Second
+
+	// Spotify sometimes reports a position that does not move while the song
+	// plays: two readings at least frozenApart apart, less than frozenStep on.
+	frozenApart = 2500 * time.Millisecond
+	frozenStep  = time.Second
 )
 
 // PlaybackEvent is one finished playback of a track or podcast episode.
@@ -78,6 +83,8 @@ type skipState struct {
 	isPlaying  bool
 	lastPollOK time.Time
 	planned    time.Duration   // wait chosen at lastSeen
+	read       *int            // position of cur at the last poll that had one
+	frozen     bool            // that position did not move although playing
 	unsaved    []PlaybackEvent // finished, but the database refused them
 }
 
@@ -133,6 +140,14 @@ func (s *skipState) observe(now time.Time, st *spotify.PlaybackState, pollInterv
 		contextURI, contextType = st.Context.URI, st.Context.Type
 	}
 
+	// Without a position, this poll says nothing about whether it moves.
+	same := s.cur != nil && s.cur.TrackID == item.ID
+	frozen := same && s.frozen
+	if st.ProgressMs != nil {
+		frozen = same && s.read != nil && s.isPlaying && st.IsPlaying && now.Sub(s.lastSeen) >= frozenApart &&
+			time.Duration(progress-*s.read).Abs()*time.Millisecond < frozenStep
+	}
+
 	if s.cur != nil {
 		switch {
 		case s.cur.TrackID != item.ID:
@@ -144,8 +159,11 @@ func (s *skipState) observe(now time.Time, st *spotify.PlaybackState, pollInterv
 			if gap := now.Sub(s.lastSeen); gap > rest+gapPolls*pollInterval || (!s.isPlaying && gap >= rest) {
 				reason = "interrupted"
 			}
+			if s.frozen {
+				reason = "interrupted" // how far it got is unknown
+			}
 			out = append(out, s.finish(reason, now, pollInterval, st))
-		case progress+10_000 < s.cur.ProgressMs && progress < s.restartBelow(now, pollInterval):
+		case st.ProgressMs != nil && progress+10_000 < s.cur.ProgressMs && progress < s.restartBelow(now, pollInterval):
 			// Same track started again (repeat one or played again).
 			out = append(out, s.finish("restart", now, pollInterval, st))
 		case !st.IsPlaying && now.Sub(s.lastPlay) > stopTimeout:
@@ -187,24 +205,35 @@ func (s *skipState) observe(now time.Time, st *spotify.PlaybackState, pollInterv
 	}
 	s.isPlaying = st.IsPlaying
 	s.lastSeen = now
-	s.planned = playingDelay(time.Duration(progress)*time.Millisecond, time.Duration(item.DurationMs)*time.Millisecond, pollInterval)
+	if st.ProgressMs != nil {
+		s.read = st.ProgressMs
+	}
+	s.frozen = frozen
+	// a position to go by is missing: no reason to poll often
+	s.planned = playingDelay(time.Duration(progress)*time.Millisecond, time.Duration(item.DurationMs)*time.Millisecond,
+		pollInterval, frozen || st.ProgressMs == nil)
 	return out
 }
 
 // playingDelay is the wait after seeing a song playing at progress. Late in a
 // song it looks once before the next one can start (crossfade) and again right
-// after the end. A SKIP_POLL_INTERVAL above sparseMax is kept as it is.
-func playingDelay(progress, duration, base time.Duration) time.Duration {
+// after the end. A SKIP_POLL_INTERVAL above sparseMax is kept as it is. When
+// the position cannot be trusted (unsure), it stays at the wide spacing.
+func playingDelay(progress, duration, base time.Duration, unsure bool) time.Duration {
+	sparse := max(base, min(sparseFactor*base, sparseMax))
 	// still "playing" long after the end: a state Spotify left behind
 	if duration > 0 && progress > duration+10*time.Second {
 		return max(base, idleInterval)
+	}
+	if unsure {
+		return sparse
 	}
 	if progress < earlyProgress || duration <= 0 || base > sparseMax {
 		return base
 	}
 	rest := duration - progress
 	if rest-maxCrossfade > base {
-		return min(sparseFactor*base, sparseMax, rest-maxCrossfade)
+		return min(sparse, rest-maxCrossfade)
 	}
 	return min(base, max(minWait, rest+endMargin))
 }

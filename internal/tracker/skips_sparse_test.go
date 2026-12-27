@@ -144,3 +144,77 @@ func TestSkipStateLatePollSongRanOut(t *testing.T) {
 		})
 	}
 }
+
+// Spotify sometimes reports a position that does not move while the song plays,
+// or none at all. What was "heard" then means nothing: no skip, no restart.
+func TestSkipStateUnreliablePosition(t *testing.T) {
+	const base = 10 * time.Second
+	t0 := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
+	noPosition := state("a", 200_000, 0, true)
+	noPosition.ProgressMs = nil
+	b := state("b", 180_000, 1_000, true)
+	for name, c := range map[string]struct {
+		second, third *spotify.PlaybackState // 30 s and 60 s after the first
+		first         int                    // position of a in the first poll, ms
+		events        int
+		reason        string
+		skipped       bool
+	}{
+		"frozen at the start":   {state("a", 200_000, 0, true), b, 0, 1, "interrupted", false},
+		"frozen mid-song":       {state("a", 200_000, 50_000, true), b, 50_000, 1, "interrupted", false},
+		"moving again":          {state("a", 200_000, 50_000, true), state("a", 200_000, 80_000, true), 50_000, 0, "", false},
+		"sought back is moving": {state("a", 200_000, 60_000, true), b, 100_000, 1, "track_change", true},
+		"no position once":      {noPosition, state("a", 200_000, 160_000, true), 100_000, 0, "", false},
+	} {
+		t.Run(name, func(t *testing.T) {
+			s := &skipState{}
+			ev := s.observe(t0, state("a", 200_000, c.first, true), base)
+			ev = append(ev, s.observe(t0.Add(30*time.Second), c.second, base)...)
+			ev = append(ev, s.observe(t0.Add(60*time.Second), c.third, base)...)
+			if len(ev) != c.events {
+				t.Fatalf("%+v", ev)
+			}
+			if c.events == 1 && (ev[0].EndReason != c.reason || ev[0].Skipped != c.skipped) {
+				t.Errorf("%s, skipped %v; want %s, %v", ev[0].EndReason, ev[0].Skipped, c.reason, c.skipped)
+			}
+		})
+	}
+}
+
+// A state Spotify leaves "playing" for a whole day must not use up the daily
+// budget of the player (6000 requests).
+func TestSkipStateStaleDayStaysInBudget(t *testing.T) {
+	const base = 10 * time.Second
+	t0 := time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)
+	frozen := func(ms int) func(time.Duration) *spotify.PlaybackState {
+		return func(time.Duration) *spotify.PlaybackState { return state("a", 200_000, ms, true) }
+	}
+	for name, answer := range map[string]func(time.Duration) *spotify.PlaybackState{
+		"frozen at the start": frozen(0),
+		"frozen mid-song":     frozen(100_000),
+		"frozen near the end": frozen(199_000),
+		"frozen past the end": frozen(205_000),
+		"running past the end": func(at time.Duration) *spotify.PlaybackState {
+			return state("a", 200_000, int(at.Milliseconds()), true)
+		},
+		"without a position": func(time.Duration) *spotify.PlaybackState {
+			st := state("a", 200_000, 0, true)
+			st.ProgressMs = nil
+			return st
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			s := &skipState{}
+			requests := 0
+			for at := time.Duration(0); at < 24*time.Hour; {
+				st := answer(at)
+				s.observe(t0.Add(at), st, base)
+				requests++
+				at += s.nextPoll(st, base)
+			}
+			if requests > 3000 {
+				t.Errorf("%d requests in a day", requests)
+			}
+		})
+	}
+}
