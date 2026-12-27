@@ -240,6 +240,10 @@ func (t *tools) toolError(ctx context.Context, tool string, err error) error {
 		case http.StatusNotFound:
 			return userErrorf("Not found on Spotify (404: %s). Check the id/URI. For playback commands this can also mean that no device is active.", se.Message)
 		case http.StatusTooManyRequests:
+			if se.Budget() {
+				return userErrorf("Not sent: this app's daily budget for these Spotify requests is used up. Do not retry before %s.",
+					time.Now().Add(se.RetryAfter).UTC().Format(time.RFC3339))
+			}
 			if se.RetryAfter > 2*time.Minute {
 				return userErrorf("Spotify request limit reached. Do not retry before %s.",
 					time.Now().Add(se.RetryAfter).UTC().Format(time.RFC3339))
