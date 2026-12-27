@@ -383,12 +383,14 @@ func (a *API) deleteAccount(w http.ResponseWriter, r *http.Request) error {
 	return NoContent(w)
 }
 
-// deleteOrphans removes tracks without plays, albums without tracks and
-// artists without albums and tracks.
+// deleteOrphans removes tracks nobody played or marked, albums without tracks
+// and artists without albums and tracks.
 func deleteOrphans(ctx context.Context, q db.Querier) error {
 	stmts := []string{
 		`DELETE FROM tracks t WHERE NOT EXISTS (SELECT 1 FROM plays p WHERE p.track_id = t.id)
-			AND NOT EXISTS (SELECT 1 FROM playback_events e WHERE e.track_id = t.id)`,
+			AND NOT EXISTS (SELECT 1 FROM playback_events e WHERE e.track_id = t.id)
+			AND NOT EXISTS (SELECT 1 FROM superlikes s WHERE s.track_id = t.id)
+			AND NOT EXISTS (SELECT 1 FROM track_contexts c WHERE c.track_id = t.id)`,
 		`DELETE FROM albums a WHERE NOT EXISTS (SELECT 1 FROM tracks t WHERE t.album_id = a.id)`,
 		`DELETE FROM artists ar WHERE NOT EXISTS (SELECT 1 FROM albums a WHERE ar.id = ANY (a.artist_ids))
 			AND NOT EXISTS (SELECT 1 FROM tracks t WHERE ar.id = ANY (t.artist_ids))`,
