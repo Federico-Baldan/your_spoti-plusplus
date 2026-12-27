@@ -1,6 +1,8 @@
 // Package releases keeps the new releases of the artists each user follows.
 // Spotify has no feed and no batch route, so a worker polls slowly: per step
-// one user's follow list or one artist's albums and singles.
+// one user's follow list or one artist's albums and singles. The artist
+// requests are spaced out over the day (RequestGap): with many followed artists
+// one round takes several days.
 package releases
 
 import (
@@ -19,12 +21,17 @@ import (
 	"github.com/Federico-Baldan/your_spoti-plusplus/internal/spotify"
 )
 
+// RequestGap is the pause per artist request. Development Mode apps get a small,
+// unpublished daily quota for /artists/{id}/albums (about 100 requests were
+// accepted, others report less); this keeps them at 60 a day.
+const RequestGap = 24 * time.Hour / 60
+
 // Scope is the Spotify permission needed to read followed artists.
 const Scope = "user-follow-read"
 
 const (
 	tick       = 30 * time.Second
-	interval   = 24 * time.Hour // follow lists and artists are read this often
+	interval   = 24 * time.Hour // follow lists and artists are read this often at most
 	errorRetry = time.Hour
 	// A route that still answers 429 after the client's retries rests this
 	// long; the item itself waits longer, so that others get their turn.
@@ -53,6 +60,8 @@ type Service struct {
 	Disabled bool
 	// Now is the clock (replaced by tests).
 	Now func() time.Time
+	// Pace is the pause per artist request (RequestGap; replaced by tests).
+	Pace time.Duration
 
 	// end of the pause of the follow list and of the artist route
 	syncAfter, checkAfter time.Time
@@ -60,11 +69,12 @@ type Service struct {
 
 // New creates the service.
 func New(pool *pgxpool.Pool, sp *spotify.Client, log *slog.Logger, defaultTZ string) *Service {
-	return &Service{pool: pool, sp: sp, log: log, tz: defaultTZ, Now: time.Now}
+	return &Service{pool: pool, sp: sp, log: log, tz: defaultTZ, Now: time.Now, Pace: RequestGap}
 }
 
 // Run does one step per tick until ctx ends.
 func (s *Service) Run(ctx context.Context) {
+	ctx = spotify.Background(ctx)
 	t := time.NewTicker(tick)
 	defer t.Stop()
 	for {
@@ -96,6 +106,15 @@ func (s *Service) Step(ctx context.Context) (bool, error) {
 func shortLimit(err error) bool {
 	var se *spotify.Error
 	return errors.As(err, &se) && se.Short()
+}
+
+// heldBack is how long the client's own budget holds a request back, else 0.
+func heldBack(err error) time.Duration {
+	var se *spotify.Error
+	if errors.As(err, &se) && se.Budget() {
+		return se.RetryAfter
+	}
+	return 0
 }
 
 // retryIn is when a failed piece of work is tried again (0 = at once, after
@@ -216,17 +235,27 @@ func (s *Service) checkNext(ctx context.Context) (bool, error) {
 	if err != nil {
 		return false, err
 	}
+	sent := 0
 	for _, userID := range followers {
-		err = s.check(ctx, userID, artist, albumTotal, singleTotal)
+		var n int
+		n, err = s.check(ctx, userID, artist, albumTotal, singleTotal)
+		sent += n
 		// A follower whose login is gone: use the next one's.
 		if !errors.Is(err, spotify.ErrRevoked) && !errors.Is(err, spotify.ErrNoToken) {
 			break
 		}
 	}
+	wait := time.Duration(sent) * s.Pace
+	// The day's budget is used up: rest without a warning on every step.
+	if in := heldBack(err); in > 0 {
+		s.checkAfter = now.Add(max(wait, in, routePause))
+		return false, nil
+	}
+	if shortLimit(err) {
+		wait = max(wait, routePause)
+	}
+	s.checkAfter = now.Add(wait)
 	if err != nil {
-		if shortLimit(err) {
-			s.checkAfter = now.Add(routePause)
-		}
 		if in := retryIn(err); in > 0 {
 			_, dbErr := s.pool.Exec(ctx, `UPDATE release_checks SET next_check_at = $2 WHERE artist_id = $1`, artist, now.Add(in))
 			err = errors.Join(err, dbErr)
@@ -237,8 +266,9 @@ func (s *Service) checkNext(ctx context.Context) (bool, error) {
 }
 
 // check reads the artist's albums and singles. Spotify lists the newest
-// first; further pages are read only while releases seem to be missing.
-func (s *Service) check(ctx context.Context, userID, artist string, albumTotal, singleTotal *int) error {
+// first; further pages are read only while releases seem to be missing. sent
+// counts the requests Spotify got.
+func (s *Service) check(ctx context.Context, userID, artist string, albumTotal, singleTotal *int) (sent int, _ error) {
 	found := map[string][]spotify.SimpleAlbum{}
 	totals := map[string]int{}
 	for _, g := range []struct {
@@ -249,8 +279,11 @@ func (s *Service) check(ctx context.Context, userID, artist string, albumTotal, 
 		unknown := 0
 		for page := range maxAlbumPages {
 			items, total, err := s.sp.ArtistAlbums(ctx, userID, artist, group, page*spotify.ArtistAlbumsPage)
+			if !errors.Is(err, spotify.ErrRevoked) && !errors.Is(err, spotify.ErrNoToken) && heldBack(err) == 0 {
+				sent++
+			}
 			if err != nil {
-				return err
+				return sent, err
 			}
 			totals[group] = total
 			found[group] = append(found[group], items...)
@@ -264,7 +297,7 @@ func (s *Service) check(ctx context.Context, userID, artist string, albumTotal, 
 			var known int
 			if err := s.pool.QueryRow(ctx, `SELECT count(*) FROM artist_releases WHERE artist_id = $1 AND release_id = ANY($2)`,
 				artist, ids).Scan(&known); err != nil {
-				return err
+				return sent, err
 			}
 			unknown += len(items) - known
 			if grown := total - *before; (grown > 0 && unknown >= grown) || (grown <= 0 && known > 0) {
@@ -273,7 +306,7 @@ func (s *Service) check(ctx context.Context, userID, artist string, albumTotal, 
 		}
 	}
 	now := s.Now()
-	return db.InTx(ctx, s.pool, func(tx pgx.Tx) error {
+	return sent, db.InTx(ctx, s.pool, func(tx pgx.Tx) error {
 		for _, group := range []string{"album", "single"} {
 			for _, a := range found[group] {
 				if a.ID == "" {

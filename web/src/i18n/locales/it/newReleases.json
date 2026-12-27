@@ -28,9 +28,9 @@
     "progress_one": "Controllati {{checked}} di {{count}} artista seguito. Gli altri seguiranno un po' alla volta.",
     "progress_many": "Controllati {{checked}} di {{count}} artisti seguiti. Gli altri seguiranno un po' alla volta.",
     "progress_other": "Controllati {{checked}} di {{count}} artisti seguiti. Gli altri seguiranno un po' alla volta.",
-    "done_one": "{{count}} artista seguito, controllato ogni giorno.",
-    "done_many": "{{count}} artisti seguiti, controllati ogni giorno.",
-    "done_other": "{{count}} artisti seguiti, controllati ogni giorno.",
+    "done_one": "{{count}} artista seguito, controllato al massimo una volta al giorno.",
+    "done_many": "{{count}} artisti seguiti, controllati al massimo una volta al giorno.",
+    "done_other": "{{count}} artisti seguiti, controllati al massimo una volta al giorno.",
     "capped": "Vengono letti solo i primi 2000."
   },
   "empty": {

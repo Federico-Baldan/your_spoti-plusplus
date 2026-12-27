@@ -177,7 +177,7 @@
     "releases": {
       "title": "Neuerscheinungen",
       "label": "Nach Neuerscheinungen suchen",
-      "description": "Liest täglich, welchen Künstlern du folgst, und ihre neuen Alben und Singles. Aus: dafür geht keine Anfrage mehr an Spotify.",
+      "description": "Liest nach und nach, welchen Künstlern du folgst, und ihre neuen Alben und Singles: bei vielen Künstlern dauert eine Runde mehrere Tage. Aus: dafür geht keine Anfrage mehr an Spotify.",
       "enabled": "Die Suche nach Neuerscheinungen ist an.",
       "disabled": "Die Suche nach Neuerscheinungen ist aus.",
       "saveFailed": "Speichern fehlgeschlagen: {{error}}"

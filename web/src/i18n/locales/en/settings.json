@@ -177,7 +177,7 @@
     "releases": {
       "title": "New releases",
       "label": "Look for new releases",
-      "description": "Reads once a day which artists you follow and their new albums and singles. Off: no requests to Spotify are made for this.",
+      "description": "Reads which artists you follow and their new albums and singles, a few at a time: with many artists a round takes several days. Off: no requests to Spotify are made for this.",
       "enabled": "Looking for new releases is on.",
       "disabled": "Looking for new releases is off.",
       "saveFailed": "Saving failed: {{error}}"

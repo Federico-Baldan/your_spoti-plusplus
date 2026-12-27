@@ -177,7 +177,7 @@
     "releases": {
       "title": "Nuove uscite",
       "label": "Cerca nuove uscite",
-      "description": "Una volta al giorno legge quali artisti segui e i loro nuovi album e singoli. Disattivato: per questo non vengono fatte richieste a Spotify.",
+      "description": "Legge un po' alla volta quali artisti segui e i loro nuovi album e singoli: con molti artisti un giro richiede diversi giorni. Disattivato: per questo non vengono fatte richieste a Spotify.",
       "enabled": "La ricerca delle nuove uscite è attiva.",
       "disabled": "La ricerca delle nuove uscite è disattivata.",
       "saveFailed": "Salvataggio non riuscito: {{error}}"

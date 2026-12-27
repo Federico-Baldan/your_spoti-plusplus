@@ -27,8 +27,8 @@
     "waiting": "The list of your followed artists will be read shortly.",
     "progress_one": "{{checked}} of {{count}} followed artist checked. The rest follows bit by bit.",
     "progress_other": "{{checked}} of {{count}} followed artists checked. The rest follows bit by bit.",
-    "done_one": "{{count}} followed artist, checked daily.",
-    "done_other": "{{count}} followed artists, checked daily.",
+    "done_one": "{{count}} followed artist, checked at most once a day.",
+    "done_other": "{{count}} followed artists, checked at most once a day.",
     "capped": "Only the first 2000 are read."
   },
   "empty": {

@@ -159,6 +159,7 @@ func newEnv(t *testing.T) *env {
 	sp.SetBaseURLs(srv.URL+"/v1", srv.URL)
 	e := &env{t: t, pool: pool, sp: sp, f: f, now: time.Date(2026, 6, 10, 12, 0, 0, 0, time.UTC)}
 	e.s = releases.New(pool, sp, log, "Europe/Paris")
+	e.s.Pace = 0 // no waiting between artists (see pace_test.go)
 	e.s.Now = func() time.Time { return e.now }
 	return e
 }

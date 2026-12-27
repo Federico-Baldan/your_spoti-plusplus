@@ -27,8 +27,8 @@
     "waiting": "Die Liste deiner gefolgten Künstler wird in Kürze gelesen.",
     "progress_one": "{{checked}} von {{count}} gefolgtem Künstler geprüft. Die übrigen folgen nach und nach.",
     "progress_other": "{{checked}} von {{count}} gefolgten Künstlern geprüft. Die übrigen folgen nach und nach.",
-    "done_one": "{{count}} gefolgter Künstler, täglich geprüft.",
-    "done_other": "{{count}} gefolgte Künstler, täglich geprüft.",
+    "done_one": "{{count}} gefolgter Künstler, höchstens einmal täglich geprüft.",
+    "done_other": "{{count}} gefolgte Künstler, höchstens einmal täglich geprüft.",
     "capped": "Es werden nur die ersten 2000 gelesen."
   },
   "empty": {
