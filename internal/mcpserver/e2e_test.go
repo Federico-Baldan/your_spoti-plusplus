@@ -420,8 +420,10 @@ func TestOAuthAndMCPEndToEnd(t *testing.T) {
 		if tool.Description == "" || tool.Annotations == nil {
 			t.Errorf("tool %s without description or annotations", tool.Name)
 		}
-		// Saving a report can replace the files of a shared one.
-		if (strings.HasPrefix(tool.Name, "remove_") || tool.Name == "save_listening_report") && (tool.Annotations.DestructiveHint == nil || !*tool.Annotations.DestructiveHint) {
+		// By the MCP schema only tools that merely add are not destructive:
+		// these replace files, playlist details or the order of a playlist.
+		overwrites := slices.Contains([]string{"save_listening_report", "update_playlist", "reorder_playlist"}, tool.Name)
+		if (strings.HasPrefix(tool.Name, "remove_") || overwrites) && (tool.Annotations.DestructiveHint == nil || !*tool.Annotations.DestructiveHint) {
 			t.Errorf("tool %s must be destructive", tool.Name)
 		}
 	}

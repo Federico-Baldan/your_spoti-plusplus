@@ -32,7 +32,7 @@ func (t *tools) registerSpotify(s *mcp.Server) {
 	addTool(s, t, &mcp.Tool{Name: "create_playlist", Annotations: writeSpotify("Create playlist", false, false),
 		Description: "Create a new playlist for the user. public defaults to false (private). Optional uris adds tracks right away (track ids, URIs or URLs; get them from search, never guess). Returns id, uri and url."},
 		t.createPlaylist)
-	addTool(s, t, &mcp.Tool{Name: "update_playlist", Annotations: writeSpotify("Update playlist details", false, true),
+	addTool(s, t, &mcp.Tool{Name: "update_playlist", Annotations: writeSpotify("Update playlist details", true, true),
 		Description: "Change name, description and/or public flag of a playlist the user owns. Omitted fields stay unchanged."},
 		t.updatePlaylist)
 	addTool(s, t, &mcp.Tool{Name: "add_to_playlist", Annotations: writeSpotify("Add tracks to playlist", false, false),
@@ -41,7 +41,7 @@ func (t *tools) registerSpotify(s *mcp.Server) {
 	addTool(s, t, &mcp.Tool{Name: "remove_from_playlist", Annotations: writeSpotify("Remove tracks from playlist", true, true),
 		Description: "Remove tracks from a playlist the user owns or that is collaborative. All occurrences of each given track are removed. Destructive: confirm with the user first."},
 		t.removeFromPlaylist)
-	addTool(s, t, &mcp.Tool{Name: "reorder_playlist", Annotations: writeSpotify("Reorder playlist", false, false),
+	addTool(s, t, &mcp.Tool{Name: "reorder_playlist", Annotations: writeSpotify("Reorder playlist", true, false),
 		Description: "Move range_length items (default 1) starting at 0-based position range_start so they are placed before the item at position insert_before (use the item count to move to the end). Positions as in get_playlist."},
 		t.reorderPlaylist)
 	addTool(s, t, &mcp.Tool{Name: "liked_songs", Annotations: readSpotify("Liked songs"),
