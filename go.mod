@@ -3,7 +3,7 @@ module github.com/Federico-Baldan/your_spoti-plusplus
 go 1.27.5
 
 require (
-	authelia.com/provider/jose v0.2.1
+	authelia.com/provider/jose v0.3.0
 	authelia.com/provider/oauth2 v0.4.8
 	github.com/jackc/pgx/v5 v5.14.1
 	github.com/modelcontextprotocol/go-sdk v1.9.1
